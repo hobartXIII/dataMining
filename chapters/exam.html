@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>期中考重點整理</title>
-  <meta name="description" content="資料探勘期中考：依老師給的參考方向整理，頻繁樣式探勘、分類、評估、分群的計算作法、中英名詞與練習題">
+  <title>期中考讀書筆記</title>
+  <meta name="description" content="資料探勘期中考：依老師給的參考方向逐項整理觀念、公式推導、數字代入、互動圖與簡答／計算練習，並標出對應的網頁筆記章節與講義頁數">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../assets/highlighter.css">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/fim.js"></script>
   <script defer src="../assets/dtree.js"></script>
   <script defer src="../assets/highlighter.js"></script>
   <script defer src="../assets/common.js"></script>
@@ -22,56 +23,50 @@
 <div class="layout">
 <nav class="toc" aria-label="本頁目錄"></nav>
 <main>
-  <p class="eyebrow">期中考 · 2026/11/27 · 依老師給的「期中考參考方向」整理</p>
-  <h1>📝 期中考重點整理</h1>
+  <p class="eyebrow">期中考 · 2026/11/27 · 依老師給的「期中考參考方向」逐項整理</p>
+  <h1>📝 期中考讀書筆記</h1>
 
   <div class="callout key">
-    <p class="def">考法：直接考小型的實際分類或計算，題目用英文加中文說明，重點是「作法」。所以每個主題都要能把步驟一步一步寫出來，並認得英文名詞。</p>
+    <p class="def">老師的出題方向：小型的實際計算或分類，題目英文加中文說明，著重「觀念」和「怎麼用」，計算不會太刁難。所以每個主題都要能說清楚為什麼，再把步驟一步一步寫出來。</p>
     <ul>
-      <li>四大塊：頻繁樣式探勘（Apriori、FP-Growth、規則評估）、分類（決策樹、單純貝氏、SVM、集成）、評估（過度配適、混淆矩陣、ROC）、分群（輸入矩陣、K-means、階層式、DBSCAN）。</li>
-      <li>每節的格式：英中名詞 → 作法步驟 → 範例（按「下一步」逐步展開）→ 常見陷阱 → 練習題。範例數字都驗算過。</li>
-      <li>計算時寫出分數再約分，最後才換成小數：老師的講義常用無條件捨去（例如 0.2467 寫成 0.246），寫分數比較不會被扣分。</li>
-      <li><span class="tag add">補充</span>單純貝氏與 DBSCAN 的點類型沒有對應的講義筆記（雲端硬碟沒有 W8 講義、W11 講義後段沒擷取到），本頁依教科書整理，請對照老師的投影片。</li>
+      <li>本頁照老師列的 16 個範圍排，分成四大塊：A 頻繁樣式探勘、B 分類、C 評估、D 分群。</li>
+      <li>每一節的格式：📍 對應的網頁筆記章節與講義頁數 → 觀念 → 🧮 公式推導 → 數字代入 → 互動圖 → 逐步範例（按「下一步」）→ 易錯點。每一大塊最後有<span class="tag qa">簡答</span>和<span class="tag calc">計算</span>練習。</li>
+      <li>講義頁數指老師投影片的頁碼（DM_weekN），網頁筆記連到本站各週的頁面。範例數字都用程式驗算過。</li>
+      <li>計算時先寫分數、最後才換小數。老師的講義常無條件捨去（例如 0.2467 寫成 0.246），寫分數比較不會被扣分。</li>
+      <li><span class="tag add">補充</span>單純貝氏和 DBSCAN 的點類型沒有講義可以對照（雲端硬碟沒有 W8 講義，W11 講義只列出 DBSCAN 的名稱），這兩節依教科書整理，請對照老師上課的投影片。</li>
     </ul>
   </div>
 
-  <h2 id="checklist">考前檢查清單</h2>
+  <h2 id="scope">範圍總覽</h2>
   <div class="table-wrap">
     <table>
-      <tr><th>參考方向（英文）</th><th>要會算／會講的東西</th><th>詳細筆記</th></tr>
-      <tr><td>Frequent itemsets、Maximal、Closed</td><td>算支持度計數、判斷閉合與極大</td><td><a href="w4.html#concepts">W4</a></td></tr>
-      <tr><td>Apriori：Join、Prune</td><td>從 \(L_{k-1}\) 連接出 \(C_k\)、用子集剪枝、掃描計數</td><td><a href="w4.html#algo">W4</a></td></tr>
-      <tr><td>FP-Growth：Construct、Mine FP-tree</td><td>F-list 排序、插入交易長樹、條件模式基底、條件 FP-tree</td><td><a href="w6.html#algo">W6</a></td></tr>
-      <tr><td>Support、Confidence、Lift</td><td>三個公式、判斷正／負相關</td><td><a href="w4.html#formula">W4</a></td></tr>
-      <tr><td>Class labels、Decision tree</td><td>Info gain、Gain ratio、Gini 選分割屬性</td><td><a href="w7.html#algo">W7</a></td></tr>
-      <tr><td>Naïve Bayesian</td><td>給屬性值算各類別的後驗、選最大</td><td>本頁</td></tr>
-      <tr><td>SVM objective</td><td>最大化邊界 \(2/\lVert w \rVert\)、限制條件、軟邊界 C</td><td><a href="w9.html#algo">W9</a></td></tr>
-      <tr><td>Ensemble error rate</td><td>二項分布算「過半數錯」的機率</td><td><a href="w9.html#algo">W9</a></td></tr>
-      <tr><td>Overfitting、Confusion matrix、ROC</td><td>所有指標、從分數畫 ROC 與算 AUC</td><td><a href="w10.html#concepts">W10</a></td></tr>
-      <tr><td>Input matrix、K-means</td><td>資料矩陣 vs. 相異度矩陣、K-means 手算、優缺點</td><td><a href="w11.html#concepts">W11</a></td></tr>
-      <tr><td>Hierarchical：agglomerative、linkage</td><td>單一／完全／平均連結逐步合併</td><td><a href="w11.html#algo">W11</a></td></tr>
-      <tr><td>DBSCAN：types of points</td><td>核心點、邊界點、雜訊點</td><td>本頁</td></tr>
+      <tr><th>老師的參考方向</th><th>本頁</th><th>要會的事</th><th>網頁筆記</th><th>講義頁數</th></tr>
+      <tr><td>Frequent itemsets、Maximal、Closed</td><td><a href="#a1">A1</a></td><td>算支持度計數，判斷閉合與極大</td><td><a href="w4.html#concepts">W4 §2.6</a></td><td>W4 第 29～37 頁</td></tr>
+      <tr><td>Apriori：Join、Prune</td><td><a href="#a2">A2</a></td><td>從 \(L_{k-1}\) 連接出 \(C_k\)，用子集剪枝</td><td><a href="w4.html#algo">W4 §2.7、§3.2</a></td><td>W4 第 50～56 頁</td></tr>
+      <tr><td>FP-Growth：Construct FP-tree</td><td><a href="#a3">A3</a></td><td>F-list、重排交易、插入長樹</td><td><a href="w6.html#algo">W6 §3.5</a></td><td>W6 第 31～45 頁</td></tr>
+      <tr><td>FP-Growth：Mining FP-tree</td><td><a href="#a4">A4</a></td><td>條件模式基底、條件 FP-tree</td><td><a href="w6.html#algo">W6 §3.5</a></td><td>W6 第 46～67 頁</td></tr>
+      <tr><td>Support、Confidence、Lift</td><td><a href="#a5">A5</a></td><td>三個公式、正／負相關、產生規則</td><td><a href="w4.html#formula">W4 §2.4、§3.3、§4.4</a></td><td>W4 第 13～21、69 頁</td></tr>
+      <tr><td>Class labels</td><td><a href="#b1">B1</a></td><td>類別標籤、訓練／驗證／測試集、兩階段</td><td><a href="w7.html#concepts">W7 §2.1～2.3</a></td><td>W7 第 6～12 頁</td></tr>
+      <tr><td>Decision tree</td><td><a href="#b2">B2</a></td><td>Info gain、Gain ratio、Gini 選分割</td><td><a href="w7.html#algo">W7 §3.3～3.5</a></td><td>W7 第 54～67 頁</td></tr>
+      <tr><td>Naïve Bayesian</td><td><a href="#b3">B3</a></td><td>算各類別的後驗、選最大、拉普拉斯修正</td><td>本頁 <span class="tag add">補充</span></td><td>（無講義）</td></tr>
+      <tr><td>SVM objective</td><td><a href="#b4">B4</a></td><td>邊界 \(2/\lVert w \rVert\)、限制條件、軟邊界 C</td><td><a href="w9.html#algo">W9 §3.3～3.4</a></td><td>W9 第 30～41 頁</td></tr>
+      <tr><td>Ensemble error rate</td><td><a href="#b5">B5</a></td><td>二項分布算「過半數錯」的機率</td><td><a href="w9.html#algo">W9 §3.7～3.8</a></td><td>W9 第 51～55 頁</td></tr>
+      <tr><td>Model overfitting</td><td><a href="#c1">C1</a></td><td>從訓練／測試錯誤判斷、原因、對策</td><td><a href="w10.html#concepts">W10 §2.3</a></td><td>W10 第 11～21 頁</td></tr>
+      <tr><td>Confusion matrix</td><td><a href="#c2">C2</a></td><td>所有指標，以及什麼時候看哪一個</td><td><a href="w10.html#concepts">W10 §2.4～2.5</a></td><td>W10 第 25～34 頁</td></tr>
+      <tr><td>ROC curve</td><td><a href="#c3">C3</a></td><td>從分數畫 ROC、算 AUC</td><td><a href="w10.html#concepts">W10 §2.6</a></td><td>W10 第 36～42 頁</td></tr>
+      <tr><td>Types of input matrix</td><td><a href="#d1">D1</a></td><td>資料矩陣 vs. 相異度矩陣、距離計算</td><td><a href="w11.html#concepts">W11 §2.4～2.5</a></td><td>W11 第 24～34 頁</td></tr>
+      <tr><td>K-means：properties、limitations</td><td><a href="#d2">D2</a></td><td>手算 K-means、為什麼會收斂、限制</td><td><a href="w11.html#algo">W11 §3.2</a></td><td>W11 第 38～47 頁</td></tr>
+      <tr><td>Hierarchical：bottom-up、linkage</td><td><a href="#d3">D3</a></td><td>單一／完全／平均連結逐步合併</td><td><a href="w11.html#algo">W11 §3.5</a></td><td>W11 第 60～75 頁</td></tr>
+      <tr><td>DBSCAN：types of points</td><td><a href="#d4">D4</a></td><td>核心點、邊界點、雜訊點</td><td>本頁 <span class="tag add">補充</span></td><td>W11 第 36 頁（只列名稱）</td></tr>
     </table>
   </div>
 
-  <!-- ===================== 1. 頻繁樣式 ===================== -->
-  <h2 id="fpm">1. 頻繁樣式探勘（Frequent Pattern Mining）</h2>
+  <!-- =====================================================================
+       A. 頻繁樣式探勘
+       ===================================================================== -->
+  <h2 id="fpm">A. 頻繁樣式探勘（Frequent Pattern Mining）</h2>
 
-  <h3>1.1 名詞</h3>
-  <div class="table-wrap">
-    <table class="glossary">
-      <tr><th>英文</th><th>中文</th><th>一句話</th></tr>
-      <tr><td>Itemset</td><td>項目集</td><td>一組項目；含 k 個項目叫 k-itemset</td></tr>
-      <tr><td>Support count</td><td>支持度計數</td><td>包含該項目集的交易筆數</td></tr>
-      <tr><td>Frequent itemset</td><td>頻繁項目集</td><td>支持度 ≥ 最小支持度 min_sup</td></tr>
-      <tr><td>Closed itemset</td><td>閉合項目集</td><td>頻繁，且沒有任何超集合的支持度和它<strong>一樣</strong></td></tr>
-      <tr><td>Maximal itemset</td><td>極大項目集</td><td>頻繁，且沒有任何超集合是<strong>頻繁</strong>的</td></tr>
-      <tr><td>Candidate</td><td>候選項目集</td><td>\(C_k\)：可能頻繁、要掃描資料庫確認的 k-itemset</td></tr>
-      <tr><td>Apriori property</td><td>Apriori 性質（向下封閉）</td><td>頻繁項目集的所有子集都頻繁；有任何子集不頻繁，它就不可能頻繁</td></tr>
-    </table>
-  </div>
-
-  <h3>1.2 練習資料（講義 W4 第 51 頁、W6 使用的 9 筆交易）</h3>
+  <p>A1～A5 都用講義的 9 筆交易（W4 第 51 頁，W6 第 34～45 頁也用同一份），min_sup = 2（支持度計數）。</p>
   <div class="table-wrap">
     <table>
       <tr><th>TID</th><th>項目</th><th>TID</th><th>項目</th><th>TID</th><th>項目</th></tr>
@@ -80,57 +75,175 @@
       <tr><td>003</td><td>b, c</td><td>006</td><td>b, c</td><td>009</td><td>a, b, c</td></tr>
     </table>
   </div>
-  <p>min_sup = 2（支持度計數）。以下 1.3～1.6 都用這份資料。</p>
 
-  <h3>1.3 Apriori：Join 與 Prune 的作法</h3>
-  <ol>
-    <li><strong>掃第 1 次</strong>：數每個項目 → \(C_1\)，留下計數 ≥ min_sup 的 → \(L_1\)。</li>
-    <li><strong>Join（連接）</strong>：\(L_{k-1}\) 中兩個項目集「前 k − 2 個項目相同、最後一個不同」就合併成一個 k-itemset（項目先照字母排好）。</li>
-    <li><strong>Prune（剪枝）</strong>：檢查每個候選的所有 (k − 1)-子集，只要有一個不在 \(L_{k-1}\)，就刪掉（不用掃資料庫就知道它不頻繁）。</li>
-    <li><strong>掃描計數</strong>：剩下的候選 \(C_k\) 去資料庫數支持度，≥ min_sup 的成為 \(L_k\)。</li>
-    <li>重複 2～4，直到 \(L_k\) 是空的。</li>
-  </ol>
+  <div class="table-wrap">
+    <table class="glossary">
+      <tr><th>英文</th><th>中文</th><th>一句話</th></tr>
+      <tr><td>Itemset／k-itemset</td><td>項目集／k-項目集</td><td>一組項目；含 k 個項目的叫 k-itemset</td></tr>
+      <tr><td>Support count σ(X)</td><td>支持度計數</td><td>包含 X 的交易筆數</td></tr>
+      <tr><td>Frequent itemset</td><td>頻繁項目集</td><td>σ(X) ≥ min_sup</td></tr>
+      <tr><td>Closed itemset</td><td>閉合項目集</td><td>頻繁，而且沒有任何真超集的支持度和它<strong>一樣</strong></td></tr>
+      <tr><td>Maximal itemset</td><td>極大項目集</td><td>頻繁，而且沒有任何真超集是<strong>頻繁</strong>的</td></tr>
+      <tr><td>Candidate \(C_k\)</td><td>候選項目集</td><td>可能頻繁、要掃資料庫確認的 k-項目集</td></tr>
+      <tr><td>Apriori property</td><td>Apriori 性質（向下封閉）</td><td>頻繁項目集的子集都頻繁；不頻繁項目集的超集都不頻繁</td></tr>
+      <tr><td>F-list／header table</td><td>頻繁項目清單／標頭表</td><td>依計數由大到小排的頻繁項目；標頭表用節點鏈串起同一項目</td></tr>
+      <tr><td>Conditional pattern base</td><td>條件模式基底</td><td>某後綴項目在 FP-tree 上的所有前綴路徑（附計數）</td></tr>
+      <tr><td>Lift</td><td>提升度</td><td>X、Y 一起出現的機率是「獨立時」的幾倍</td></tr>
+    </table>
+  </div>
+
+  <!-- ---------- A1 ---------- -->
+  <h3 id="a1">A1. 頻繁、閉合、極大項目集</h3>
+  <p class="src">📍 網頁筆記 <a href="w4.html#concepts">W4 §2.6 閉合與極大頻繁項目集</a>｜講義 DM_week4 第 29～37 頁（閉合定義第 29 頁、極大定義第 32 頁）</p>
+
+  <div class="callout key">
+    <p class="def">頻繁項目集太多，所以用兩種「壓縮版」回報：閉合項目集保留所有支持度資訊（無失真），極大項目集只保留「哪些是頻繁的」邊界（有失真），數量上 maximal ≤ closed ≤ frequent。</p>
+    <ul>
+      <li>閉合（closed）：X 頻繁，而且每個真超集 Y ⊃ X 都有 σ(Y) &lt; σ(X)。</li>
+      <li>極大（maximal）：X 頻繁，而且每個真超集 Y ⊃ X 都不頻繁。</li>
+      <li>判斷時只要看「多一個項目」的超集：支持度只會越加越小，多一個項目都不相等（或都不頻繁），再多更不可能。</li>
+    </ul>
+  </div>
+
+  <div class="callout">
+    <p class="ctitle">🧮 推導：為什麼每個極大項目集都是閉合的？</p>
+    <ol>
+      <li>設 X 是極大的，假設它不是閉合的，那麼存在 Y ⊃ X 使 σ(Y) = σ(X)。</li>
+      <li>X 頻繁，所以 σ(Y) = σ(X) ≥ min_sup，Y 也是頻繁的。</li>
+      <li>但 X 是極大的，不能有頻繁的真超集，矛盾。所以 X 一定是閉合的。反過來不成立：閉合的 X 可以有頻繁（但支持度比較小）的超集。</li>
+    </ol>
+    <p class="ctitle" style="margin-top:.6em">🧮 推導：為什麼閉合項目集不會遺失支持度？</p>
+    <p>任何頻繁項目集 X 的支持度，等於「包含 X 的閉合項目集」中支持度最大的那一個：\(\sigma(X) = \max\{\sigma(C) : C \supseteq X,\ C \text{ 閉合}\}\)。一路往上找支持度相同的超集，最後一定停在一個閉合項目集。</p>
+    <p><strong>數字代入</strong>：d 不是閉合的。包含 d 的閉合項目集只有 bd:2，所以 σ(d) = 2，和直接數的一樣。極大項目集只告訴你 bd 頻繁，推不出 σ(d) = 2 還是 3，所以有失真。</p>
+  </div>
+
+  <div class="widget" id="w-lattice">
+    <p class="w-title">閉合與極大頻繁項目集（格子圖）</p>
+    <p class="w-desc">改自 <a href="w4.html#concepts">W4 的格子圖</a>，多了講義 9 筆交易（項目 a～e，f 只出現 1 次，略過）。每格顯示支持計數；點一格，看它為什麼是（或不是）閉合、極大。預設 9 筆、min_sup = 2：頻繁 13、閉合 9、極大 3。</p>
+    <div class="controls">
+      <label>資料 <select id="lat-data"><option value="tdb9">講義 9 筆交易（W4 第 51 頁）</option><option value="tdb4">講義 4 筆交易（W4 第 9 頁）</option><option value="practice">練習題 5 筆交易</option></select></label>
+      <label>min_sup count <input type="range" id="lat-min" min="1" max="5" step="1" value="2"> <span class="val" data-for="lat-min"></span></label>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--surface-2);border-color:var(--border)"></i>不頻繁</span>
+      <span><i style="background:color-mix(in srgb,var(--c-b) 14%,var(--surface));border-color:var(--c-b)"></i>頻繁（不閉合）</span>
+      <span><i style="background:color-mix(in srgb,var(--c-c) 26%,var(--surface));border-color:var(--c-c)"></i>閉合（不極大）</span>
+      <span><i style="background:color-mix(in srgb,var(--pos) 26%,var(--surface));border-color:var(--pos)"></i>極大（也一定閉合）</span>
+    </div>
+    <div class="canvas-wrap"><svg class="lattice" id="lat-svg" aria-label="項目集格子圖"></svg></div>
+    <div class="readout" id="lat-out"></div>
+  </div>
+
+  <div class="steps">
+    <p class="steps-title">範例：9 筆交易的 13 個頻繁項目集，哪些閉合、哪些極大？</p>
+    <ol>
+      <li>頻繁項目集（A2 會算出來）：a:6、b:7、c:6、d:2、e:2、ab:4、ac:4、ae:2、bc:4、bd:2、be:2、abc:2、abe:2</li>
+      <li>a:6 的超集 ab:4、ac:4、ae:2 都比 6 小 → 閉合；但 ab 是頻繁的 → 不是極大</li>
+      <li>d:2 的超集 bd:2 計數一樣 → 不是閉合。同理 e:2（ae:2）、ae:2（abe:2）、be:2（abe:2）都不是閉合</li>
+      <li>bd:2 的超集 abd:1、bcd:0、bde:0 都不頻繁 → 閉合也極大</li>
+      <li>abc:2、abe:2 沒有頻繁的超集 → 閉合也極大
+        <span class="why">閉合 9 個：a, b, c, ab, ac, bc, bd, abc, abe。極大 3 個：bd, abc, abe。檢查：3 ≤ 9 ≤ 13。</span></li>
+    </ol>
+  </div>
+  <div class="callout warn">
+    <p><strong>易錯</strong>：① 閉合比的是「支持度相等」，極大比的是「超集頻不頻繁」，兩個條件不要混。② 不頻繁的項目集不用判斷閉合或極大。③ 講義第 29、32 頁的定義有筆誤（方向寫反），以上面的定義為準，詳見 <a href="w4.html#concepts">W4 筆記的勘誤</a>。</p>
+  </div>
+
+  <!-- ---------- A2 ---------- -->
+  <h3 id="a2">A2. Apriori：Join 與 Prune</h3>
+  <p class="src">📍 網頁筆記 <a href="w4.html#concepts">W4 §2.7 Apriori 性質</a>、<a href="w4.html#algo">§3.2 Apriori 演算法</a>｜講義 DM_week4 第 50～56 頁（9 筆範例第 51 頁，剪枝格子圖第 55～56 頁）</p>
+
+  <div class="callout key">
+    <p class="def">Apriori 一層一層找頻繁項目集：用 \(L_{k-1}\) 連接（Join）出候選 \(C_k\)，用 Apriori 性質剪枝（Prune），再掃一次資料庫計數，得到 \(L_k\)。</p>
+    <ol>
+      <li><strong>掃第 1 次</strong>：數每個項目 → \(C_1\)，留下 ≥ min_sup 的 → \(L_1\)。</li>
+      <li><strong>Join</strong>：\(L_{k-1}\) 中兩個項目集「前 k − 2 個項目相同、最後一個不同」就合併（項目先照字母排好）。</li>
+      <li><strong>Prune</strong>：候選的 (k − 1)-子集只要有一個不在 \(L_{k-1}\)，就刪掉，不用掃資料庫。</li>
+      <li><strong>計數</strong>：掃資料庫數剩下候選的支持度，≥ min_sup 的成為 \(L_k\)。重複 2～4，直到 \(L_k\) 是空的。</li>
+    </ol>
+  </div>
+
+  <div class="callout">
+    <p class="ctitle">🧮 推導：Apriori 性質（反單調性）</p>
+    <ol>
+      <li>設 X ⊆ Y。任何一筆含 Y 的交易，一定也含 X（Y 的項目包含 X 的項目）。</li>
+      <li>所以「含 Y 的交易」是「含 X 的交易」的子集合：\(\sigma(Y) \le \sigma(X)\)。</li>
+      <li>如果 X 不頻繁，\(\sigma(Y) \le \sigma(X) &lt; \text{min\_sup}\)，Y 也不頻繁。這就是 Prune 可以不掃資料庫就刪掉候選的原因。</li>
+    </ol>
+    <p class="ctitle" style="margin-top:.6em">🧮 為什麼 Join 要求「前 k − 2 個相同」？</p>
+    <p>一個頻繁的 k-項目集 \(\{i_1, \dots, i_k\}\)，拿掉最後一個或倒數第二個項目，得到的兩個 (k − 1)-子集都頻繁（Apriori 性質），而且前 k − 2 個項目相同，所以一定會被 Join 產生（不會漏）；每個候選也只會由這一對產生（不會重複）。</p>
+    <p><strong>數字代入</strong>：不剪枝的話，\(L_1\) 有 5 個項目，\(C_2\) 有 \(\binom{5}{2} = 10\) 個；\(L_2\) 有 6 個，Join 出 6 個 3-候選，Prune 刪掉 4 個，只剩 abc、abe 要計數。</p>
+  </div>
+
+  <div class="widget" id="w-apriori">
+    <p class="w-title">Apriori 逐層執行</p>
+    <p class="w-desc">取自 <a href="w4.html#algo">W4 的 Apriori 元件</a>。紅色的是剪枝刪掉的候選（括號內是不在 \(L_{k-1}\) 的子集），劃掉的是計數後不夠門檻的。按「下一層」一層一層看。</p>
+    <div class="controls">
+      <label>資料 <select id="ap-data"><option value="tdb9">講義 9 筆交易（W4 第 51 頁）</option><option value="tdb4">講義 4 筆交易（W4 第 9 頁）</option><option value="practice">練習題 5 筆交易</option></select></label>
+      <label>min_sup count <input type="number" id="ap-min" min="1" max="9" value="2"></label>
+    </div>
+    <div class="table-wrap" id="ap-db"></div>
+    <div class="controls"><button class="btn primary" type="button" id="ap-next">下一層 ▶</button><button class="btn" type="button" id="ap-all">全部展開</button><button class="btn" type="button" id="ap-reset">重來</button><span class="muted" id="ap-count"></span></div>
+    <div class="readout" id="ap-out"></div>
+  </div>
+
   <div class="steps">
     <p class="steps-title">範例：9 筆交易、min_sup = 2</p>
     <ol>
       <li>\(C_1\)：a 6、b 7、c 6、d 2、e 2、f 1 → f 不頻繁，\(L_1\) = {a, b, c, d, e}</li>
-      <li>Join：\(L_1\) 兩兩合併得到 10 個 \(C_2\)：ab、ac、ad、ae、bc、bd、be、cd、ce、de（2-itemset 的子集都是 1-itemset，全在 \(L_1\)，不用剪）</li>
+      <li>Join：\(L_1\) 兩兩合併得到 10 個 \(C_2\)：ab、ac、ad、ae、bc、bd、be、cd、ce、de（2-項目集的子集都是 1-項目集，全在 \(L_1\)，不用剪）</li>
       <li>計數：ab 4、ac 4、ad 1、ae 2、bc 4、bd 2、be 2、cd 0、ce 1、de 0 → \(L_2\) = {ab, ac, ae, bc, bd, be}</li>
       <li>Join：ab + ac → abc；ab + ae → abe；ac + ae → ace；bc + bd → bcd；bc + be → bce；bd + be → bde（共 6 個）
         <span class="why">只有「第一個項目相同」的才能合併，例如 ab 和 bc 不能合併。</span></li>
       <li>Prune：ace 的子集 ce 不在 \(L_2\) → 刪；bcd 的 cd、bce 的 ce、bde 的 de 也不在 → 刪。剩 \(C_3\) = {abc, abe}</li>
       <li>計數：abc 2、abe 2 → \(L_3\) = {abc, abe}</li>
       <li>Join：abc + abe → abce；子集 ace、bce 不在 \(L_3\) → 剪掉，\(C_4\) 是空的，結束
-        <span class="why">頻繁項目集共 13 個：a, b, c, d, e, ab, ac, ae, bc, bd, be, abc, abe。</span></li>
+        <span class="why">頻繁項目集共 13 個，掃了資料庫 3 次（k = 1、2、3）。</span></li>
     </ol>
   </div>
+  <div class="callout warn">
+    <p><strong>易錯</strong>：① Prune 要檢查<strong>所有</strong> (k − 1)-子集，不是只檢查 Join 用到的那兩個。② 被剪掉的候選不用計數，題目問「要掃描計數的候選」時不要寫進去。③ Apriori 的缺點：候選可能很多、要掃資料庫很多次，這是 FP-Growth 想解決的。</p>
+  </div>
 
-  <h3>1.4 Closed 與 Maximal 的判斷法</h3>
-  <ul>
-    <li>先列出全部頻繁項目集與計數，再對每一個看它的<strong>直接超集合</strong>（多一個項目的）。</li>
-    <li>有超集合計數<strong>一樣</strong> → 不是 closed。有超集合是<strong>頻繁</strong>的 → 不是 maximal。</li>
-    <li>每個 maximal 一定是 closed，反過來不一定。數量：maximal ≤ closed ≤ frequent。</li>
-  </ul>
-  <div class="steps">
-    <p class="steps-title">範例：上面的 13 個頻繁項目集</p>
+  <!-- ---------- A3 ---------- -->
+  <h3 id="a3">A3. FP-Growth：建 FP-tree（Construct）</h3>
+  <p class="src">📍 網頁筆記 <a href="w6.html#algo">W6 §3.5 FP-Growth</a>｜講義 DM_week6 第 31～45 頁（樣式成長的直覺第 31～32 頁，9 筆範例第 34～45 頁）</p>
+
+  <div class="callout key">
+    <p class="def">FP-tree 把資料庫壓成一棵前綴樹：每筆交易只留頻繁項目、照計數由大到小排好，再當成一條路徑插入；共用前綴的交易共用節點，節點上記計數。</p>
     <ol>
-      <li>a:6 的超集合 ab 4、ac 4、ae 2，都比 6 小 → closed；但 ab 是頻繁的 → 不是 maximal</li>
-      <li>d:2 的超集合 bd:2，計數一樣 → 不是 closed。同理 e:2（ae:2）、ae:2（abe:2）、be:2（abe:2）都不是 closed</li>
-      <li>bd:2 的超集合 abd 1、bcd 0、bde 0 都不頻繁 → closed 且 maximal</li>
-      <li>abc:2、abe:2 沒有頻繁的超集合 → closed 且 maximal
-        <span class="why">Closed（9 個）：a, b, c, ab, ac, bc, bd, abc, abe。Maximal（3 個）：bd, abc, abe。</span></li>
+      <li><strong>掃第 1 次</strong>：數每個項目，刪掉不頻繁的，依計數<strong>由大到小</strong>排成 F-list（同計數依字母或題目規定）。</li>
+      <li>每筆交易只留頻繁項目，照 F-list 順序重排。</li>
+      <li><strong>掃第 2 次</strong>：從 null 根開始插入每筆交易：前綴相同就沿用節點、計數 +1；不同就開新分支（計數 1）。</li>
+      <li>標頭表（header table）記每個項目的總計數，用節點鏈（node-link）串起同一項目的所有節點。</li>
     </ol>
   </div>
 
-  <h3>1.5 FP-Growth：Construct FP-tree</h3>
-  <ol>
-    <li>掃第 1 次：數每個項目，刪掉不頻繁的，依計數<strong>由大到小</strong>排成 F-list（同計數依字母）。</li>
-    <li>每筆交易只留頻繁項目，並照 F-list 的順序重排。</li>
-    <li>掃第 2 次：從 null 根節點開始，把每筆交易當一條路徑插入：前綴相同就沿用既有節點、計數 +1；不同就開新分支（計數 1）。</li>
-    <li>標頭表（header table）用節點鏈（node-link）串起同一個項目的所有節點。</li>
-  </ol>
+  <div class="callout">
+    <p class="ctitle">🧮 為什麼要由大到小排？</p>
+    <p>出現次數越多的項目放越前面，越多交易能共用同一段前綴，樹就越小。全部只掃兩次資料庫，之後的探勘都在樹上做，不用再產生候選。</p>
+    <p><strong>數字代入</strong>：9 筆交易重排後共 3 + 2 + 2 + 3 + 2 + 2 + 2 + 4 + 3 = 23 個項目，樹上只有 10 個節點（不含根），共用前綴省下 13 個。每個項目在標頭表的計數 = 它所有節點計數的和，例如 c：2 + 2 + 2 = 6 = σ(c)。</p>
+  </div>
+
+  <div class="widget" id="w-fptree">
+    <p class="w-title">逐筆建 FP-tree</p>
+    <p class="w-desc">取自 <a href="w6.html#algo">W6 的 FP-tree 元件</a>。按「插入下一筆」看每筆交易走哪條路，藍框是剛走過的節點；在標頭表點一個項目，可以看它的節點鏈（黃色虛線）。</p>
+    <div class="controls">
+      <label>資料 <select id="ft-data"><option value="tdb9">講義 9 筆交易</option><option value="textbook">課本範例（W6 第 46 頁）</option><option value="practice">練習題 5 筆交易</option></select></label>
+      <label>min_sup count <input type="number" id="ft-min" min="1" max="9" value="2"></label>
+    </div>
+    <div class="readout" id="ft-flist" style="margin-top:0"></div>
+    <div class="row">
+      <div class="col" style="flex:1 1 300px"><div class="table-wrap" id="ft-table"></div></div>
+      <div class="col" style="flex:0 1 200px"><div class="table-wrap" id="ft-header"></div></div>
+    </div>
+    <div class="controls"><button class="btn primary" type="button" id="ft-next">插入下一筆 ▶</button><button class="btn" type="button" id="ft-all">全部插入</button><button class="btn" type="button" id="ft-reset">重來</button><span class="muted" id="ft-count"></span></div>
+    <div class="canvas-wrap" style="padding:6px"><svg class="tree" id="ft-svg" aria-label="FP-tree"></svg></div>
+    <div class="readout" id="ft-out"></div>
+  </div>
+
   <div class="steps">
-    <p class="steps-title">範例：建樹</p>
+    <p class="steps-title">範例：9 筆交易建樹</p>
     <ol>
       <li>計數 b 7、a 6、c 6、d 2、e 2（f 1 刪掉）→ F-list = b, a, c, d, e（a、c 同為 6，依字母）</li>
       <li>重排：001 bae、002 bd、003 bc、004 bad、005 ac、006 bc、007 ac、008 bace、009 bac</li>
@@ -146,103 +259,231 @@
 │  └─ c:2
 └─ a:2
    └─ c:2</pre>
-        <span class="why">根節點下有兩條分支，因為 005、007 不含 b。可以在 <a href="w6.html#algo">W6 的 FP-tree 元件</a>逐筆看插入過程。</span></li>
+        <span class="why">根下有兩條分支，因為 005、007 不含 b。</span></li>
     </ol>
   </div>
 
-  <h3>1.6 FP-Growth：Mining FP-tree</h3>
-  <ol>
-    <li>從 F-list <strong>最後一個</strong>項目開始往前處理。</li>
-    <li>沿節點鏈找出該項目的每個節點，往根走得到前綴路徑，計數用該節點的計數 → <strong>條件模式基底</strong>（conditional pattern base）。</li>
-    <li>在基底中把每個項目的計數加總，刪掉 &lt; min_sup 的 → 建<strong>條件 FP-tree</strong>。</li>
-    <li>條件 FP-tree 中的項目和後綴組合，就是含該後綴的頻繁項目集；樹若還有分支就遞迴。</li>
-  </ol>
+  <!-- ---------- A4 ---------- -->
+  <h3 id="a4">A4. FP-Growth：探勘 FP-tree（Mining）</h3>
+  <p class="src">📍 網頁筆記 <a href="w6.html#algo">W6 §3.5 FP-Growth</a>、<a href="w6.html#formula">§4.5 單一路徑的支持度</a>｜講義 DM_week6 第 46～67 頁（單一路徑捷徑第 55 頁）</p>
+
+  <div class="callout key">
+    <p class="def">FP-Growth 從 F-list 最後一個項目開始，當作後綴：沿節點鏈收集它的前綴路徑（條件模式基底），把基底當小資料庫建條件 FP-tree，再遞迴；長出來的樣式都要接上後綴。</p>
+    <ol>
+      <li>從 F-list <strong>最後一個</strong>項目往前處理。</li>
+      <li>沿節點鏈找出該項目的每個節點，往根走得到前綴路徑，計數用<strong>該節點的計數</strong> → 條件模式基底。</li>
+      <li>基底中每個項目的計數加總，刪掉 &lt; min_sup 的 → 條件 FP-tree。</li>
+      <li>條件樹的項目和後綴組合，就是含該後綴的頻繁項目集；樹有分支就遞迴，只有一條路徑就直接列組合。</li>
+    </ol>
+  </div>
+
+  <div class="callout">
+    <p class="ctitle">🧮 為什麼前綴路徑的計數要用「後綴節點」的計數？</p>
+    <p>路徑 b:7 → a:4 → e:1 中，e 節點計數 1 代表「恰好有 1 筆交易走過 b → a → e」。b 的 7 包含了不含 e 的交易，所以「b、a 和 e 一起出現」只有 1 次，要用 e 的計數。</p>
+    <p class="ctitle" style="margin-top:.6em">🧮 單一路徑捷徑</p>
+    <p>條件樹只有一條路徑時，路徑上任一組節點都同時出現，支持度 = 這組節點中<strong>最小</strong>的計數。<strong>數字代入</strong>：e 的條件樹是 b:2 → a:2，所以 be、ae、abe 都是 min(2, 2) = 2。</p>
+  </div>
+
+  <div class="widget" id="w-fpg">
+    <p class="w-title">FP-Growth 探勘</p>
+    <p class="w-desc">取自 <a href="w6.html#algo">W6 的 FP-Growth 元件</a>。點一個後綴項目，看它的條件模式基底、條件 FP-tree 和長出來的頻繁樣式。預設 9 筆、min_sup = 2：從 e 開始，合計 13 個頻繁項目集，和 Apriori 相同。</p>
+    <div class="controls">
+      <label>資料 <select id="fg-data"><option value="tdb9">講義 9 筆交易</option><option value="textbook">課本範例（min_sup = 3）</option><option value="practice">練習題 5 筆交易</option></select></label>
+      <label>min_sup count <input type="number" id="fg-min" min="1" max="9" value="2"></label>
+    </div>
+    <div class="controls"><span class="muted">後綴：</span><div class="seg" id="fg-items"></div></div>
+    <div class="row">
+      <div class="col" style="flex:1 1 280px"><div class="readout" id="fg-out" style="margin-top:0"></div></div>
+      <div class="col" style="flex:1 1 220px"><p class="muted" style="margin:0 0 4px;font-size:.88rem">條件 FP-tree</p><div class="canvas-wrap" style="padding:6px"><svg class="tree" id="fg-svg" aria-label="條件 FP-tree"></svg></div></div>
+    </div>
+    <div class="table-wrap" id="fg-table"></div>
+    <div class="readout" id="fg-sum"></div>
+  </div>
+
   <div class="steps">
     <p class="steps-title">範例：每個後綴的條件模式基底</p>
     <ol>
-      <li>e：基底 {b, a}:1、{b, a, c}:1 → 計數 b 2、a 2、c 1 → 留 b, a → 頻繁 e:2、ae:2、be:2、abe:2</li>
+      <li>e：基底 {b, a}:1、{b, a, c}:1 → 計數 b 2、a 2、c 1 → 留 b, a（單一路徑）→ e:2、be:2、ae:2、abe:2</li>
       <li>d：基底 {b}:1、{b, a}:1 → b 2、a 1 → 留 b → d:2、bd:2</li>
-      <li>c：基底 {b}:2、{a}:2、{b, a}:2 → b 4、a 4 → 條件樹有兩條分支，遞迴 → c:6、ac:4、bc:4、abc:2</li>
+      <li>c：基底 {b, a}:2、{b}:2、{a}:2 → b 4、a 4 → 條件樹有兩條分支，要遞迴 → c:6、bc:4、ac:4、abc:2</li>
       <li>a：基底 {b}:4 → a:6、ab:4</li>
-      <li>b：基底是空的 → b:7
-        <span class="why">合起來正好是 Apriori 找到的 13 個頻繁項目集，但只掃了資料庫兩次、沒有產生候選。</span></li>
+      <li>b：在根的正下方，基底是空的 → b:7
+        <span class="why">合起來正好是 Apriori 找到的 13 個，但只掃了資料庫兩次、沒有產生候選。</span></li>
     </ol>
   </div>
+  <div class="callout warn">
+    <p><strong>易錯</strong>：① 前綴路徑不含後綴項目本身。② 條件模式基底的計數是後綴節點的計數，不是路徑上第一個節點的計數。③ F-list 同分時的排序會改變樹的形狀，但不會改變最後的頻繁項目集；考試照題目規定（沒規定就依字母）。</p>
+  </div>
 
-  <h3>1.7 規則評估：Support、Confidence、Lift</h3>
-  $$support(X \Rightarrow Y) = P(X \cup Y) = \frac{count(X \cup Y)}{|D|}, \qquad confidence(X \Rightarrow Y) = \frac{count(X \cup Y)}{count(X)}$$
-  $$lift(X \Rightarrow Y) = \frac{confidence(X \Rightarrow Y)}{support(Y)} = \frac{P(X \cup Y)}{P(X)P(Y)}$$
-  <ul>
-    <li>Lift &gt; 1：正相關（X 出現讓 Y 更可能出現）；= 1：獨立；&lt; 1：負相關。</li>
-    <li>規則產生：對每個頻繁項目集 l 的每個非空真子集 s，規則 s ⇒ (l − s) 的信賴度 = count(l) / count(s)，≥ min_conf 就輸出。支持度一定夠（因為 l 頻繁）。</li>
-    <li>注意 \(X \cup Y\) 是「同時包含 X 和 Y 的交易」，不是「含 X 或含 Y」。</li>
-  </ul>
-  <div class="steps">
-    <p class="steps-title">範例：從 abe 產生規則（|D| = 9）</p>
+  <!-- ---------- A5 ---------- -->
+  <h3 id="a5">A5. 規則評估：Support、Confidence、Lift</h3>
+  <p class="src">📍 網頁筆記 <a href="w4.html#concepts">W4 §2.4 支持度與信賴度</a>、<a href="w4.html#algo">§3.3 產生規則</a>、<a href="w4.html#formula">§4.4 提升度</a>｜講義 DM_week4 第 13～21 頁、第 69 頁（強規則 10 條）；提升度在第 4 頁只提到名稱 <span class="tag add">補充</span></p>
+
+  <div class="callout key">
+    <p class="def">關聯規則 X ⇒ Y 用支持度（多常一起出現）和信賴度（買 X 的人有多少也買 Y）篩選；提升度再檢查這個信賴度是不是只是因為 Y 本來就很常見。</p>
+  </div>
+  $$support(X \Rightarrow Y) = P(X \cup Y) = \frac{\sigma(X \cup Y)}{|D|}, \qquad confidence(X \Rightarrow Y) = P(Y \mid X) = \frac{\sigma(X \cup Y)}{\sigma(X)}$$
+  $$lift(X \Rightarrow Y) = \frac{confidence(X \Rightarrow Y)}{support(Y)} = \frac{P(X \cup Y)}{P(X)\,P(Y)}$$
+
+  <div class="callout">
+    <p class="ctitle">🧮 推導</p>
     <ol>
-      <li>count(abe) = 2 → 每條規則的 support = 2/9 = 22.2%</li>
-      <li>ab ⇒ e：conf = 2/4 = 50%；lift = 0.5 / (2/9) = 2.25（強正相關）</li>
-      <li>e ⇒ ab：conf = 2/2 = 100%；lift = 1 / (4/9) = 2.25
-        <span class="why">同一對 X、Y 的 lift 對調前後項不變；信賴度則會變。</span></li>
-      <li>對照：a ⇒ b：conf = 4/6 = 66.7%，看起來不錯，但 lift = (4/6) / (7/9) = 0.857 &lt; 1，其實是負相關
-        <span class="why">b 本身就出現在 7/9 的交易裡，信賴度 66.7% 反而比「不管 a，b 出現的機率 77.8%」低。這就是只看信賴度的陷阱。</span></li>
+      <li>信賴度是條件機率：\(P(Y \mid X) = \frac{P(X \cup Y)}{P(X)} = \frac{\sigma(X \cup Y)/|D|}{\sigma(X)/|D|} = \frac{\sigma(X \cup Y)}{\sigma(X)}\)，|D| 約掉了。</li>
+      <li>提升度比較「知道 X 之後 Y 的機率」和「Y 原本的機率」：\(\frac{P(Y \mid X)}{P(Y)} = \frac{P(X \cup Y)}{P(X)P(Y)}\)。</li>
+      <li>X、Y 獨立時 \(P(X \cup Y) = P(X)P(Y)\) → lift = 1。&gt; 1 正相關（X 讓 Y 更可能出現），&lt; 1 負相關。</li>
+      <li>分子分母對 X、Y 對稱，所以 lift(X ⇒ Y) = lift(Y ⇒ X)；信賴度沒有這個性質。</li>
+      <li>產生規則：對每個頻繁項目集 l 的每個非空真子集 s，規則 s ⇒ (l − s) 的信賴度 = σ(l) ÷ σ(s)。一個 k-項目集有 \(2^k - 2\) 條候選規則，支持度一定夠（因為 l 頻繁）。</li>
+    </ol>
+    <p><strong>數字代入</strong>（|D| = 9）：ab ⇒ e：support = 2/9 = 22.2%；confidence = σ(abe)/σ(ab) = 2/4 = 50%；lift = 0.5 ÷ (2/9) = 2.25，也可以寫成 \(\frac{2/9}{(4/9)(2/9)} = \frac{9}{4}\)。</p>
+  </div>
+
+  <div class="widget" id="w-rules">
+    <p class="w-title">產生強規則並檢查提升度</p>
+    <p class="w-desc">改自 <a href="w4.html#algo">W4 的規則元件</a>，加上提升度一欄。預設 9 筆、min_sup = 2、min_conf = 60%：強規則 10 條（和講義第 69 頁一致），但其中 a ⇒ b、c ⇒ b 的提升度 &lt; 1。</p>
+    <div class="controls">
+      <label>資料 <select id="ru-data"><option value="tdb9">講義 9 筆交易</option><option value="tdb4">講義 4 筆交易</option><option value="practice">練習題 5 筆交易</option></select></label>
+      <label>min_sup count <input type="number" id="ru-min" min="1" max="9" value="2"></label>
+      <label>min_conf <input type="range" id="ru-conf" min="0" max="100" step="5" value="60"> <span class="val" data-for="ru-conf"></span>%</label>
+      <label><input type="checkbox" id="ru-only" checked> 只顯示強規則</label>
+    </div>
+    <div class="table-wrap" id="ru-table"></div>
+    <div class="readout" id="ru-out"></div>
+  </div>
+
+  <div class="steps">
+    <p class="steps-title">範例：強規則不一定有用</p>
+    <ol>
+      <li>a ⇒ b：σ(ab) = 4、σ(a) = 6 → conf = 4/6 = 66.7% ≥ 60%，是強規則</li>
+      <li>support(b) = 7/9 = 77.8% → lift = (4/6) ÷ (7/9) = 0.857 &lt; 1</li>
+      <li>意思：不管有沒有買 a，買 b 的機率都有 77.8%；買了 a 反而降到 66.7%，a 和 b 是負相關
+        <span class="why">這就是「只看信賴度」的陷阱：Y 本身很常見時，信賴度自然就高。</span></li>
+      <li>對照 e ⇒ ab：conf = 2/2 = 100%，lift = 1 ÷ (4/9) = 2.25，是真的正相關</li>
     </ol>
   </div>
+  <div class="callout warn">
+    <p><strong>易錯</strong>：① \(X \cup Y\) 是「同時包含 X 和 Y 的交易」，不是含 X 或含 Y。② 信賴度的分母是 σ(X)（前項），不是 σ(Y)。③ lift 的分母是 support(Y)，要用比例（除以 |D|），不能用計數。</p>
+  </div>
 
-  <h3>1.8 練習題</h3>
-  <div class="quiz" data-answer="C">
-    <p class="q">1. \(L_2\) = {AB, AC, BC, BD}，Join 之後再 Prune，\(C_3\) 剩下哪些？</p>
-    <div class="opts">
-      <button data-opt="A">(A) {ABC, BCD}</button><button data-opt="B">(B) {ABC, ABD, BCD}</button>
-      <button data-opt="C">(C) {ABC}</button><button data-opt="D">(D) {BCD}</button>
-    </div>
-    <div class="explain" hidden><strong>(C)</strong>。Join：AB + AC → ABC；BC + BD → BCD（AB 和 BC 第一項不同，不能合併）。Prune：ABC 的子集 AB、AC、BC 都在 \(L_2\) → 留；BCD 的子集 CD 不在 → 刪。</div>
+  <h3 id="a-quiz">A 練習題</h3>
+  <div class="quiz">
+    <p class="q"><span class="tag qa">簡答</span>1. 用定義說明為什麼每個 maximal itemset 一定是 closed，舉一個「closed 但不是 maximal」的例子（用 9 筆交易）。</p>
+    <details class="answer"><summary>看解答</summary><div>極大的 X 沒有頻繁的真超集；若有超集 Y 的支持度和 X 一樣，Y 也會頻繁，矛盾，所以 X 一定閉合。例子：ab:4 是閉合的（超集 abc:2、abd:1、abe:2 都比 4 小），但 abc 是頻繁的，所以 ab 不是極大。</div></details>
   </div>
   <div class="quiz">
-    <p class="q">2. 5 筆交易：T1 {A, B, C}、T2 {A, C}、T3 {A, D}、T4 {B, C, E}、T5 {A, B, C, E}。算 A ⇒ C 的 support、confidence、lift。</p>
-    <details class="answer"><summary>看解答</summary><div>count(A) = 4、count(C) = 4、count(AC) = 3。support = 3/5 = 60%；confidence = 3/4 = 75%；lift = 0.75 / (4/5) = 0.9375 &lt; 1，輕微負相關。</div></details>
+    <p class="q"><span class="tag qa">簡答</span>2. Apriori 的 Prune 步驟根據什麼性質？為什麼不用掃資料庫就能刪掉候選？</p>
+    <details class="answer"><summary>看解答</summary><div>Apriori 性質（反單調性）：X ⊆ Y ⇒ σ(Y) ≤ σ(X)。候選只要有一個 (k − 1)-子集不在 \(L_{k-1}\)（不頻繁），它自己的支持度一定更小，不可能頻繁，所以直接刪。</div></details>
   </div>
   <div class="quiz">
-    <p class="q">3. 承上題，min_sup = 2，列出所有 closed 與 maximal 項目集。</p>
-    <details class="answer"><summary>看解答</summary><div>頻繁：A 4、B 3、C 4、E 2、AB 2、AC 3、BC 3、BE 2、CE 2、ABC 2、BCE 2。Closed：A 4、C 4、AC 3、BC 3、ABC 2、BCE 2（B:3 有 BC:3、E:2 有 BE:2 等計數相同的超集合）。Maximal：ABC、BCE。可在 <a href="w4.html">W4 的元件</a>切到練習資料驗算。</div></details>
+    <p class="q"><span class="tag qa">簡答</span>3. FP-Growth 和 Apriori 比，主要優點是什麼？什麼樣的資料 FP-tree 壓縮效果差？</p>
+    <details class="answer"><summary>看解答</summary><div>只掃資料庫兩次、不產生候選；共用前綴讓樹比原資料小，探勘時條件資料庫越來越小。資料很稀疏（交易之間很少共同的項目）時，前綴很少能共用，樹幾乎和原資料一樣大，還要多存指標，可能放不進記憶體。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag qa">簡答</span>4. 某賣場發現「買尿布 ⇒ 買牛奶」的信賴度 80%，店長想把兩者放在一起促銷。你還需要知道什麼數字？為什麼？</p>
+    <details class="answer"><summary>看解答</summary><div>要知道牛奶本身的支持度，才能算提升度。若 90% 的顧客本來就會買牛奶，lift = 0.8 / 0.9 = 0.89 &lt; 1，買尿布的人反而比較少買牛奶，這條規則沒有促銷價值；lift 明顯大於 1 才代表真的有關聯。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>5. \(L_2\) = {AB, AC, AD, BC, BD}。寫出 Join 的結果、Prune 刪掉哪些（原因），以及最後要掃描計數的 \(C_3\)。</p>
+    <details class="answer"><summary>看解答</summary><div>Join（第一個項目相同）：AB + AC → ABC、AB + AD → ABD、AC + AD → ACD、BC + BD → BCD。Prune：ABC 的子集 AB、AC、BC 都在 → 留；ABD 的 AB、AD、BD 都在 → 留；ACD 的 CD 不在 → 刪；BCD 的 CD 不在 → 刪。\(C_3\) = {ABC, ABD}。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>6. 5 筆交易：T1 {A, B, C}、T2 {A, C}、T3 {A, D}、T4 {B, C, E}、T5 {A, B, C, E}。算 A ⇒ C 的 support、confidence、lift，並說明 A、C 的關係。</p>
+    <details class="answer"><summary>看解答</summary><div>σ(A) = 4、σ(C) = 4、σ(AC) = 3。support = 3/5 = 60%；confidence = 3/4 = 75%；lift = 0.75 ÷ (4/5) = 0.9375 &lt; 1，輕微負相關：信賴度看起來很高，但 C 本來就有 80% 的交易會出現。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>7. 承上題，min_sup = 2，列出所有 closed 與 maximal 項目集。</p>
+    <details class="answer"><summary>看解答</summary><div>頻繁：A 4、B 3、C 4、E 2、AB 2、AC 3、BC 3、BE 2、CE 2、ABC 2、BCE 2。閉合：A 4、C 4、AC 3、BC 3、ABC 2、BCE 2（B:3 有 BC:3、E:2 有 BE:2 等支持度一樣的超集）。極大：ABC、BCE。可以在 A1 的格子圖切到「練習題 5 筆交易」驗算。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>8. 承上題，min_sup = 2，寫出 F-list、重排後的交易，以及後綴 E 的條件模式基底和由 E 長出的頻繁項目集。</p>
+    <details class="answer"><summary>看解答</summary><div>計數 A 4、C 4、B 3、E 2（D 1 刪掉）→ F-list = A, C, B, E。重排：T1 ACB、T2 AC、T3 A、T4 CBE、T5 ACBE。樹：A:4 → C:3 → B:2 → E:1，另一支 C:1 → B:1 → E:1。E 的基底 {A, C, B}:1、{C, B}:1 → A 1、C 2、B 2 → 留 C, B（單一路徑 C:2 → B:2）→ E:2、CE:2、BE:2、BCE:2。可以在 A3、A4 的元件切到練習題驗算。</div></details>
   </div>
 
-  <!-- ===================== 2. 分類 ===================== -->
-  <h2 id="cls">2. 分類（Classification）</h2>
+  <!-- =====================================================================
+       B. 分類
+       ===================================================================== -->
+  <h2 id="cls">B. 分類（Classification）</h2>
 
-  <h3>2.1 名詞</h3>
   <div class="table-wrap">
     <table class="glossary">
       <tr><th>英文</th><th>中文</th><th>一句話</th></tr>
-      <tr><td>Class label</td><td>類別標籤</td><td>被指定為預測目標的那個屬性（target attribute），值是離散的類別</td></tr>
-      <tr><td>Training / validation / test set</td><td>訓練／驗證／測試集</td><td>擬合參數／選模型與超參數／只做最後評估</td></tr>
+      <tr><td>Class label</td><td>類別標籤</td><td>被指定為預測目標的屬性，值是離散的類別</td></tr>
+      <tr><td>Training／validation／test set</td><td>訓練／驗證／測試集</td><td>擬合參數／選模型與超參數／只做最後評估</td></tr>
       <tr><td>Entropy</td><td>熵</td><td>類別的不確定性，純節點 = 0</td></tr>
       <tr><td>Information gain</td><td>資訊增益</td><td>分割前的熵 − 分割後的加權熵（ID3）</td></tr>
-      <tr><td>Split information</td><td>分割資訊</td><td>只看各分支筆數的熵，用來懲罰分支多</td></tr>
-      <tr><td>Gain ratio</td><td>增益比</td><td>Gain / SplitInfo（C4.5）</td></tr>
+      <tr><td>Split information</td><td>分割資訊</td><td>只看各分支筆數比例的熵，懲罰分支多</td></tr>
+      <tr><td>Gain ratio</td><td>增益比</td><td>Gain ÷ SplitInfo（C4.5）</td></tr>
       <tr><td>Gini impurity</td><td>Gini 不純度</td><td>\(1 - \sum p_i^2\)，CART 用</td></tr>
-      <tr><td>Prior / likelihood / posterior</td><td>先驗／概似／後驗</td><td>\(P(C)\)／\(P(X \mid C)\)／\(P(C \mid X)\)</td></tr>
-      <tr><td>Margin</td><td>邊界</td><td>SVM 兩條邊界線的距離 \(2/\lVert w \rVert\)</td></tr>
+      <tr><td>Prior／likelihood／posterior</td><td>先驗／概似／後驗</td><td>\(P(C)\)／\(P(X \mid C)\)／\(P(C \mid X)\)</td></tr>
+      <tr><td>Hyperplane／margin</td><td>超平面／邊界</td><td>\(w^Tx + b = 0\)；兩條邊界線的距離 \(2/\lVert w \rVert\)</td></tr>
       <tr><td>Support vector</td><td>支援向量</td><td>落在邊界上、決定超平面的資料點</td></tr>
-      <tr><td>Base classifier</td><td>基礎分類器</td><td>集成方法裡的每一個成員</td></tr>
+      <tr><td>Slack variable ξ</td><td>鬆弛變數</td><td>軟邊界中允許某點違反邊界的量</td></tr>
+      <tr><td>Base classifier／ensemble</td><td>基礎分類器／集成</td><td>集成由多個基礎分類器投票組成</td></tr>
     </table>
   </div>
-  <p><strong>Class label 是什麼</strong>：分類資料的每筆物件有一組屬性（特徵）和一個類別標籤；類別標籤也是屬性之一，只是被指定成要預測的目標。例：影像特徵是顏色、形狀、紋理，類別標籤是 Cat 或 Dog。分類是學一個 \(f: X \to Y\)，給沒有標籤的新物件預測它的類別。</p>
 
-  <h3>2.2 決策樹：怎麼選最好的分割</h3>
+  <!-- ---------- B1 ---------- -->
+  <h3 id="b1">B1. 類別標籤與分類流程（Class labels）</h3>
+  <p class="src">📍 網頁筆記 <a href="w7.html#concepts">W7 §2.1～2.3</a>｜講義 DM_week7 第 6～12 頁（分類是什麼第 6～9 頁，兩階段第 10～11 頁，三種資料集第 12 頁）</p>
+
+  <div class="callout key">
+    <p class="def">分類資料的每筆物件有一組屬性和一個類別標籤；類別標籤也是屬性之一，只是被指定成要預測的目標（target attribute）。分類就是從有標籤的資料學一個函數 \(f: X \to Y\)，替沒有標籤的新物件預測類別。</p>
+    <ul>
+      <li>例：影像的屬性是顏色、形狀、紋理，類別標籤是 Cat 或 Dog；W7 的 buy_computer 資料中，age、income、student、credit_rating 是屬性，buy_computer（yes／no）是類別標籤。</li>
+      <li>類別標籤是<strong>離散</strong>的；要預測連續數值是迴歸（regression），不是分類。</li>
+      <li>分類是監督式學習（訓練資料有標籤）；分群是非監督式（沒有標籤，見 D）。</li>
+    </ul>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>階段</th><th>做什麼</th><th>用哪份資料</th></tr>
+      <tr><td>① 模型建構（learning）</td><td>從有標籤的資料學出規則、決策樹或公式</td><td>訓練集（training set）</td></tr>
+      <tr><td>（選模型）</td><td>比較不同模型或超參數（樹深、k、C…）</td><td>驗證集（validation set）</td></tr>
+      <tr><td>② 模型使用（classification）</td><td>先估計準確率，夠好才拿去分類新資料</td><td>測試集（test set），必須和訓練集無關</td></tr>
+    </table>
+  </div>
+  <div class="callout">
+    <p class="ctitle">🧮 數字代入</p>
+    <p>準確率 = 測試集中預測正確的筆數 ÷ 測試集筆數。測試集 50 筆、對 42 筆 → 42/50 = 84%。如果拿訓練資料來算，準確率會偏高（模型看過答案），這也是 C1 過度配適要談的事。</p>
+  </div>
+
+  <!-- ---------- B2 ---------- -->
+  <h3 id="b2">B2. 決策樹：怎麼選最好的分割屬性</h3>
+  <p class="src">📍 網頁筆記 <a href="w7.html#algo">W7 §3.3～3.5</a>、<a href="w7.html#formula">§4.1～4.4 公式</a>｜講義 DM_week7 第 54～67 頁（熵第 56 頁、資訊增益第 57 頁、增益比第 62～65 頁、Gini 第 66～67 頁）</p>
+
+  <div class="callout key">
+    <p class="def">決策樹由上而下、貪婪地長：每個節點選一個「分割後最純」的屬性，純度用熵（ID3 的資訊增益、C4.5 的增益比）或 Gini（CART）來量；節點純了或沒有屬性可用就變葉節點。</p>
+  </div>
   $$Info(D) = -\sum_i p_i \log_2 p_i, \qquad Info_A(D) = \sum_j \frac{|D_j|}{|D|} Info(D_j), \qquad Gain(A) = Info(D) - Info_A(D)$$
   $$SplitInfo_A(D) = -\sum_j \frac{|D_j|}{|D|}\log_2\frac{|D_j|}{|D|}, \qquad GainRatio(A) = \frac{Gain(A)}{SplitInfo_A(D)}$$
   $$Gini(D) = 1 - \sum_i p_i^2, \qquad Gini_A(D) = \sum_j \frac{|D_j|}{|D|} Gini(D_j), \qquad \Delta Gini(A) = Gini(D) - Gini_A(D)$$
-  <ol>
-    <li>算整份資料的 Info(D)（或 Gini(D)）。</li>
-    <li>對每個屬性：依屬性值分組，數每組的類別筆數，算每組的熵（或 Gini），再用筆數比例加權平均。</li>
-    <li>Gain、GainRatio、ΔGini 選<strong>最大</strong>；\(Info_A\)、\(Gini_A\) 選<strong>最小</strong>。</li>
-    <li>選出的屬性當節點，每個分支遞迴做同樣的事；純節點或沒屬性可用就停。</li>
-  </ol>
+
   <div class="callout">
-    <p>常用的熵值（背起來省時間）：\(H(1/2, 1/2) = 1\)、\(H(1/4, 3/4) = 0.811\)、\(H(1/3, 2/3) = 0.918\)、\(H(2/5, 3/5) = 0.971\)、\(H(1/5, 4/5) = 0.722\)、\(H(9/14, 5/14) = 0.940\)。</p>
+    <p class="ctitle">🧮 推導</p>
+    <ol>
+      <li><strong>熵</strong>：機率 p 的事件發生，帶來 \(-\log_2 p\) 位元的資訊（越不可能越驚訝）。熵是對所有類別取期望值：\(Info(D) = \sum_i p_i(-\log_2 p_i)\)。全部同一類 → 0；兩類各半 → \(-2 \times \frac{1}{2}\log_2\frac{1}{2} = 1\)（最亂）。</li>
+      <li><strong>資訊增益</strong>：分割後每個分支 \(D_j\) 還剩多少不確定性，用筆數比例加權平均，得到 \(Info_A(D)\)；減少的量就是增益。選 Gain 最大，等於選 \(Info_A(D)\) 最小。</li>
+      <li><strong>增益比</strong>：資訊增益偏好分支很多的屬性。極端例子是 ID：每支只有 1 筆、全部是純的，\(Info_{ID} = 0\)，增益最大，但完全不能泛化。SplitInfo 是「分到哪一支」本身的熵，n 筆分成 n 支時 \(= \log_2 n\) 很大，除下去就把分支多的懲罰掉。</li>
+      <li><strong>Gini</strong>：隨機抽一筆，再依節點中的類別比例隨機給它一個標籤，標錯的機率是 \(\sum_i p_i(1 - p_i) = \sum_i p_i - \sum_i p_i^2 = 1 - \sum_i p_i^2\)。純節點 = 0，兩類各半 = 0.5。</li>
+    </ol>
+    <p>常用熵值（背起來省時間）：\(H(\tfrac12, \tfrac12) = 1\)、\(H(\tfrac14, \tfrac34) = 0.811\)、\(H(\tfrac13, \tfrac23) = 0.918\)、\(H(\tfrac25, \tfrac35) = 0.971\)、\(H(\tfrac15, \tfrac45) = 0.722\)、\(H(\tfrac{9}{14}, \tfrac{5}{14}) = 0.940\)。</p>
+    <p><strong>數字代入</strong>：yes 1、no 3 → \(-(\tfrac14\log_2\tfrac14 + \tfrac34\log_2\tfrac34) = 0.5 + 0.311 = 0.811\)；Gini = \(1 - (\tfrac14)^2 - (\tfrac34)^2 = 1 - 0.0625 - 0.5625 = 0.375\)。</p>
   </div>
 
+  <div class="widget" id="w-impurity">
+    <p class="w-title">熵與 Gini 計算器</p>
+    <p class="w-desc">取自 <a href="w7.html#concepts">W7 的計算器</a>。輸入一個節點中各類別的筆數，看熵與 Gini 的完整算式。兩類時下圖標出目前位置：兩條曲線都在 p = 0.5 最高、在兩端是 0。</p>
+    <div class="controls">
+      <label>類別 1 <input type="number" id="imp-a" min="0" max="99" value="1"></label>
+      <label>類別 2 <input type="number" id="imp-b" min="0" max="99" value="3"></label>
+      <label>類別 3 <input type="number" id="imp-c" min="0" max="99" value="0"></label>
+    </div>
+    <div class="controls"><span class="muted">例子：</span><div class="seg" id="imp-presets"></div></div>
+    <div class="readout" id="imp-out"></div>
+    <div class="canvas-wrap" style="margin-top:10px;padding:6px"><svg class="plot curve" id="imp-svg" aria-label="兩類別的熵與 Gini 曲線"></svg></div>
+    <div class="legend"><span><i style="border-color:var(--c-b);background:var(--c-b)"></i>熵 H(p)</span><span><i style="border-color:var(--c-c);background:var(--c-c)"></i>Gini(p)</span></div>
+  </div>
+
+  <p>下面這份 8 筆小資料 <span class="tag add">補充</span> 是自己設計的（考試的規模大概就是這樣），B2、B3 都用它。</p>
   <div class="table-wrap">
     <table>
       <tr><th class="num">#</th><th>Outlook</th><th>Wind</th><th>Play</th><th class="num">#</th><th>Outlook</th><th>Wind</th><th>Play</th></tr>
@@ -252,43 +493,66 @@
       <tr><td class="num">4</td><td>rain</td><td>weak</td><td>yes</td><td class="num">8</td><td>rain</td><td>weak</td><td>yes</td></tr>
     </table>
   </div>
-  <p><span class="tag add">補充</span>自己設計的 8 筆小資料（考試的規模大概就是這樣），2.2 和 2.3 都用它。</p>
+
   <div class="steps">
     <p class="steps-title">範例：Outlook 還是 Wind？三種量度都算一次</p>
     <ol>
       <li>yes 4、no 4 → Info(D) = 1、Gini(D) = 1 − 0.5² − 0.5² = 0.5</li>
-      <li>Outlook：sunny 4 筆（yes 1、no 3）、rain 4 筆（yes 3、no 1）→ 兩邊熵都是 0.811 → \(Info_{Outlook}\) = 0.811 → Gain = 0.189</li>
-      <li>Wind：weak 6 筆（yes 4、no 2）熵 0.918、strong 2 筆（yes 0、no 2）熵 0 → \(Info_{Wind}\) = 6/8 × 0.918 = 0.689 → Gain = 0.311</li>
-      <li>SplitInfo：Outlook 4、4 → 1；Wind 6、2 → \(-0.75\log_2 0.75 - 0.25\log_2 0.25\) = 0.811 → GainRatio：Outlook 0.189、Wind 0.384</li>
-      <li>Gini：Outlook 兩邊各 1 − 0.25² − 0.75² = 0.375 → 0.375；Wind：weak 1 − (4/6)² − (2/6)² = 0.444、strong 0 → 6/8 × 0.444 = 0.333</li>
+      <li>Outlook：sunny 4 筆（yes 1、no 3）、rain 4 筆（yes 3、no 1）→ 兩邊熵都是 0.811 → \(Info_{Outlook} = \tfrac48 \times 0.811 + \tfrac48 \times 0.811 = 0.811\) → Gain = 1 − 0.811 = 0.189</li>
+      <li>Wind：weak 6 筆（yes 4、no 2）熵 0.918、strong 2 筆（yes 0、no 2）熵 0 → \(Info_{Wind} = \tfrac68 \times 0.918 + \tfrac28 \times 0 = 0.689\) → Gain = 0.311</li>
+      <li>SplitInfo：Outlook 4、4 → 1；Wind 6、2 → \(-\tfrac68\log_2\tfrac68 - \tfrac28\log_2\tfrac28 = 0.811\) → GainRatio：Outlook 0.189 ÷ 1 = 0.189、Wind 0.311 ÷ 0.811 = 0.384</li>
+      <li>Gini：Outlook 兩邊都是 0.375 → \(Gini_{Outlook}\) = 0.375；Wind：weak \(1 - (\tfrac46)^2 - (\tfrac26)^2 = 0.444\)、strong 0 → \(\tfrac68 \times 0.444 = 0.333\)</li>
       <li>三種量度都選 <strong>Wind</strong>：Gain 0.311 &gt; 0.189、GainRatio 0.384 &gt; 0.189、\(Gini_A\) 0.333 &lt; 0.375
-        <span class="why">Wind = strong 那支是純的（全部 no），直接變成葉節點；weak 那支 6 筆再用 Outlook 切下去。</span></li>
+        <span class="why">Wind = strong 那支是純的（全部 no），直接變成葉節點；weak 那支 6 筆再用 Outlook 切（練習題 B-5）。</span></li>
     </ol>
   </div>
 
-  <h3>2.3 單純貝氏分類器（Naïve Bayesian）<span class="tag add">補充</span></h3>
+  <div class="widget" id="w-split">
+    <p class="w-title">屬性評分表</p>
+    <p class="w-desc">改自 <a href="w7.html#algo">W7 的評分表</a>，多了本頁的 8 筆 Play 資料。每個屬性的資訊增益、增益比和 Gini 一次算出來，綠底是各欄的最佳值；點一列看完整算式。buy_computer 14 筆：Gain(age) = 0.2467 最大（講義寫 0.246，無條件捨去）。</p>
+    <div class="controls">
+      <label>資料 <select id="sp-data"><option value="play">8 筆 Play（本頁）</option><option value="play-weak">Play 中 Wind = weak 的 6 筆</option><option value="all">buy_computer 14 筆（W7 第 21 頁）</option><option value="youth">buy_computer 中 age = youth（5 筆）</option><option value="senior">buy_computer 中 age = senior（5 筆）</option></select></label>
+      <label><input type="checkbox" id="sp-id"> 加入 ID 屬性 <span class="tag add">補充</span></label>
+    </div>
+    <div class="table-wrap" id="sp-table"></div>
+    <div class="readout" id="sp-out"></div>
+  </div>
+  <div class="callout warn">
+    <p><strong>易錯</strong>：① Gain、GainRatio、ΔGini 選<strong>最大</strong>；\(Info_A\)、\(Gini_A\) 選<strong>最小</strong>。② 加權平均的權重是「該分支的筆數 ÷ 父節點筆數」，不是 1/分支數。③ 熵裡的 \(0 \log_2 0\) 當作 0。④ 只問「選哪個屬性」時，Info(D) 對每個屬性都一樣，比 \(Info_A\) 就夠了。</p>
+  </div>
+
+  <!-- ---------- B3 ---------- -->
+  <h3 id="b3">B3. 單純貝氏分類器（Naïve Bayesian）<span class="tag add">補充</span></h3>
+  <p class="src">📍 沒有對應的講義（雲端硬碟沒有 W8 講義），依教科書（Han）第 8.3 節整理；計算器可以切到 <a href="w7.html#concepts">W7</a> 的 buy_computer 資料，和教科書的例子對照。</p>
+
   <div class="callout key">
     <p class="def">單純貝氏用貝氏定理算每個類別的後驗機率 \(P(C_i \mid X)\)，選最大的類別；「單純」是假設在給定類別下，各屬性彼此條件獨立，所以概似可以拆成每個屬性的乘積。</p>
-    <ul>
-      <li>\(P(C_i \mid X) = \frac{P(X \mid C_i)P(C_i)}{P(X)}\)；P(X) 對每個類別都一樣，比大小時可以省略。</li>
-      <li>條件獨立：\(P(X \mid C_i) = \prod_k P(x_k \mid C_i)\)。</li>
-      <li>類別屬性：\(P(x_k \mid C_i)\) = 類別 \(C_i\) 中屬性值為 \(x_k\) 的筆數 ÷ 類別 \(C_i\) 的筆數。</li>
-      <li>零機率問題：只要有一個 \(P(x_k \mid C_i) = 0\)，整個乘積就是 0。用拉普拉斯修正（Laplace correction）：分子 +1、分母 + 該屬性的值數。</li>
-      <li><span class="tag add">補充</span>連續屬性通常假設常態分布：\(P(x_k \mid C_i) = \frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x - \mu)^2}{2\sigma^2}}\)，μ、σ 用該類別的資料算。</li>
-    </ul>
   </div>
-  $$P(C_i \mid X) \propto P(C_i)\prod_{k=1}^{n} P(x_k \mid C_i), \qquad \text{預測} = \arg\max_i P(C_i)\prod_k P(x_k \mid C_i)$$
-  <div class="steps">
-    <p class="steps-title">範例：用上面 8 筆資料，預測 X = (Outlook = sunny, Wind = weak)</p>
+  $$P(C_i \mid X) = \frac{P(X \mid C_i)P(C_i)}{P(X)} \;\propto\; P(C_i)\prod_{k=1}^{n} P(x_k \mid C_i), \qquad \text{預測} = \arg\max_i P(C_i)\prod_k P(x_k \mid C_i)$$
+
+  <div class="callout">
+    <p class="ctitle">🧮 推導</p>
     <ol>
-      <li>先驗：P(yes) = 4/8、P(no) = 4/8</li>
-      <li>yes 類（4 筆）：P(sunny | yes) = 1/4、P(weak | yes) = 4/4</li>
-      <li>no 類（4 筆）：P(sunny | no) = 3/4、P(weak | no) = 2/4</li>
-      <li>yes：0.5 × 1/4 × 1 = 0.125；no：0.5 × 3/4 × 2/4 = 0.1875</li>
-      <li>0.1875 &gt; 0.125 → 預測 <strong>Play = no</strong>
-        <span class="why">若要寫出真正的機率：P(no | X) = 0.1875 / (0.125 + 0.1875) = 0.6。</span></li>
+      <li>條件機率的定義：\(P(C \cap X) = P(C \mid X)P(X) = P(X \mid C)P(C)\)，移項得到貝氏定理 \(P(C \mid X) = \frac{P(X \mid C)P(C)}{P(X)}\)。</li>
+      <li>P(X) 對每個類別都一樣，比大小時可以不算，只比分子 \(P(X \mid C_i)P(C_i)\)。</li>
+      <li>\(P(X \mid C_i) = P(x_1, \dots, x_n \mid C_i)\) 要估計所有屬性值的組合，資料不夠。假設條件獨立後 \(= \prod_k P(x_k \mid C_i)\)，每一項只要數「類別 \(C_i\) 中屬性值是 \(x_k\) 的筆數 ÷ 類別 \(C_i\) 的筆數」。</li>
+      <li><strong>零機率</strong>：只要一個 \(P(x_k \mid C_i) = 0\)，整個乘積就是 0，其他屬性再支持也沒用。拉普拉斯修正（Laplace correction）：\(P(x_k \mid C_i) = \frac{n_{x_k} + 1}{n_{C_i} + v}\)，v 是該屬性的值數，修正後每個屬性的條件機率加總仍然是 1。</li>
+      <li>連續屬性通常假設常態分布：\(P(x_k \mid C_i) = \frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x - \mu)^2}{2\sigma^2}}\)，μ、σ 用類別 \(C_i\) 的資料算。</li>
     </ol>
+    <p><strong>數字代入</strong>：8 筆 Play，X = (sunny, weak)：yes：\(\tfrac48 \times \tfrac14 \times \tfrac44 = 0.125\)；no：\(\tfrac48 \times \tfrac34 \times \tfrac24 = 0.1875\) → 預測 no。正規化：P(no | X) = 0.1875 ÷ (0.125 + 0.1875) = 0.6。</p>
   </div>
+
+  <div class="widget" id="w-nb">
+    <p class="w-title">單純貝氏計算器</p>
+    <p class="w-desc">選新資料的屬性值，看每個類別的乘積。可以切換資料：8 筆 Play 或教科書的 14 筆 buy_computer（W7 用的同一份）。教科書例子 X = (youth, medium, student = yes, fair) → yes 0.028、no 0.007 → yes。</p>
+    <div class="controls">
+      <label>資料 <select id="nb-data"><option value="play">8 筆 Play（本頁）</option><option value="buy">14 筆 buy_computer</option></select></label>
+      <label><input type="checkbox" id="nb-lap"> 拉普拉斯修正</label>
+    </div>
+    <div class="controls" id="nb-x"></div>
+    <div class="readout" id="nb-out"></div>
+  </div>
+
   <div class="steps">
     <p class="steps-title">範例：零機率與拉普拉斯修正，X = (rain, strong)</p>
     <ol>
@@ -299,253 +563,541 @@
         <span class="why">教科書的例子：1000 筆中 income = low 0 筆、medium 990、high 10 → 修正後 1/1003、991/1003、11/1003，和原本的比例幾乎一樣。</span></li>
     </ol>
   </div>
-
-  <div class="widget" id="w-nb">
-    <p class="w-title">單純貝氏計算器</p>
-    <p class="w-desc">選新資料的屬性值，看每個類別的乘積。可以切換資料：8 筆 Play 或教科書的 14 筆 buy_computer（W7 用的同一份）；教科書例子 X = (youth, medium, student = yes, fair) → yes 0.028、no 0.007 → yes。</p>
-    <div class="controls">
-      <label>資料 <select id="nb-data"><option value="play">8 筆 Play（本頁）</option><option value="buy">14 筆 buy_computer</option></select></label>
-      <label><input type="checkbox" id="nb-lap"> 拉普拉斯修正</label>
-    </div>
-    <div class="controls" id="nb-x"></div>
-    <div class="readout" id="nb-out"></div>
+  <div class="callout warn">
+    <p><strong>易錯</strong>：① 先驗 P(C) 別忘了乘。② 條件機率的分母是「該類別的筆數」，不是全部筆數。③ 拉普拉斯的分母加的是「該屬性的值數」，每個屬性各算各的。④ 條件獨立在現實中常不成立（例如 income 和 age 相關），但單純貝氏通常還是分得不錯。</p>
   </div>
 
-  <h3>2.4 支援向量機（SVM）：目標函數</h3>
+  <!-- ---------- B4 ---------- -->
+  <h3 id="b4">B4. 支援向量機（SVM）的目標函數</h3>
+  <p class="src">📍 網頁筆記 <a href="w9.html#algo">W9 §3.3～3.4</a>、<a href="w9.html#formula">§4.4 SVM 公式</a>｜講義 DM_week9 第 30～41 頁（目標函數第 37～41 頁，軟邊界第 41 頁）</p>
+
   <div class="callout key">
-    <p class="def">SVM 的目標是在所有能分開兩類的超平面 \(w^Tx + b = 0\) 中，找邊界（margin）\(2/\lVert w \rVert\) 最大的那一個；等價於在 \(y_i(w^Tx_i + b) \ge 1\) 的限制下最小化 \(\lVert w \rVert^2/2\)。</p>
+    <p class="def">SVM 在所有能分開兩類的超平面 \(w^Tx + b = 0\) 中，找邊界（margin）\(2/\lVert w \rVert\) 最大的那一個；等價於在 \(y_i(w^Tx_i + b) \ge 1\) 的限制下最小化 \(\lVert w \rVert^2/2\)。</p>
   </div>
   $$\min_{w, b}\ \frac{\lVert w \rVert^2}{2} \quad \text{s.t.}\quad y_i(w^Tx_i + b) \ge 1,\ \ i = 1, \dots, n \qquad (y_i \in \{-1, +1\})$$
-  $$\text{Soft margin：}\ \min_{w, b, \xi}\ \frac{\lVert w \rVert^2}{2} + C\sum_i \xi_i \quad \text{s.t.}\quad y_i(w^Tx_i + b) \ge 1 - \xi_i,\ \xi_i \ge 0$$
-  <ul>
-    <li>為什麼最小化 \(\lVert w \rVert^2/2\)：邊界 = \(2/\lVert w \rVert\)，最大化它等於最小化 \(\lVert w \rVert\)；取平方、除以 2 是為了好微分。</li>
-    <li>限制條件的意思：正類要在 \(w^Tx + b \ge 1\) 那側、負類要在 \(\le -1\) 那側，兩條線之間（邊界內）不能有訓練資料。</li>
-    <li>預測：算 \(f(x) = w^Tx + b\)，≥ 0 → +1、&lt; 0 → −1。</li>
-    <li>C 大 → 違規重罰、邊界窄（容易過度配適）；C 小 → 邊界寬、允許違規。核技巧：\(K(x, z) = \phi(x)^T\phi(z)\)，不用真的轉到高維空間。</li>
-  </ul>
-  <div class="steps">
-    <p class="steps-title">範例：給定 w、b，檢查與預測</p>
+  $$\text{Soft margin：}\ \min_{w, b, \xi}\ \frac{\lVert w \rVert^2}{2} + C\sum_i \xi_i \quad \text{s.t.}\quad y_i(w^Tx_i + b) \ge 1 - \xi_i,\ \ \xi_i \ge 0$$
+
+  <div class="callout">
+    <p class="ctitle">🧮 推導：邊界為什麼是 \(2/\lVert w \rVert\)</p>
     <ol>
-      <li>w = (1, 1)、b = −3 → 決策邊界 \(x_1 + x_2 = 3\)；邊界寬度 = \(2/\sqrt{1^2 + 1^2} = 2/\sqrt{2} = 1.414\)</li>
-      <li>訓練點 (1, 1) 標籤 −1：f = 1 + 1 − 3 = −1 → \(y f = 1 \ge 1\) ✓，剛好在邊界上 → 支援向量</li>
-      <li>訓練點 (2, 2) 標籤 +1：f = 1 → \(y f = 1\) ✓，也是支援向量</li>
-      <li>訓練點 (0, 1) 標籤 −1：f = −2 → \(y f = 2\) ✓，在邊界外</li>
-      <li>新資料 (2.2, 0.5)：f = −0.3 &lt; 0 → 預測 −1（落在邊界內，但仍依正負號分類）
-        <span class="why">只有 (1, 1) 和 (2, 2) 兩點時，最佳邊界就是它們的距離 \(\sqrt{2}\)，所以 \(\lVert w \rVert = \sqrt{2}\)，和 w = (1, 1) 一致。</span></li>
+      <li>點 \(x_0\) 到超平面 \(w^Tx + b = 0\) 的距離是 \(\frac{|w^Tx_0 + b|}{\lVert w \rVert}\)（w 是法向量，把 \(x_0\) 投影到 w 的方向）。</li>
+      <li>w、b 同乘一個常數，超平面不變。所以可以規定：離超平面最近的點（支援向量）滿足 \(|w^Tx + b| = 1\)，也就是兩條邊界線是 \(w^Tx + b = +1\) 和 \(-1\)。</li>
+      <li>支援向量到超平面的距離 = \(1/\lVert w \rVert\)，兩側加起來，邊界寬度 = \(2/\lVert w \rVert\)。</li>
+      <li>最大化 \(2/\lVert w \rVert\) ⇔ 最小化 \(\lVert w \rVert\) ⇔ 最小化 \(\lVert w \rVert^2/2\)（平方去掉根號、除以 2 讓微分好看，最佳解不變）。</li>
+      <li>限制條件：正類要在 \(w^Tx + b \ge 1\) 那側、負類在 \(\le -1\) 那側，乘上 \(y_i\) 合成一條：\(y_i(w^Tx_i + b) \ge 1\)，邊界內不能有訓練資料。</li>
+      <li>軟邊界：資料分不開時，允許每個點違規 \(\xi_i\)，並在目標函數加上罰金 \(C\sum\xi_i\)。C 大 → 違規很貴、邊界窄（容易過度配適）；C 小 → 邊界寬、容忍違規。</li>
+    </ol>
+    <p><strong>數字代入</strong>：w = (1, 1)、b = −3 → \(\lVert w \rVert = \sqrt{1^2 + 1^2} = \sqrt2\)，邊界寬度 = \(2/\sqrt2 = 1.414\)。點 (2, 2)：\(f = 2 + 2 - 3 = 1\)，到超平面的距離 = \(1/\sqrt2 = 0.707\)，剛好是邊界的一半 → 支援向量。</p>
+  </div>
+
+  <div class="widget" id="w-svmcalc">
+    <p class="w-title">SVM 數字代入</p>
+    <p class="w-desc">輸入 w、b 和一個點（含標籤），看 f(x)、預測、到超平面的距離，以及它是支援向量、在邊界外、在邊界內還是被分錯。預設是下面範例的 w = (1, 1)、b = −3。</p>
+    <div class="controls">
+      <label>w₁ <input type="number" id="sc-w1" step="0.5" value="1"></label>
+      <label>w₂ <input type="number" id="sc-w2" step="0.5" value="1"></label>
+      <label>b <input type="number" id="sc-b" step="0.5" value="-3"></label>
+    </div>
+    <div class="controls">
+      <label>x₁ <input type="number" id="sc-x1" step="0.1" value="2"></label>
+      <label>x₂ <input type="number" id="sc-x2" step="0.1" value="2"></label>
+      <label>標籤 y <select id="sc-y"><option value="1">+1</option><option value="-1">−1</option></select></label>
+    </div>
+    <div class="row">
+      <div class="col" style="flex:1 1 280px"><div class="canvas-wrap" style="padding:6px"><svg class="plot" id="sc-svg" aria-label="超平面與邊界"></svg></div></div>
+      <div class="col" style="flex:1 1 260px"><div class="readout" id="sc-out" style="margin-top:0"></div></div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <p class="steps-title">範例：給定 w、b，檢查限制條件與預測</p>
+    <ol>
+      <li>w = (1, 1)、b = −3 → 決策邊界 \(x_1 + x_2 = 3\)；邊界寬度 = \(2/\sqrt{2} = 1.414\)</li>
+      <li>訓練點 (1, 1)、y = −1：f = 1 + 1 − 3 = −1 → \(y f = 1 \ge 1\) ✓，剛好在邊界上 → 支援向量</li>
+      <li>訓練點 (2, 2)、y = +1：f = 1 → \(y f = 1\) ✓，也是支援向量</li>
+      <li>訓練點 (0, 1)、y = −1：f = −2 → \(y f = 2\) ✓，在邊界外</li>
+      <li>新資料 (2.2, 0.5)：f = −0.3 &lt; 0 → 預測 −1（落在邊界內，但分類只看正負號）
+        <span class="why">只有 (1, 1)、(2, 2) 兩點時，最佳邊界就是它們的距離 \(\sqrt{2}\)，所以 \(\lVert w \rVert = \sqrt{2}\)，和 w = (1, 1) 一致。</span></li>
     </ol>
   </div>
 
-  <h3>2.5 集成（Ensemble）：錯誤率怎麼算</h3>
+  <div class="widget" id="w-svm">
+    <p class="w-title">線性 SVM 與參數 C</p>
+    <p class="w-desc">取自 <a href="w9.html#algo">W9 的 SVM 元件</a>。實線是決策邊界 f(x) = 0，虛線是 f(x) = ±1；外圈的點是支援向量（λ &gt; 0）。點畫面可以加入資料點，加一個跑到對面的點，再調 C 看邊界怎麼變。</p>
+    <div class="controls">
+      <label>log₁₀ C <input type="range" id="svm-c" min="-2" max="2" step="0.25" value="0"><span class="val" data-for="svm-c"></span></label>
+      <span class="muted">點擊加入：</span>
+      <div class="seg" id="svm-cls"><button class="btn" type="button" data-c="1" aria-pressed="true">+1（藍）</button><button class="btn" type="button" data-c="-1" aria-pressed="false">−1（紅）</button></div>
+      <button class="btn" type="button" id="svm-reset">重設資料</button>
+    </div>
+    <div class="canvas-wrap" style="padding:6px"><svg class="plot click" id="svm-svg" aria-label="SVM"></svg></div>
+    <div class="readout" id="svm-out"></div>
+  </div>
+  <div class="callout warn">
+    <p><strong>易錯</strong>：① 邊界寬度是 \(2/\lVert w \rVert\)，不是 \(1/\lVert w \rVert\)（那是單邊）。② 預測看 f(x) 的正負號；\(y f \ge 1\) 是訓練時的限制條件。③ 只有支援向量決定超平面，刪掉其他點，解不變。④ 非線性資料用核技巧 \(K(x, z) = \phi(x)^T\phi(z)\)，不用真的轉到高維空間（<a href="w9.html#algo">W9 §3.5</a>）。</p>
+  </div>
+
+  <!-- ---------- B5 ---------- -->
+  <h3 id="b5">B5. 集成（Ensemble）的錯誤率</h3>
+  <p class="src">📍 網頁筆記 <a href="w9.html#algo">W9 §3.7～3.8</a>、<a href="w9.html#formula">§4.6 公式</a>｜講義 DM_week9 第 51～55 頁（25 個分類器的例子第 54 頁）</p>
+
   <div class="callout key">
-    <p class="def">n 個彼此獨立、錯誤率都是 ε 的基礎分類器做多數決時，集成會錯 ⇔ 超過一半的分類器同時錯，所以錯誤率是二項分布「錯的個數 ≥ ⌊n/2⌋ + 1」的機率。</p>
+    <p class="def">n 個彼此獨立、錯誤率都是 ε 的基礎分類器做多數決時，集成會錯 ⇔ 超過一半同時錯，所以錯誤率是二項分布「錯的個數 ≥ ⌊n/2⌋ + 1」的機率。</p>
   </div>
   $$e_{ensemble} = \sum_{i = \lfloor n/2 \rfloor + 1}^{n} \binom{n}{i}\varepsilon^i(1 - \varepsilon)^{n - i}$$
-  <ul>
-    <li>講義：n = 25、ε = 0.35 → \(\sum_{i=13}^{25}\) … = 0.06。若 25 個預測完全一樣（完全相關），錯誤率還是 0.35。</li>
-    <li>前提：ε &lt; 0.5 而且分類器之間的錯誤不要高度相關；ε &gt; 0.5 時集成更差。</li>
-    <li>Bagging：取後放回抽 n 筆，每筆被抽到的機率 \(1 - (1 - 1/n)^n \to 0.632\)。Boosting：依序訓練，錯分的樣本權重提高。</li>
-  </ul>
+
+  <div class="callout">
+    <p class="ctitle">🧮 推導</p>
+    <ol>
+      <li>每個分類器對一筆資料「錯」的機率是 ε，彼此獨立 → 錯的個數 \(K \sim \text{Binomial}(n, \varepsilon)\)。</li>
+      <li>剛好 i 個錯的機率：先選哪 i 個錯 \(\binom{n}{i}\) 種，每種的機率 \(\varepsilon^i(1 - \varepsilon)^{n-i}\)。</li>
+      <li>多數決錯 ⇔ \(K \ge \lfloor n/2 \rfloor + 1\)，把這些 i 的機率加起來。</li>
+      <li>條件：ε &lt; 0.5 而且分類器錯在不同地方（獨立）。若 n 個預測完全一樣，集成錯誤率還是 ε；ε &gt; 0.5 時多數決反而更糟。</li>
+      <li>Bagging 的 bootstrap：每次抽到某一筆的機率 1/n，抽 n 次都沒抽到的機率 \((1 - 1/n)^n \to e^{-1} = 0.368\)，所以每份樣本大約含 63.2% 的不同原始資料。</li>
+    </ol>
+    <p><strong>數字代入</strong>：講義 n = 25、ε = 0.35：\(\sum_{i=13}^{25}\binom{25}{i}0.35^i 0.65^{25-i} = 0.06\)，比 0.35 小很多。</p>
+  </div>
+
+  <div class="widget" id="w-ens">
+    <p class="w-title">多數決的錯誤率</p>
+    <p class="w-desc">取自 <a href="w9.html#algo">W9 的集成元件</a>。長條是「同時錯 i 個」的機率，紅色是多數決會錯的部分。把 ε 調到 0.5 以上看看：集成反而比單一分類器更差。</p>
+    <div class="controls">
+      <label>分類器數 n <input type="range" id="en-n" min="1" max="51" step="2" value="3"><span class="val" data-for="en-n"></span></label>
+      <label>單一錯誤率 ε <input type="range" id="en-e" min="0.05" max="0.95" step="0.01" value="0.2"><span class="val" data-for="en-e"></span></label>
+    </div>
+    <div class="canvas-wrap" style="padding:6px"><svg class="plot" id="en-svg" aria-label="錯誤數的二項分布"></svg></div>
+    <div class="readout" id="en-out"></div>
+  </div>
+
   <div class="steps">
     <p class="steps-title">範例：n = 3、ε = 0.2</p>
     <ol>
-      <li>多數決錯 ⇔ 至少 2 個錯</li>
+      <li>多數決錯 ⇔ 至少 2 個錯（⌊3/2⌋ + 1 = 2）</li>
       <li>剛好 2 個錯：\(\binom{3}{2}0.2^2 \times 0.8 = 3 \times 0.04 \times 0.8 = 0.096\)</li>
-      <li>3 個都錯：\(0.2^3 = 0.008\)</li>
+      <li>3 個都錯：\(\binom{3}{3}0.2^3 = 0.008\)</li>
       <li>\(e_{ensemble}\) = 0.096 + 0.008 = <strong>0.104</strong> &lt; 0.2
-        <span class="why">n = 5、ε = 0.3 的答案是 0.163（W9 計算題）。可以在 <a href="w9.html#algo">W9 的集成元件</a>驗算任何 n、ε。</span></li>
+        <span class="why">n = 5、ε = 0.3 的答案是 0.163（W9 計算題）。用上面的元件驗算任何 n、ε。</span></li>
     </ol>
   </div>
+  <div class="callout warn">
+    <p><strong>易錯</strong>：① 「過半數」：n = 25 時是 ≥ 13，不是 ≥ 12。② 每一項都要乘 \(\binom{n}{i}\)。③ 題目若說分類器「完全相同」或高度相關，就不能用二項分布。</p>
+  </div>
 
-  <h3>2.6 練習題</h3>
+  <h3 id="b-quiz">B 練習題</h3>
   <div class="quiz">
-    <p class="q">1. 在 8 筆 Play 資料中，若先用 Wind 分割，weak 那支的 6 筆（#1, 3, 4, 5, 7, 8）再用 Outlook 分割，資訊增益是多少？</p>
-    <details class="answer"><summary>看解答</summary><div>weak 支：yes 4、no 2 → Info = 0.918。sunny 3 筆（#1 no、#3 yes、#7 no → yes 1、no 2）熵 0.918；rain 3 筆（#4、5、8 全 yes）熵 0 → \(Info_{Outlook}\) = 3/6 × 0.918 = 0.459 → Gain = 0.918 − 0.459 = 0.459。</div></details>
+    <p class="q"><span class="tag qa">簡答</span>1. 什麼是 class label？它和其他屬性有什麼不同？為什麼測試集不能拿來訓練或調參數？</p>
+    <details class="answer"><summary>看解答</summary><div>類別標籤是被指定成預測目標的屬性，值是離散的類別；其他屬性是用來預測它的輸入。測試集要估計模型對「沒看過的資料」的表現，如果拿來訓練或選參數，模型等於看過答案，估出來的準確率會偏高。調參數要用驗證集。</div></details>
   </div>
   <div class="quiz">
-    <p class="q">2. 用 14 筆 buy_computer 資料，以單純貝氏預測 X = (age = senior, income = low, student = no, credit = excellent)。</p>
-    <details class="answer"><summary>看解答</summary><div>yes：9/14 × P(senior|yes) 3/9 × P(low|yes) 3/9 × P(student=no|yes) 3/9 × P(excellent|yes) 3/9 = 0.643 × 0.0123 = 0.0079。no：5/14 × 2/5 × 1/5 × 4/5 × 3/5 = 0.357 × 0.0384 = 0.0137。預測 <strong>no</strong>。可以在上面的計算器切到 buy_computer 驗算。</div></details>
+    <p class="q"><span class="tag qa">簡答</span>2. 為什麼 C4.5 用 gain ratio，而不直接用 information gain？舉一個 information gain 會選錯的例子。</p>
+    <details class="answer"><summary>看解答</summary><div>資訊增益偏好分支多的屬性。例如 ID（每筆一個值）：每支 1 筆都是純的，\(Info_{ID} = 0\)，增益最大，但這棵樹完全不能分類新資料。增益比除以 SplitInfo（n 支時約 \(\log_2 n\)），把分支多的屬性懲罰掉。</div></details>
   </div>
-  <div class="quiz" data-answer="B">
-    <p class="q">3. SVM 求得 w = (3, 4)、b = −10，邊界寬度是多少？點 (2, 1) 的預測是？</p>
-    <div class="opts">
-      <button data-opt="A">(A) 0.2、+1</button><button data-opt="B">(B) 0.4、+1</button>
-      <button data-opt="C">(C) 0.4、−1</button><button data-opt="D">(D) 2、−1</button>
+  <div class="quiz">
+    <p class="q"><span class="tag qa">簡答</span>3. 單純貝氏的「單純」指什麼假設？為什麼需要它？零機率問題是什麼、怎麼解？</p>
+    <details class="answer"><summary>看解答</summary><div>假設給定類別後各屬性條件獨立，\(P(X \mid C) = \prod_k P(x_k \mid C)\)。不這樣假設就要估計所有屬性值組合的機率，資料量不夠。零機率：某個屬性值在某類別中一次都沒出現，條件機率是 0，整個乘積變 0；用拉普拉斯修正，分子 +1、分母 + 該屬性的值數。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag qa">簡答</span>4. SVM 為什麼要找邊界最大的超平面？參數 C 調大、調小各有什麼影響？</p>
+    <details class="answer"><summary>看解答</summary><div>能分開訓練資料的超平面有無限多個；邊界越大，新資料有一點雜訊或偏移也比較不會被分錯，泛化能力較好。C 大：違規罰得重，邊界窄、盡量把訓練資料分對，容易過度配適；C 小：容忍違規，邊界寬，模型較簡單，但可能配適不足。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>5. 在 8 筆 Play 資料中，先用 Wind 分割後，weak 那支的 6 筆（#1, 3, 4, 5, 7, 8）再用 Outlook 分割，資訊增益是多少？</p>
+    <details class="answer"><summary>看解答</summary><div>weak 支：yes 4、no 2 → Info = 0.918。sunny 3 筆（#1 no、#3 yes、#7 no → yes 1、no 2）熵 0.918；rain 3 筆（#4、5、8 全 yes）熵 0 → \(Info_{Outlook} = \tfrac36 \times 0.918 = 0.459\) → Gain = 0.918 − 0.459 = 0.459。可以在評分表切到「Wind = weak 的 6 筆」驗算。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>6. 某節點有 yes 6、no 2。算熵和 Gini。若某屬性把它分成 4 支、每支 2 筆，SplitInfo 是多少？</p>
+    <details class="answer"><summary>看解答</summary><div>熵 = \(-(\tfrac68\log_2\tfrac68 + \tfrac28\log_2\tfrac28) = 0.311 + 0.5 = 0.811\)；Gini = \(1 - 0.75^2 - 0.25^2 = 0.375\)。SplitInfo = \(-4 \times \tfrac14\log_2\tfrac14 = 2\)。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>7. 用 14 筆 buy_computer 資料，以單純貝氏預測 X = (age = senior, income = low, student = no, credit = excellent)。</p>
+    <details class="answer"><summary>看解答</summary><div>yes：\(\tfrac{9}{14} \times \tfrac39 \times \tfrac39 \times \tfrac39 \times \tfrac39 = 0.643 \times 0.0123 = 0.0079\)。no：\(\tfrac{5}{14} \times \tfrac25 \times \tfrac15 \times \tfrac45 \times \tfrac35 = 0.357 \times 0.0384 = 0.0137\)。0.0137 &gt; 0.0079 → 預測 <strong>no</strong>。可以在計算器切到 buy_computer 驗算。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>8. SVM 求得 w = (3, 4)、b = −10。算邊界寬度；點 (2, 2) 和 (1, 1) 的預測與到超平面的距離。</p>
+    <details class="answer"><summary>看解答</summary><div>\(\lVert w \rVert = \sqrt{9 + 16} = 5\) → 邊界寬度 2/5 = 0.4。(2, 2)：f = 6 + 8 − 10 = 4 &gt; 0 → +1，距離 4/5 = 0.8。(1, 1)：f = 3 + 4 − 10 = −3 → −1，距離 3/5 = 0.6。可以用 B4 的「SVM 數字代入」驗算。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>9. 7 個獨立分類器、每個錯誤率 0.4，多數決錯誤率是多少？集成有沒有比較好？</p>
+    <details class="answer"><summary>看解答</summary><div>至少 4 個錯：\(\binom{7}{4}0.4^4 0.6^3 + \binom{7}{5}0.4^5 0.6^2 + \binom{7}{6}0.4^6 0.6 + 0.4^7\) = 0.1935 + 0.0774 + 0.0172 + 0.0016 = 0.290 &lt; 0.4，比較好。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>10. 訓練集有 10 筆，Bagging 取後放回抽 10 筆。某一筆資料至少被抽到一次的機率是多少？</p>
+    <details class="answer"><summary>看解答</summary><div>一次都沒抽到：\((1 - \tfrac{1}{10})^{10} = 0.9^{10} = 0.349\)，所以至少一次 = 1 − 0.349 = 0.651（n 很大時趨近 0.632）。</div></details>
+  </div>
+
+  <!-- =====================================================================
+       C. 評估
+       ===================================================================== -->
+  <h2 id="eval">C. 評估（Evaluation）</h2>
+
+  <!-- ---------- C1 ---------- -->
+  <h3 id="c1">C1. 過度配適（Model Overfitting）</h3>
+  <p class="src">📍 網頁筆記 <a href="w10.html#concepts">W10 §2.3</a>｜講義 DM_week10 第 11～21 頁（訓練資料加倍的例子第 19 頁）</p>
+
+  <div class="callout key">
+    <p class="def">過度配適是模型把訓練資料的雜訊和偶然樣式也學進去：訓練錯誤很低，但對沒看過的資料（測試錯誤）很差。配適不足（underfitting）則是模型太簡單，訓練、測試錯誤都高。</p>
+    <ul>
+      <li>原因：① 模型太複雜（決策樹太深、葉節點太多、多項式次數太高）；② 訓練資料太少，雜訊佔的比例相對大。</li>
+      <li>看法：模型變複雜時，訓練錯誤一路下降，測試錯誤先降後升；兩者差距變大就是過度配適。</li>
+      <li>對策：用驗證集或交叉驗證選複雜度（選<strong>驗證／測試錯誤最低</strong>的，不是訓練錯誤最低的）、決策樹剪枝（預先剪枝、事後剪枝）、增加訓練資料、正規化。</li>
+    </ul>
+  </div>
+  <div class="callout">
+    <p class="ctitle">🧮 數字代入</p>
+    <p>決策樹 A：訓練準確率 99%、測試 70%（差 29 個百分點）；決策樹 B：訓練 85%、測試 83%。選 B：實際要用的是沒看過的資料，A 的訓練成績是背答案背出來的。講義第 19 頁：訓練資料加倍後，同樣複雜的模型測試錯誤下降，兩條曲線的差距變小。</p>
+  </div>
+
+  <div class="widget" id="w-fit">
+    <p class="w-title">模型複雜度與訓練／測試錯誤</p>
+    <p class="w-desc">取自 <a href="w10.html#concepts">W10 的元件</a>。<span class="tag add">補充</span>用多項式迴歸示範：真實關係是一條平滑曲線加雜訊。拉高次數，紅線（訓練錯誤）一路下降，藍線（測試錯誤）先降後升。把訓練資料加倍，看高次數時差距是不是變小。</p>
+    <div class="controls">
+      <label>多項式次數 <input type="range" id="fit-d" min="0" max="12" step="1" value="3"><span class="val" data-for="fit-d"></span></label>
+      <label><input type="checkbox" id="fit-more"> 訓練資料加倍（12 → 24 筆）</label>
     </div>
-    <div class="explain" hidden><strong>(B)</strong>。\(\lVert w \rVert = \sqrt{9 + 16} = 5\) → 2/5 = 0.4。f(2, 1) = 6 + 4 − 10 = 0 ≥ 0 → +1（剛好在決策邊界上，依規則判為 +1）。</div>
+    <div class="row">
+      <div class="col" style="flex:1 1 300px"><div class="canvas-wrap" style="padding:6px"><svg class="plot" id="fit-svg" aria-label="資料與擬合曲線"></svg></div></div>
+      <div class="col" style="flex:1 1 260px"><div class="canvas-wrap" style="padding:6px"><svg class="plot" id="fit-err" aria-label="錯誤率與複雜度"></svg></div></div>
+    </div>
+    <div class="legend"><span><i style="border-color:var(--c-a);background:var(--c-a)"></i>訓練資料／訓練錯誤</span><span><i style="border-color:var(--c-b);background:var(--c-b)"></i>測試資料／測試錯誤</span><span><i style="border-color:var(--text);background:var(--text)"></i>擬合曲線</span></div>
+    <div class="readout" id="fit-out"></div>
   </div>
-  <div class="quiz">
-    <p class="q">4. 7 個獨立分類器、每個錯誤率 0.4，多數決錯誤率是多少？</p>
-    <details class="answer"><summary>看解答</summary><div>至少 4 個錯：\(\binom{7}{4}0.4^4 0.6^3 + \binom{7}{5}0.4^5 0.6^2 + \binom{7}{6}0.4^6 0.6 + 0.4^7\) = 0.1935 + 0.0774 + 0.0172 + 0.0016 = 0.290。</div></details>
+
+  <!-- ---------- C2 ---------- -->
+  <h3 id="c2">C2. 混淆矩陣（Confusion Matrix）與指標</h3>
+  <p class="src">📍 網頁筆記 <a href="w10.html#concepts">W10 §2.4～2.5</a>、<a href="w10.html#formula">§4.3 指標公式</a>｜講義 DM_week10 第 25～34 頁（癌症練習第 33 頁）</p>
+
+  <div class="callout key">
+    <p class="def">混淆矩陣把每筆資料的「真實類別」和「預測類別」交叉計數；所有評估指標都是這四格的比例。正類通常定為主要關心的類別（病人、詐欺）。</p>
+    <ul>
+      <li>記法：第二個字母是「預測」（P／N），第一個字母是「預測對不對」（T／F）。FP = 預測成正、但預測錯了 = 誤報；FN = 漏報。</li>
+    </ul>
   </div>
-
-  <!-- ===================== 3. 評估 ===================== -->
-  <h2 id="eval">3. 評估（Evaluation）</h2>
-
-  <h3>3.1 過度配適（Model Overfitting）</h3>
-  <ul>
-    <li>定義：訓練錯誤（training error）很低，但對沒看過的資料泛化很差（test error 高）；模型學到雜訊或偶然樣式。</li>
-    <li>Underfitting：太簡單，訓練、測試錯誤都高。Overfitting：太複雜，訓練錯誤很低、測試錯誤高。</li>
-    <li>原因：① 訓練資料太少；② 模型太複雜（決策樹太深、太多葉節點）。</li>
-    <li>選模型：選<strong>測試（驗證）錯誤最低</strong>的複雜度，不是訓練錯誤最低的。訓練資料變多，兩者差距通常變小。</li>
-  </ul>
-
-  <h3>3.2 混淆矩陣（Confusion Matrix）與指標</h3>
   <div class="table-wrap">
     <table>
-      <tr><th></th><th>Predicted +</th><th>Predicted −</th></tr>
-      <tr><th>Actual +</th><td>TP（真陽性）</td><td>FN（偽陰性，漏報）</td></tr>
-      <tr><th>Actual −</th><td>FP（偽陽性，誤報）</td><td>TN（真陰性）</td></tr>
+      <tr><th></th><th>預測 +</th><th>預測 −</th><th>合計</th></tr>
+      <tr><th>實際 +</th><td>TP（真陽性）</td><td>FN（偽陰性，漏報）</td><td>P = TP + FN</td></tr>
+      <tr><th>實際 −</th><td>FP（偽陽性，誤報）</td><td>TN（真陰性）</td><td>N = FP + TN</td></tr>
     </table>
   </div>
-  $$Accuracy = \frac{TP + TN}{All}, \quad Precision = \frac{TP}{TP + FP}, \quad Recall = Sensitivity = TPR = \frac{TP}{TP + FN}$$
+  $$Accuracy = \frac{TP + TN}{P + N}, \quad Precision = \frac{TP}{TP + FP}, \quad Recall = Sensitivity = TPR = \frac{TP}{TP + FN}$$
   $$Specificity = \frac{TN}{TN + FP}, \quad FPR = \frac{FP}{FP + TN} = 1 - Specificity, \quad F_1 = \frac{2PR}{P + R}, \quad F_\beta = \frac{(1 + \beta^2)PR}{\beta^2 P + R}$$
+
+  <div class="callout">
+    <p class="ctitle">🧮 推導與用法</p>
+    <ol>
+      <li>精確率看「預測為正的那一欄」：說有的時候有多準。召回率看「實際為正的那一列」：真的有的時候抓到多少。</li>
+      <li>F1 是兩者的調和平均：\(F_1 = \frac{2}{1/P + 1/R} = \frac{2PR}{P + R}\)。調和平均會被小的那個拉下來，P、R 只要一個很低，F1 就低。再代入定義化簡：\(F_1 = \frac{2TP}{2TP + FP + FN}\)，不用先算 P、R。</li>
+      <li>\(F_\beta\)：β &gt; 1 偏重召回率（漏報代價高，如癌症篩檢），β &lt; 1 偏重精確率（誤報代價高，如垃圾郵件誤刪重要信）。</li>
+      <li>類別不平衡時不能只看準確率：3% 罹癌，全猜「沒有」準確率就有 97%，但召回率 0。</li>
+    </ol>
+    <p><strong>數字代入</strong>：TP 40、FN 10、FP 20、TN 30 → F1 = \(\frac{2 \times 40}{80 + 20 + 10} = \frac{80}{110} = 0.727\)，和 \(\frac{2 \times 0.667 \times 0.8}{0.667 + 0.8}\) 一樣。</p>
+  </div>
+
+  <div class="widget" id="w-cm">
+    <p class="w-title">混淆矩陣與所有指標</p>
+    <p class="w-desc">取自 <a href="w10.html#concepts">W10 的元件</a>。輸入四格的數字，看所有指標的算式。講義第 33 頁的癌症練習：準確率 96.5%，但召回率只有 30%。</p>
+    <div class="controls"><span class="muted">範例：</span><div class="seg" id="cm-presets"></div></div>
+    <div class="row">
+      <div class="col">
+        <div class="cm">
+          <span></span><span class="h">預測 +</span><span class="h">預測 −</span>
+          <span class="h">實際 +</span><label class="tp"><input type="number" id="cm-tp" min="0"><small>TP</small></label><label class="fn"><input type="number" id="cm-fn" min="0"><small>FN</small></label>
+          <span class="h">實際 −</span><label class="fp"><input type="number" id="cm-fp" min="0"><small>FP</small></label><label class="tn"><input type="number" id="cm-tn" min="0"><small>TN</small></label>
+        </div>
+        <div class="controls"><label>F<sub>β</sub> 的 β <input type="range" id="cm-beta" min="0.25" max="4" step="0.25" value="1"><span class="val" data-for="cm-beta"></span></label></div>
+      </div>
+      <div class="col" style="flex:1 1 280px"><div class="bars" id="cm-bars"></div></div>
+    </div>
+    <div class="readout" id="cm-out"></div>
+  </div>
+
   <div class="steps">
     <p class="steps-title">範例：TP 40、FN 10、FP 20、TN 30（共 100 筆）</p>
     <ol>
       <li>Accuracy = (40 + 30)/100 = 70%；Error rate = 30%</li>
       <li>Precision = 40/(40 + 20) = 66.7%；Recall = 40/(40 + 10) = 80%</li>
-      <li>Specificity = 30/(30 + 20) = 60%；FPR = 20/50 = 40%</li>
+      <li>Specificity = 30/(30 + 20) = 60%；FPR = 20/50 = 40% = 1 − 60%</li>
       <li>F1 = 2 × 0.667 × 0.8 / (0.667 + 0.8) = 0.727
-        <span class="why">講義的癌症練習（TP 90、FN 210、FP 140、TN 9560）：準確率 96.5%，但召回率只有 30%，不平衡資料不能只看準確率。<a href="w10.html#concepts">W10 的混淆矩陣元件</a>可以輸入任何數字驗算。</span></li>
+        <span class="why">癌症練習（TP 90、FN 210、FP 140、TN 9560）：準確率 96.5%，召回率 90/300 = 30%，精確率 90/230 = 39.1%。</span></li>
     </ol>
   </div>
 
-  <h3>3.3 ROC 曲線（ROC curve）</h3>
-  <ol>
-    <li>依分類器輸出的分數（機率）<strong>由高到低</strong>排序。</li>
-    <li>門檻從最高往下降，每次多把一筆預測為正：真實是 P → 往上走 1/P 格（TPR 增加）；真實是 N → 往右走 1/N 格（FPR 增加）。</li>
-    <li>從 (0, 0) 走到 (1, 1)，把每個 (FPR, TPR) 點連起來。</li>
-    <li>AUC = 曲線下面積：1 完美、0.5 亂猜；越靠左上角越好。</li>
-  </ol>
+  <!-- ---------- C3 ---------- -->
+  <h3 id="c3">C3. ROC 曲線（ROC curve）與 AUC</h3>
+  <p class="src">📍 網頁筆記 <a href="w10.html#concepts">W10 §2.6</a>｜講義 DM_week10 第 36～42 頁（ROC 空間的 A～D 第 37 頁，畫法第 38～39 頁）</p>
+
+  <div class="callout key">
+    <p class="def">ROC 曲線畫出門檻由高往低移動時，(FPR, TPR) 的變化；AUC 是曲線下面積，衡量模型把正例排在負例前面的能力：1 完美、0.5 等於亂猜。</p>
+    <ol>
+      <li>依分類器輸出的分數（機率）<strong>由高到低</strong>排序。</li>
+      <li>門檻從最高往下降，每次多一筆預測為正：真實是 P → 往上走 1/P 格；真實是 N → 往右走 1/N 格。</li>
+      <li>從 (0, 0)（全部預測負）走到 (1, 1)（全部預測正），把點連起來。越靠左上角越好，對角線是亂猜。</li>
+    </ol>
+  </div>
+  <div class="callout">
+    <p class="ctitle">🧮 推導</p>
+    <ol>
+      <li>多一筆真實為 P 的資料被預測為正，TP 多 1，TPR = TP/P 增加 1/P，FPR 不變 → 往上走。真實為 N 的，FP 多 1 → 往右走 1/N。</li>
+      <li>AUC：曲線由水平線段和垂直線段組成，把每段水平線段（往右走 1/N）下方的長方形加起來：\(AUC = \sum (\text{往右的寬度}) \times (\text{當時的 TPR})\)。</li>
+      <li>每段往右對應一個負例，高度是「排在它前面的正例比例」。所以 AUC = 隨機抽一個正例、一個負例，正例分數比較高的機率 <span class="tag add">補充</span>。</li>
+    </ol>
+  </div>
+
+  <div class="widget" id="w-roc">
+    <p class="w-title">從分數畫出 ROC 曲線</p>
+    <p class="w-desc">改自 <a href="w10.html#concepts">W10 的 ROC 元件</a>，多了下面範例的 8 筆資料。拉門檻看目前的點；點表格中的列可以改那筆的真實標籤，看曲線和 AUC 怎麼變。打開「講義 A～D」看第 37 頁 ROC 空間的四個點。</p>
+    <div class="controls">
+      <label>資料 <select id="roc-data"><option value="exam">本頁範例 8 筆</option><option value="text">教科書 10 筆（W10）</option></select></label>
+      <label>前 k 筆預測為正，k = <input type="range" id="roc-k" min="0" max="8" step="1" value="4"><span class="val" data-for="roc-k"></span></label>
+      <label><input type="checkbox" id="roc-abcd"> 講義 A～D</label>
+    </div>
+    <div class="row">
+      <div class="col" style="flex:1 1 280px"><div class="canvas-wrap" style="padding:6px"><svg class="plot" id="roc-svg" aria-label="ROC 曲線"></svg></div></div>
+      <div class="col" style="flex:1 1 260px"><div class="table-wrap" id="roc-table" style="margin:0"></div></div>
+    </div>
+    <div class="readout" id="roc-out"></div>
+  </div>
+
   <div class="steps">
     <p class="steps-title">範例：8 筆資料，P 4 筆、N 4 筆</p>
     <ol>
       <li>依分數排序：0.95 P、0.85 P、0.80 N、0.70 P、0.55 N、0.45 P、0.40 N、0.30 N</li>
-      <li>點依序：(0, 0) → (0, 0.25) → (0, 0.5) → (0.25, 0.5) → (0.25, 0.75) → (0.5, 0.75) → (0.5, 1) → (0.75, 1) → (1, 1)</li>
-      <li>AUC：把每一段往右走的地方當長方形加總：0.25 × 0.5 + 0.25 × 0.75 + 0.25 × 1 + 0.25 × 1 = 0.125 + 0.1875 + 0.25 + 0.25 = <strong>0.8125</strong></li>
-      <li>例如門檻 0.70（前 4 筆預測為正）：TP 3、FP 1 → TPR 0.75、FPR 0.25
-        <span class="why"><span class="tag add">補充</span>AUC 也等於「隨機抽一個正例、一個負例，正例分數比較高的機率」：16 對中有 13 對正例在前 → 13/16 = 0.8125。</span></li>
+      <li>每步 P 往上 1/4、N 往右 1/4。點依序：(0, 0) → (0, 0.25) → (0, 0.5) → (0.25, 0.5) → (0.25, 0.75) → (0.5, 0.75) → (0.5, 1) → (0.75, 1) → (1, 1)</li>
+      <li>AUC：4 段往右的長方形：0.25 × 0.5 + 0.25 × 0.75 + 0.25 × 1 + 0.25 × 1 = 0.125 + 0.1875 + 0.25 + 0.25 = <strong>0.8125</strong></li>
+      <li>驗算：16 對（正, 負）中，正例排在前面的有 4 + 4 + 3 + 2 = 13 對 → 13/16 = 0.8125</li>
+      <li>門檻 0.70（前 4 筆預測為正）：TP 3、FP 1 → TPR 0.75、FPR 0.25，就是第 5 個點
+        <span class="why">考試若問「某門檻下的混淆矩陣」，就是把分數 ≥ 門檻的當預測正，再數四格。</span></li>
     </ol>
   </div>
+  <div class="callout warn">
+    <p><strong>易錯</strong>：① x 軸是 FPR、y 軸是 TPR，不要畫反。② 一定要先由高到低排序。③ 同分的正負例要一起處理（走斜線）。④ AUC 高只代表整體排序好，實際選模型還要看在意的 FPR 區段。</p>
+  </div>
 
-  <h3>3.4 練習題</h3>
-  <div class="quiz" data-answer="D">
-    <p class="q">1. 某模型訓練準確率 99%、測試準確率 70%；另一個訓練 85%、測試 83%。該選哪個？這叫什麼現象？</p>
-    <div class="opts">
-      <button data-opt="A">(A) 第一個；配適不足</button><button data-opt="B">(B) 第一個；過度配適</button>
-      <button data-opt="C">(C) 第二個；配適不足</button><button data-opt="D">(D) 第二個；第一個是過度配適</button>
-    </div>
-    <div class="explain" hidden><strong>(D)</strong>。看測試（沒看過的資料）的表現；第一個訓練很好、測試很差，是過度配適。</div>
+  <h3 id="c-quiz">C 練習題</h3>
+  <div class="quiz">
+    <p class="q"><span class="tag qa">簡答</span>1. 什麼是 overfitting？怎麼從訓練錯誤和測試錯誤看出來？說出兩種避免的方法。</p>
+    <details class="answer"><summary>看解答</summary><div>模型學到訓練資料中的雜訊，訓練錯誤很低、測試錯誤高，兩者差距大。避免：用驗證集或交叉驗證選複雜度；決策樹剪枝；增加訓練資料；選比較簡單的模型。</div></details>
   </div>
   <div class="quiz">
-    <p class="q">2. TP 15、FN 5、FP 30、TN 150，算 Accuracy、Precision、Recall、Specificity、F1。</p>
-    <details class="answer"><summary>看解答</summary><div>All = 200。Accuracy = 165/200 = 82.5%；Precision = 15/45 = 33.3%；Recall = 15/20 = 75%；Specificity = 150/180 = 83.3%；F1 = 2 × 0.333 × 0.75 / 1.083 = 0.462。</div></details>
+    <p class="q"><span class="tag qa">簡答</span>2. 癌症篩檢和垃圾郵件過濾，分別比較在意 precision 還是 recall？為什麼？</p>
+    <details class="answer"><summary>看解答</summary><div>癌症篩檢在意 recall：漏掉病人（FN）的代價遠大於多做一次檢查（FP）。垃圾郵件在意 precision：把重要信誤判成垃圾（FP）的代價比漏掉幾封垃圾信（FN）大。</div></details>
   </div>
   <div class="quiz">
-    <p class="q">3. 分數由高到低的真實標籤是 P, N, P, P, N, N（3 個 P、3 個 N），畫出 ROC 的點並算 AUC。</p>
+    <p class="q"><span class="tag qa">簡答</span>3. ROC 空間中 (0, 1)、(1, 1)、對角線各代表什麼？AUC = 0.5 和 AUC = 1 各代表什麼？</p>
+    <details class="answer"><summary>看解答</summary><div>(0, 1) 是完美分類器（全部正例都抓到、沒有誤報）；(1, 1) 是全部預測為正；對角線是亂猜（TPR = FPR）。AUC = 0.5 等於亂猜；AUC = 1 代表所有正例的分數都比負例高。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>4. TP 15、FN 5、FP 30、TN 150，算 Accuracy、Precision、Recall、Specificity、F1。這個分類器的問題在哪？</p>
+    <details class="answer"><summary>看解答</summary><div>All = 200。Accuracy = 165/200 = 82.5%；Precision = 15/45 = 33.3%；Recall = 15/20 = 75%；Specificity = 150/180 = 83.3%；F1 = \(\frac{2 \times 15}{30 + 30 + 5} = \frac{30}{65} = 0.462\)。問題：誤報太多，預測為正的只有三分之一是真的。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>5. 分數由高到低的真實標籤是 P, N, P, P, N, N（3 個 P、3 個 N），畫出 ROC 的點並算 AUC。</p>
     <details class="answer"><summary>看解答</summary><div>點：(0, 0) → (0, 1/3) → (1/3, 1/3) → (1/3, 2/3) → (1/3, 1) → (2/3, 1) → (1, 1)。AUC = 1/3 × 1/3 + 1/3 × 1 + 1/3 × 1 = 1/9 + 2/3 = 7/9 ≈ 0.778（9 對正負例中 7 對正例在前）。</div></details>
   </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>6. 承 C3 範例的 8 筆資料，門檻設 0.5（分數 ≥ 0.5 預測為正），寫出混淆矩陣和 Precision、Recall。</p>
+    <details class="answer"><summary>看解答</summary><div>分數 ≥ 0.5 的有 0.95 P、0.85 P、0.80 N、0.70 P、0.55 N → TP 3、FP 2；其餘 0.45 P、0.40 N、0.30 N → FN 1、TN 2。Precision = 3/5 = 60%；Recall = 3/4 = 75%（對應 ROC 點 (0.5, 0.75)）。</div></details>
+  </div>
 
-  <!-- ===================== 4. 分群 ===================== -->
-  <h2 id="clu">4. 分群（Clustering）</h2>
+  <!-- =====================================================================
+       D. 分群
+       ===================================================================== -->
+  <h2 id="clu">D. 分群（Clustering）</h2>
 
-  <h3>4.1 輸入矩陣的種類（Types of input matrix）</h3>
+  <div class="table-wrap">
+    <table class="glossary">
+      <tr><th>英文</th><th>中文</th><th>一句話</th></tr>
+      <tr><td>Data matrix</td><td>資料矩陣</td><td>n 個物件 × p 個屬性，two-mode</td></tr>
+      <tr><td>Dissimilarity matrix</td><td>相異度矩陣</td><td>n × n 的 d(i, j)，one-mode、對稱、對角線 0</td></tr>
+      <tr><td>Centroid／SSE</td><td>中心／誤差平方和</td><td>群內點的平均／每點到所屬中心距離平方的總和</td></tr>
+      <tr><td>Agglomerative／divisive</td><td>凝聚式（由下而上）／分裂式（由上而下）</td><td>階層式分群的兩個方向</td></tr>
+      <tr><td>Linkage</td><td>連結準則</td><td>兩群之間的距離怎麼定義</td></tr>
+      <tr><td>Dendrogram</td><td>樹狀圖</td><td>記錄合併順序和高度，切一刀得到分群</td></tr>
+      <tr><td>Core／border／noise point</td><td>核心點／邊界點／雜訊點</td><td>DBSCAN 依 ε 鄰域內的點數分類</td></tr>
+    </table>
+  </div>
+
+  <!-- ---------- D1 ---------- -->
+  <h3 id="d1">D1. 輸入矩陣的種類（Types of input matrix）</h3>
+  <p class="src">📍 網頁筆記 <a href="w11.html#concepts">W11 §2.4～2.5</a>、<a href="w11.html#formula">§4.1～4.3 相異度公式</a>｜講義 DM_week11 第 24～34 頁（兩種矩陣第 24～25 頁，各種屬性的相異度第 27～34 頁）</p>
+
+  <div class="callout key">
+    <p class="def">分群演算法的輸入有兩種：資料矩陣（物件 × 屬性，記錄每個物件的屬性值）和相異度矩陣（物件 × 物件，記錄每對物件的距離）。前者可以算出後者；有些方法（如 K-means）需要資料矩陣算平均，有些（如階層式、PAM）只要相異度矩陣。</p>
+  </div>
   <div class="table-wrap">
     <table>
       <tr><th></th><th>Data matrix（資料矩陣）</th><th>Dissimilarity matrix（相異度矩陣）</th></tr>
       <tr><td>結構</td><td>object-by-attribute</td><td>object-by-object</td></tr>
-      <tr><td>大小</td><td>n × p（n 個物件、p 個屬性）</td><td>n × n</td></tr>
+      <tr><td>大小</td><td>n × p</td><td>n × n</td></tr>
       <tr><td>Mode</td><td>two-mode（列、欄是不同東西）</td><td>one-mode（列、欄都是物件）</td></tr>
-      <tr><td>特性</td><td>每格是屬性值</td><td>每格 d(i, j)；對稱、對角線 0，通常只寫下三角</td></tr>
+      <tr><td>每格</td><td>屬性值 \(x_{if}\)</td><td>d(i, j) ≥ 0；d(i, i) = 0、d(i, j) = d(j, i)，通常只寫下三角</td></tr>
     </table>
   </div>
-  <div class="steps">
-    <p class="steps-title">範例：從資料矩陣算出相異度矩陣（歐氏距離）</p>
-    <ol>
-      <li>資料矩陣（3 × 2）：\(x_1\) = (1, 2)、\(x_2\) = (3, 5)、\(x_3\) = (4, 2)</li>
-      <li>d(2, 1) = \(\sqrt{2^2 + 3^2} = \sqrt{13}\) = 3.606；d(3, 1) = \(\sqrt{3^2 + 0}\) = 3；d(3, 2) = \(\sqrt{1 + 9} = \sqrt{10}\) = 3.162</li>
-      <li>相異度矩陣（3 × 3，下三角）：
-        <pre class="code" style="margin:6px 0">      1      2      3
-1     0
-2     3.606  0
-3     3      3.162  0</pre>
-        <span class="why">其他屬性類型：名目 (p − m)/p、非對稱二元 (r + s)/(q + r + s)、順序先轉成 (r − 1)/(M − 1)，詳見 <a href="w11.html#concepts">W11</a>。</span></li>
-    </ol>
+  $$d(i, j) = \Big(\sum_{f=1}^{p} |x_{if} - x_{jf}|^h\Big)^{1/h}：\quad h = 1 \text{ 曼哈頓},\ h = 2 \text{ 歐氏},\ h \to \infty \text{ 上確界 } \max_f |x_{if} - x_{jf}|$$
+  <div class="callout">
+    <p class="ctitle">🧮 數字代入</p>
+    <p>\(x_1 = (1, 2)\)、\(x_2 = (3, 5)\)：差 = (2, 3)。歐氏 \(\sqrt{2^2 + 3^2} = \sqrt{13} = 3.606\)；曼哈頓 2 + 3 = 5；上確界 max(2, 3) = 3。其他屬性：名目 \(d = (p - m)/p\)（m 是相符的屬性數）、非對稱二元 \(d = (r + s)/(q + r + s)\)、順序先轉成 \((r - 1)/(M - 1)\) 再當數值，詳見 <a href="w11.html#concepts">W11</a>。</p>
   </div>
 
-  <h3>4.2 K-means：作法、性質與限制</h3>
-  <ol>
-    <li>選 K 個初始中心（centroid）。</li>
-    <li><strong>分配</strong>：每個點分給最近的中心。</li>
-    <li><strong>更新</strong>：每群的中心改成群內點的平均。</li>
-    <li>重複 2～3，直到沒有點換群。</li>
-  </ol>
+  <div class="widget" id="w-dmat">
+    <p class="w-title">資料矩陣 → 相異度矩陣</p>
+    <p class="w-desc">編輯左邊的資料矩陣（每列一個物件），選距離，右邊自動算出下三角的相異度矩陣。點相異度矩陣的一格，看那一格的算式。預設是下面範例的 3 個點。</p>
+    <div class="controls">
+      <label>距離 <select id="dm-h"><option value="2">歐氏（h = 2）</option><option value="1">曼哈頓（h = 1）</option><option value="inf">上確界（h → ∞）</option></select></label>
+      <button class="btn" type="button" id="dm-add">加一個點</button>
+      <button class="btn" type="button" id="dm-del">刪最後一個</button>
+      <button class="btn" type="button" id="dm-reset">重設</button>
+    </div>
+    <div class="row">
+      <div class="col" style="flex:0 1 220px"><p class="muted" style="margin:0 0 4px;font-size:.88rem">資料矩陣（n × 2）</p><div class="table-wrap" id="dm-data" style="margin:0"></div></div>
+      <div class="col" style="flex:1 1 280px"><p class="muted" style="margin:0 0 4px;font-size:.88rem">相異度矩陣（n × n，下三角）</p><div class="table-wrap" id="dm-mat" style="margin:0"></div></div>
+    </div>
+    <div class="readout" id="dm-out"></div>
+  </div>
+
+  <!-- ---------- D2 ---------- -->
+  <h3 id="d2">D2. K-means：作法、性質與限制</h3>
+  <p class="src">📍 網頁筆記 <a href="w11.html#algo">W11 §3.2～3.3</a>、<a href="w11.html#formula">§4.4 目標函數</a>｜講義 DM_week11 第 38～47 頁（目標函數第 38 頁，收斂到區域最小值的例子第 45 頁）</p>
+
+  <div class="callout key">
+    <p class="def">K-means 把 n 個點分成 K 群，讓 SSE（每點到所屬群中心距離平方的總和）盡量小：交替做「分配：每點分給最近的中心」和「更新：中心移到群內點的平均」，直到沒有點換群。</p>
+    <ol>
+      <li>選 K 個初始中心。</li>
+      <li><strong>分配</strong>：每個點分給最近的中心。</li>
+      <li><strong>更新</strong>：每群的中心改成群內點的平均。</li>
+      <li>重複 2～3，直到沒有點換群。</li>
+    </ol>
+  </div>
+  $$SSE = \sum_{k=1}^{K}\sum_{x \in C_k}\lVert x - c_k \rVert^2$$
+  <div class="callout">
+    <p class="ctitle">🧮 推導：為什麼中心要取平均？為什麼一定會收斂？</p>
+    <ol>
+      <li>分群固定時，看一群 \(C_k\)：\(\frac{d}{dc}\sum_{x \in C_k}(x - c)^2 = -2\sum_{x \in C_k}(x - c) = 0\) ⇒ \(c = \frac{1}{|C_k|}\sum_{x \in C_k} x\)，也就是平均讓這一群的 SSE 最小（多維時每一維各自做）。</li>
+      <li>中心固定時，把每點分給最近的中心，每一項 \(\lVert x - c \rVert^2\) 都取到最小。</li>
+      <li>兩個步驟都不會讓 SSE 變大；分法只有有限多種，SSE 不能一直下降，所以一定會停（收斂）。</li>
+      <li>但只保證收斂到<strong>區域最小值</strong>：初始中心不同，結果可能不同（講義第 45 頁）。</li>
+    </ol>
+    <p><strong>數字代入</strong>：{2, 4, 10} 的平均 16/3 = 5.33，SSE = 3.33² + 1.33² + 4.67² = 34.67；若中心改用 5，SSE = 3² + 1² + 5² = 35，比較大。</p>
+  </div>
   <div class="table-wrap">
     <table>
-      <tr><th>性質（Properties）</th><th>限制（Limitations）</th></tr>
-      <tr><td>簡單、相對有效率：O(nKdt)</td><td>要事先指定 K（用手肘法或輪廓係數挑）</td></tr>
-      <tr><td>每一步都讓 SSE 不增加，一定會收斂</td><td>常收斂到區域最小值，結果受初始中心影響（K-means++ 改善）</td></tr>
-      <tr><td>目標：最小化 \(SSE = \sum_k\sum_{x \in C_k}\lVert x - c_k \rVert^2\)</td><td>對雜訊、離群值敏感（平均會被拉走；K-medoids 較穩健）</td></tr>
-      <tr><td>每群用平均當代表（不一定是真實點）</td><td>群的大小、密度差很多時表現差；找不出非凸（non-convex）的群</td></tr>
-      <tr><td></td><td>只能用在可以算平均的數值資料（類別資料用 K-modes）</td></tr>
+      <tr><th>性質（Properties）</th><th>限制（Limitations）與改善</th></tr>
+      <tr><td>簡單、相對有效率：O(nKdt)</td><td>要事先指定 K → 手肘法、輪廓係數</td></tr>
+      <tr><td>每一步 SSE 不增加，一定收斂</td><td>常停在區域最小值、受初始中心影響 → 多跑幾次、K-means++</td></tr>
+      <tr><td>目標是最小化 SSE</td><td>對雜訊、離群值敏感（平均會被拉走）→ K-medoids</td></tr>
+      <tr><td>每群用平均當代表（不一定是真實點）</td><td>群的大小、密度差很多，或非凸（non-convex）形狀時表現差 → DBSCAN</td></tr>
+      <tr><td></td><td>只能用在可以算平均的數值資料 → 類別資料用 K-modes</td></tr>
     </table>
   </div>
+
+  <div class="widget" id="w-km1">
+    <p class="w-title">一維 K-means 手算練習</p>
+    <p class="w-desc">考試最常出的一維手算題。輸入資料和初始中心，按「下一步」交替做分配和更新，表格寫出每點到各中心的距離，和考試要寫的格式一樣。預設是下面範例：8 個點、K = 2、初始中心 2、4。</p>
+    <div class="controls">
+      <label>資料 <input type="text" id="k1-data" value="2, 4, 10, 11, 12, 20, 25, 30" style="width:14em"></label>
+      <label>初始中心 <input type="text" id="k1-init" value="2, 4" style="width:6em"></label>
+    </div>
+    <div class="controls"><button class="btn primary" type="button" id="k1-next">下一步 ▶</button><button class="btn" type="button" id="k1-run">跑到收斂</button><button class="btn" type="button" id="k1-reset">重來</button><span class="muted" id="k1-count"></span></div>
+    <div class="canvas-wrap" style="padding:6px"><svg class="plot" id="k1-svg" aria-label="一維 K-means"></svg></div>
+    <div class="table-wrap" id="k1-table"></div>
+    <div class="readout" id="k1-out"></div>
+  </div>
+
   <div class="steps">
     <p class="steps-title">範例：一維資料 2, 4, 10, 11, 12, 20, 25, 30，K = 2，初始中心 2、4</p>
     <ol>
-      <li>第 1 輪：只有 2 離 2 比較近 → {2} | {4, 10, 11, 12, 20, 25, 30} → 中心 2、112/7 = 16</li>
-      <li>第 2 輪：4 到 2 是 2、到 16 是 12 → 去左邊；10 到 2 是 8、到 16 是 6 → 右邊 → {2, 4} | {10, …, 30} → 中心 3、108/6 = 18</li>
+      <li>第 1 輪：只有 2 離中心 2 比較近（4 本身就是中心）→ {2} | {4, 10, 11, 12, 20, 25, 30} → 中心 2、112/7 = 16</li>
+      <li>第 2 輪：4 到 2 是 2、到 16 是 12 → 左；10 到 2 是 8、到 16 是 6 → 右 → {2, 4} | {10, …, 30} → 中心 3、108/6 = 18</li>
       <li>第 3 輪：10 到 3 是 7、到 18 是 8 → 左；11 到 3 是 8、到 18 是 7 → 右 → {2, 4, 10} | {11, 12, 20, 25, 30} → 中心 5.33、19.6</li>
       <li>第 4 輪：11（5.67 vs. 8.6）、12（6.67 vs. 7.6）都去左 → {2, 4, 10, 11, 12} | {20, 25, 30} → 中心 7.8、25</li>
       <li>第 5 輪：沒有點換群 → 收斂。SSE = (5.8² + 3.8² + 2.2² + 3.2² + 4.2²) + (5² + 0 + 5²) = 80.8 + 50 = 130.8
-        <span class="why">考試時每一輪都要寫出「分配結果」和「新中心」。<a href="w11.html#algo">W11 的遊樂場</a>可以看二維版本。</span></li>
+        <span class="why">考試時每一輪都要寫出「分配結果」和「新中心」。二維的版本可以在 <a href="w11.html#algo">W11 的遊樂場</a>玩，也能看到非凸、大小不一的限制。</span></li>
     </ol>
   </div>
 
-  <h3>4.3 階層式分群：凝聚式（Bottom-up / Agglomerative）與連結</h3>
-  <ol>
-    <li>每個點自成一群，寫出鄰近度（距離）矩陣。</li>
-    <li>找矩陣中最小的一格，合併那兩群，記下合併的高度（距離）。</li>
-    <li>依連結準則（linkage）更新合併後那一群到其他群的距離。</li>
-    <li>重複到只剩一群；畫成樹狀圖（dendrogram），切在某個高度得到分群。</li>
-  </ol>
+  <!-- ---------- D3 ---------- -->
+  <h3 id="d3">D3. 階層式分群：凝聚式（Bottom-up）與連結準則</h3>
+  <p class="src">📍 網頁筆記 <a href="w11.html#algo">W11 §3.5</a>、<a href="w11.html#formula">§4.5 連結準則</a>｜講義 DM_week11 第 60～75 頁（連結準則第 68～73 頁，5 點矩陣第 70 頁）</p>
+
+  <div class="callout key">
+    <p class="def">凝聚式階層分群從「每個點自成一群」開始，每次合併距離最近的兩群，直到剩一群，過程畫成樹狀圖；兩群的距離由連結準則決定。不用事先給 K，但合併了就不能反悔。</p>
+    <ol>
+      <li>每個點自成一群，寫出鄰近度（距離）矩陣。</li>
+      <li>找矩陣中最小的一格，合併那兩群，記下合併高度。</li>
+      <li>依連結準則更新「新群到其他群」的距離（矩陣少一列一欄）。</li>
+      <li>重複到只剩一群；在樹狀圖上切一刀得到分群。</li>
+    </ol>
+  </div>
   <div class="table-wrap">
     <table>
-      <tr><th>Linkage</th><th>新距離怎麼算</th><th>特性</th></tr>
-      <tr><td>Single（MIN）</td><td>兩群之間最近的一對點</td><td>容易鏈結（chaining）</td></tr>
-      <tr><td>Complete（MAX）</td><td>兩群之間最遠的一對點</td><td>偏好緊密的群</td></tr>
-      <tr><td>Average（group average）</td><td>所有跨群點對距離的平均</td><td>介於兩者之間</td></tr>
-      <tr><td>Centroid</td><td>兩群中心點的距離</td><td>需要座標</td></tr>
-      <tr><td>Ward</td><td>合併後 SSE 的增加量</td><td>選增加最少的</td></tr>
+      <tr><th>Linkage</th><th>兩群的距離</th><th>合併 i、j 後到 k 的更新</th><th>特性</th></tr>
+      <tr><td>Single（MIN）</td><td>跨群最近的一對點</td><td>\(\min(d_{ki}, d_{kj})\)</td><td>容易鏈結（chaining），能找細長的群</td></tr>
+      <tr><td>Complete（MAX）</td><td>跨群最遠的一對點</td><td>\(\max(d_{ki}, d_{kj})\)</td><td>偏好緊密、大小相近的群，對雜訊較不敏感</td></tr>
+      <tr><td>Average</td><td>所有跨群點對距離的平均</td><td>\(\frac{n_i d_{ki} + n_j d_{kj}}{n_i + n_j}\)</td><td>介於兩者之間</td></tr>
+      <tr><td>Centroid</td><td>兩群中心點的距離</td><td>需要座標重算</td><td>需要資料矩陣</td></tr>
+      <tr><td>Ward</td><td>合併後 SSE 的增加量</td><td>選 ΔSSE 最小</td><td>和 K-means 的目標一致</td></tr>
     </table>
   </div>
+  <div class="callout">
+    <p class="ctitle">🧮 推導：更新公式為什麼成立</p>
+    <p>Single：新群 i∪j 到 k 的最近點對，一定是「i 到 k 的最近點對」或「j 到 k 的最近點對」中比較近的那個，所以取 min；complete 同理取 max。Average：i∪j 到 k 共有 \((n_i + n_j)n_k\) 個點對，其中 \(n_i n_k\) 對的平均是 \(d_{ki}\)、\(n_j n_k\) 對的平均是 \(d_{kj}\)，加權平均就是上面的公式。</p>
+    <p><strong>數字代入</strong>：合併 {1, 4} 後到點 2：single = min(2.3, 1.8) = 1.8；complete = max(2.3, 1.8) = 2.3；average = (1 × 2.3 + 1 × 1.8)/2 = 2.05。</p>
+  </div>
+
+  <div class="widget" id="w-hier">
+    <p class="w-title">凝聚式階層分群：單一、完全、平均連結</p>
+    <p class="w-desc">取自 <a href="w11.html#algo">W11 的元件</a>，講義第 70 頁的 5 點鄰近度矩陣。框起來的是目前最小的一格（下一步合併），黃底是剛合併後重算的距離。三種連結前兩步一樣（{3, 5}、{1, 4}），第三步開始不同。</p>
+    <div class="controls">
+      <label>連結 <select id="hc-link"><option value="single">單一（MIN）</option><option value="complete">完全（MAX）</option><option value="average">平均</option></select></label>
+      <button class="btn primary" type="button" id="hc-next">合併下一對 ▶</button>
+      <button class="btn" type="button" id="hc-reset">重來</button>
+      <span class="muted" id="hc-count"></span>
+    </div>
+    <div class="row">
+      <div class="col" style="flex:1 1 260px"><div id="hc-mat"></div></div>
+      <div class="col" style="flex:1 1 260px"><div class="canvas-wrap" style="padding:6px"><svg class="plot" id="hc-svg" aria-label="樹狀圖"></svg></div></div>
+    </div>
+    <div class="readout" id="hc-out"></div>
+  </div>
+
   <div class="steps">
     <p class="steps-title">範例：講義 W11 第 70 頁的 5 點矩陣</p>
     <ol>
       <li>d12 = 2.3、d13 = 3.4、d14 = 1.2、d15 = 3.7、d23 = 2.0、d24 = 1.8、d25 = 2.2、d34 = 4.2、d35 = 0.7、d45 = 4.4</li>
-      <li>兩種連結的前兩步一樣：0.7 合併 {3, 5}、1.2 合併 {1, 4}</li>
-      <li>Single：d({1,4}, 2) = min(2.3, 1.8) = 1.8、d({3,5}, 2) = min(2.0, 2.2) = 2.0、d({1,4}, {3,5}) = 3.4 → 1.8 合併 {1, 2, 4} → 2.0 全部合併</li>
-      <li>Complete：d({1,4}, 2) = max = 2.3、d({3,5}, 2) = 2.2、d({1,4}, {3,5}) = 4.4 → 2.2 合併 {2, 3, 5} → 4.4 全部合併
-        <span class="why">同一個矩陣、不同連結 → 不同的兩群：single {1, 2, 4} | {3, 5}；complete {1, 4} | {2, 3, 5}。<a href="w11.html#algo">W11 的元件</a>可以逐步看矩陣更新。</span></li>
+      <li>前兩步各種連結都一樣：最小 0.7 → 合併 {3, 5}；下一個最小 1.2 → 合併 {1, 4}</li>
+      <li>Single：d({1,4}, 2) = min(2.3, 1.8) = 1.8、d({3,5}, 2) = min(2.0, 2.2) = 2.0、d({1,4}, {3,5}) = min(3.4, 3.7, 4.2, 4.4) = 3.4 → 1.8 合併 {1, 2, 4} → 最後 min(2.0, 3.4) = 2.0 全部合併</li>
+      <li>Complete：d({1,4}, 2) = 2.3、d({3,5}, 2) = 2.2、d({1,4}, {3,5}) = 4.4 → 2.2 合併 {2, 3, 5} → 最後 max(2.3, 4.4) = 4.4 全部合併
+        <span class="why">同一個矩陣，不同連結 → 不同的兩群：single {1, 2, 4} | {3, 5}；complete {1, 4} | {2, 3, 5}。</span></li>
     </ol>
   </div>
+  <div class="callout warn">
+    <p><strong>易錯</strong>：① 每次合併後，新群到其他群的距離都要用連結準則重算，不能直接沿用舊值。② Average 要用「原始點對」的平均，不是把兩個群距離直接平均（群大小不同時會錯）。③ 樹狀圖的高度是合併時的距離。</p>
+  </div>
 
-  <h3>4.4 DBSCAN：點的種類（Types of points）<span class="tag add">補充</span></h3>
+  <!-- ---------- D4 ---------- -->
+  <h3 id="d4">D4. DBSCAN：點的種類（Types of points）<span class="tag add">補充</span></h3>
+  <p class="src">📍 網頁筆記 <a href="w11.html#algo">W11 §3.1</a>（密度式方法只列名稱）、W11 遊樂場有 DBSCAN 模式｜講義 DM_week11 第 36 頁只列出名稱，以下依教科書整理</p>
+
   <div class="callout key">
     <p class="def">DBSCAN 用兩個參數 ε（Eps，鄰域半徑）和 MinPts，把每個點分成核心點、邊界點、雜訊點；彼此密度可達的核心點和它們的邊界點組成一群，雜訊不屬於任何群。</p>
     <ul>
       <li><strong>Core point（核心點）</strong>：ε 鄰域內（含自己）至少有 MinPts 個點。</li>
       <li><strong>Border point（邊界點）</strong>：自己不是核心點，但落在某個核心點的 ε 鄰域內。</li>
-      <li><strong>Noise point（雜訊點／離群點）</strong>：既不是核心點也不是邊界點。</li>
-      <li>直接密度可達（directly density-reachable）：q 是核心點、p 在 q 的 ε 鄰域內。密度可達：一串直接密度可達串起來。密度相連：兩點都從同一個點密度可達。</li>
+      <li><strong>Noise point（雜訊點）</strong>：既不是核心點也不是邊界點。</li>
+      <li>直接密度可達：q 是核心點、p 在 q 的 ε 鄰域內。密度可達：一串直接密度可達串起來。密度相連：兩點都從同一個點密度可達。</li>
       <li>優點：不用給 K、能找任意形狀的群、能標出雜訊。缺點：對 ε、MinPts 敏感；群的密度差很多時很難調。</li>
-      <li>注意：有些課本的 MinPts 不含點本身，考試時看題目定義。</li>
+      <li>注意：有些課本的 MinPts 不含點本身，考試時看題目的定義。</li>
     </ul>
   </div>
+  <div class="callout">
+    <p class="ctitle">🧮 數字代入</p>
+    <p>點 C(2, 1)、E(3, 2)：距離 \(\sqrt{1^2 + 1^2} = 1.414 \le 1.5\) → E 在 C 的 ε 鄰域內。F(4, 2) 到 D(2, 2) 的距離 2 &gt; 1.5 → 不在 D 的鄰域。判斷點類型只要把每個點的 ε 鄰域列出來、數個數。</p>
+  </div>
+
   <div class="steps">
     <p class="steps-title">範例：A(1,1)、B(1,2)、C(2,1)、D(2,2)、E(3,2)、F(4,2)、G(7,6)，ε = 1.5、MinPts = 4（含自己）</p>
     <ol>
-      <li>算每點 ε 鄰域：A {A, B, C, D}（A–D 距離 \(\sqrt{2}\) = 1.414 ≤ 1.5）、B {A, B, C, D}、C {A, B, C, D, E}、D {A, B, C, D, E}、E {C, D, E, F}、F {E, F}、G {G}</li>
+      <li>算每點的 ε 鄰域：A {A, B, C, D}（A–D 距離 1.414）、B {A, B, C, D}、C {A, B, C, D, E}、D {A, B, C, D, E}、E {C, D, E, F}、F {E, F}、G {G}</li>
       <li>鄰域 ≥ 4 個 → 核心點：A、B、C、D、E</li>
       <li>F 只有 2 個 → 不是核心；但它在核心點 E 的鄰域內 → 邊界點</li>
       <li>G 只有自己，也不在任何核心點的鄰域內 → 雜訊點</li>
@@ -565,51 +1117,70 @@
     <div class="readout" id="db-out"></div>
   </div>
 
-  <h3>4.5 練習題</h3>
-  <div class="quiz" data-answer="A">
-    <p class="q">1. 下列哪個是 dissimilarity matrix 的特性？</p>
-    <div class="opts">
-      <button data-opt="A">(A) n × n、對稱、對角線為 0</button><button data-opt="B">(B) n × p、two-mode</button>
-      <button data-opt="C">(C) 每格是一個屬性值</button><button data-opt="D">(D) 不能用在階層式分群</button>
-    </div>
-    <div class="explain" hidden><strong>(A)</strong>。(B)(C) 是 data matrix；階層式分群正是直接用相異度矩陣。</div>
+  <h3 id="d-quiz">D 練習題</h3>
+  <div class="quiz">
+    <p class="q"><span class="tag qa">簡答</span>1. Data matrix 和 dissimilarity matrix 有什麼不同？K-means 和階層式分群各需要哪一種？</p>
+    <details class="answer"><summary>看解答</summary><div>資料矩陣是 n × p（物件 × 屬性）、two-mode；相異度矩陣是 n × n（物件 × 物件）、one-mode、對稱、對角線 0。K-means 要算平均，需要資料矩陣；凝聚式階層分群只需要相異度矩陣（用資料矩陣也行，先算距離）。</div></details>
   </div>
   <div class="quiz">
-    <p class="q">2. 一維資料 1, 2, 3, 8, 9, 10, 25，K = 2，初始中心 1、25。跑 K-means 到收斂，結果是什麼？這反映 K-means 的哪個限制？</p>
-    <details class="answer"><summary>看解答</summary><div>第 1 輪：1, 2, 3, 8, 9, 10 都離 1 比較近（10 到 1 是 9、到 25 是 15）→ {1, 2, 3, 8, 9, 10} | {25} → 中心 5.5、25。第 2 輪不變，收斂。離群值 25 自己佔了一群，原本明顯的兩群 {1, 2, 3}、{8, 9, 10} 被併在一起：K-means 對離群值與初始中心敏感。</div></details>
+    <p class="q"><span class="tag qa">簡答</span>2. K-means 為什麼一定會收斂？收斂的結果一定是最好的嗎？</p>
+    <details class="answer"><summary>看解答</summary><div>分配步驟（每點去最近的中心）和更新步驟（中心取平均）都不會讓 SSE 變大，分法只有有限多種，所以一定會停。但只保證區域最小值，不同初始中心可能收斂到 SSE 較大的解，所以要多跑幾次或用 K-means++。</div></details>
   </div>
   <div class="quiz">
-    <p class="q">3. 用講義第 70 頁的矩陣做 average linkage，前三次合併在什麼高度？</p>
-    <details class="answer"><summary>看解答</summary><div>0.7 {3, 5}；1.2 {1, 4}；d({1,4}, 2) = (2.3 + 1.8)/2 = 2.05、d({3,5}, 2) = (2.0 + 2.2)/2 = 2.1 → 2.05 合併 {1, 2, 4}；最後 (3.4 + 3.7 + 2.0 + 2.2 + 4.2 + 4.4)/6 = 3.317。</div></details>
+    <p class="q"><span class="tag qa">簡答</span>3. 列出 K-means 的三個限制，並各寫一個改善方法。</p>
+    <details class="answer"><summary>看解答</summary><div>① 要事先給 K → 手肘法、輪廓係數。② 對離群值敏感 → K-medoids（用真實的點當代表）。③ 找不出非凸或密度差很多的群 → DBSCAN 或階層式分群。（也可以答：受初始中心影響 → K-means++；只能處理數值 → K-modes。）</div></details>
   </div>
   <div class="quiz">
-    <p class="q">4. 承 DBSCAN 範例，把 MinPts 改成 5，各點類型變成什麼？</p>
-    <details class="answer"><summary>看解答</summary><div>鄰域 ≥ 5 的只有 C、D → 核心點。A、B、E 都在 C 或 D 的鄰域內 → 邊界點。F 的鄰域 {E, F} 中沒有核心點 → 雜訊；G 雜訊。群 = {A, B, C, D, E}。可以在上面的元件把 MinPts 調成 5 驗算。</div></details>
+    <p class="q"><span class="tag qa">簡答</span>4. Single linkage 和 complete linkage 分別傾向產生什麼樣的群？哪一個容易受「一串雜訊點」影響？</p>
+    <details class="answer"><summary>看解答</summary><div>Single 只看最近的一對點，會沿著一串相鄰的點把兩群連起來（鏈結效應），能找細長的群，但容易被一串雜訊點連錯。Complete 看最遠的一對點，偏好緊密、大小相近的群。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag qa">簡答</span>5. 說明 DBSCAN 的核心點、邊界點、雜訊點，以及它和 K-means 比的兩個優點。</p>
+    <details class="answer"><summary>看解答</summary><div>核心點：ε 鄰域內至少 MinPts 個點；邊界點：不是核心點，但在某個核心點的鄰域內；雜訊點：兩者都不是。優點：不用事先給 K；能找任意形狀的群；能把離群值標成雜訊，不會拉偏群。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>6. 三個點 \(x_1\) = (1, 2)、\(x_2\) = (3, 5)、\(x_3\) = (4, 2)，用曼哈頓距離寫出相異度矩陣（下三角）。</p>
+    <details class="answer"><summary>看解答</summary><div>d(2, 1) = |1 − 3| + |2 − 5| = 5；d(3, 1) = 3 + 0 = 3；d(3, 2) = 1 + 3 = 4。矩陣：第 1 列 0；第 2 列 5, 0；第 3 列 3, 4, 0。可以在 D1 的元件切到曼哈頓驗算。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>7. 一維資料 1, 2, 3, 8, 9, 10, 25，K = 2，初始中心 1、25。跑 K-means 到收斂，結果是什麼？這反映 K-means 的哪個限制？</p>
+    <details class="answer"><summary>看解答</summary><div>第 1 輪：1, 2, 3, 8, 9, 10 都離 1 比較近（10 到 1 是 9、到 25 是 15）→ {1, 2, 3, 8, 9, 10} | {25} → 中心 5.5、25。第 2 輪沒有點換群，收斂。離群值 25 自己佔了一群，原本明顯的兩群 {1, 2, 3}、{8, 9, 10} 被併在一起：K-means 對離群值和初始中心敏感。可以在 D2 的元件輸入驗算。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>8. 用講義第 70 頁的矩陣做 average linkage，寫出每次合併的群和高度。</p>
+    <details class="answer"><summary>看解答</summary><div>0.7 合併 {3, 5}；1.2 合併 {1, 4}；d({1,4}, 2) = (2.3 + 1.8)/2 = 2.05、d({3,5}, 2) = (2.0 + 2.2)/2 = 2.1、d({1,4}, {3,5}) = (3.4 + 3.7 + 4.2 + 4.4)/4 = 3.925 → 2.05 合併 {1, 2, 4}；最後 d({1,2,4}, {3,5}) = (3.4 + 3.7 + 2.0 + 2.2 + 4.2 + 4.4)/6 = 3.317。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="tag calc">計算</span>9. 承 DBSCAN 範例，把 MinPts 改成 5，各點類型變成什麼？群有什麼變化？</p>
+    <details class="answer"><summary>看解答</summary><div>鄰域 ≥ 5 的只有 C、D → 核心點。A、B、E 都在 C 或 D 的鄰域內 → 邊界點。F 的鄰域 {E, F} 中沒有核心點 → 雜訊；G 雜訊。群變成 {A, B, C, D, E}，F 被踢出去。可以在元件把 MinPts 調成 5 驗算。</div></details>
   </div>
 
   <h2 id="formulas">一頁公式卡</h2>
   <div class="table-wrap">
     <table>
-      <tr><th>主題</th><th>公式</th></tr>
-      <tr><td>Support／Confidence</td><td>\(\frac{count(X \cup Y)}{|D|}\)／\(\frac{count(X \cup Y)}{count(X)}\)</td></tr>
-      <tr><td>Lift</td><td>\(\frac{conf(X \Rightarrow Y)}{sup(Y)} = \frac{P(XY)}{P(X)P(Y)}\)；&gt; 1 正相關</td></tr>
-      <tr><td>Entropy／Gain</td><td>\(-\sum p\log_2 p\)／\(Info(D) - \sum\frac{|D_j|}{|D|}Info(D_j)\)</td></tr>
-      <tr><td>Gain ratio</td><td>\(Gain / SplitInfo\)，\(SplitInfo = -\sum\frac{|D_j|}{|D|}\log_2\frac{|D_j|}{|D|}\)</td></tr>
-      <tr><td>Gini</td><td>\(1 - \sum p_i^2\)；選加權 Gini 最小</td></tr>
-      <tr><td>Naïve Bayes</td><td>\(\arg\max_i P(C_i)\prod_k P(x_k \mid C_i)\)；Laplace：\(\frac{n_{x} + 1}{n_C + v}\)</td></tr>
-      <tr><td>SVM</td><td>\(\min \lVert w \rVert^2/2\) s.t. \(y_i(w^Tx_i + b) \ge 1\)；margin \(2/\lVert w \rVert\)</td></tr>
-      <tr><td>Ensemble</td><td>\(\sum_{i > n/2}\binom{n}{i}\varepsilon^i(1 - \varepsilon)^{n-i}\)</td></tr>
-      <tr><td>Precision／Recall</td><td>\(\frac{TP}{TP + FP}\)／\(\frac{TP}{TP + FN}\)</td></tr>
-      <tr><td>Specificity／FPR</td><td>\(\frac{TN}{TN + FP}\)／\(\frac{FP}{FP + TN}\)</td></tr>
-      <tr><td>F1</td><td>\(\frac{2PR}{P + R}\)</td></tr>
-      <tr><td>ROC</td><td>x = FPR、y = TPR；P 往上 1/P、N 往右 1/N</td></tr>
-      <tr><td>SSE</td><td>\(\sum_k\sum_{x \in C_k}\lVert x - c_k \rVert^2\)</td></tr>
-      <tr><td>Linkage</td><td>single min、complete max、average 平均</td></tr>
-      <tr><td>DBSCAN</td><td>core：\(|N_\varepsilon(p)| \ge MinPts\)；border：在 core 的鄰域；其餘 noise</td></tr>
+      <tr><th>主題</th><th>公式</th><th>本頁</th></tr>
+      <tr><td>Closed／Maximal</td><td>閉合：沒有支持度相同的超集；極大：沒有頻繁的超集；max ⊆ closed ⊆ freq</td><td><a href="#a1">A1</a></td></tr>
+      <tr><td>Apriori 性質</td><td>\(X \subseteq Y \Rightarrow \sigma(Y) \le \sigma(X)\)</td><td><a href="#a2">A2</a></td></tr>
+      <tr><td>Support／Confidence</td><td>\(\frac{\sigma(X \cup Y)}{|D|}\)／\(\frac{\sigma(X \cup Y)}{\sigma(X)}\)</td><td><a href="#a5">A5</a></td></tr>
+      <tr><td>Lift</td><td>\(\frac{conf(X \Rightarrow Y)}{sup(Y)} = \frac{P(XY)}{P(X)P(Y)}\)；&gt; 1 正相關、= 1 獨立、&lt; 1 負相關</td><td><a href="#a5">A5</a></td></tr>
+      <tr><td>Entropy／Gain</td><td>\(-\sum p\log_2 p\)／\(Info(D) - \sum\frac{|D_j|}{|D|}Info(D_j)\)</td><td><a href="#b2">B2</a></td></tr>
+      <tr><td>Gain ratio</td><td>\(Gain / SplitInfo\)，\(SplitInfo = -\sum\frac{|D_j|}{|D|}\log_2\frac{|D_j|}{|D|}\)</td><td><a href="#b2">B2</a></td></tr>
+      <tr><td>Gini</td><td>\(1 - \sum p_i^2\)；選加權 Gini 最小</td><td><a href="#b2">B2</a></td></tr>
+      <tr><td>Naïve Bayes</td><td>\(\arg\max_i P(C_i)\prod_k P(x_k \mid C_i)\)；Laplace：\(\frac{n_{x} + 1}{n_C + v}\)</td><td><a href="#b3">B3</a></td></tr>
+      <tr><td>SVM</td><td>\(\min \lVert w \rVert^2/2\) s.t. \(y_i(w^Tx_i + b) \ge 1\)；margin \(2/\lVert w \rVert\)；距離 \(|f(x)|/\lVert w \rVert\)</td><td><a href="#b4">B4</a></td></tr>
+      <tr><td>Ensemble</td><td>\(\sum_{i > n/2}\binom{n}{i}\varepsilon^i(1 - \varepsilon)^{n-i}\)；bootstrap 0.632</td><td><a href="#b5">B5</a></td></tr>
+      <tr><td>Precision／Recall</td><td>\(\frac{TP}{TP + FP}\)／\(\frac{TP}{TP + FN}\)</td><td><a href="#c2">C2</a></td></tr>
+      <tr><td>Specificity／FPR</td><td>\(\frac{TN}{TN + FP}\)／\(\frac{FP}{FP + TN}\)</td><td><a href="#c2">C2</a></td></tr>
+      <tr><td>F1</td><td>\(\frac{2PR}{P + R} = \frac{2TP}{2TP + FP + FN}\)</td><td><a href="#c2">C2</a></td></tr>
+      <tr><td>ROC</td><td>x = FPR、y = TPR；P 往上 1/P、N 往右 1/N；AUC = P(正例分數 &gt; 負例)</td><td><a href="#c3">C3</a></td></tr>
+      <tr><td>Minkowski</td><td>\((\sum_f |x_{if} - x_{jf}|^h)^{1/h}\)；h = 1 曼哈頓、2 歐氏、∞ 上確界</td><td><a href="#d1">D1</a></td></tr>
+      <tr><td>SSE</td><td>\(\sum_k\sum_{x \in C_k}\lVert x - c_k \rVert^2\)；中心取平均讓 SSE 最小</td><td><a href="#d2">D2</a></td></tr>
+      <tr><td>Linkage</td><td>single min、complete max、average \(\frac{n_i d_{ki} + n_j d_{kj}}{n_i + n_j}\)</td><td><a href="#d3">D3</a></td></tr>
+      <tr><td>DBSCAN</td><td>core：\(|N_\varepsilon(p)| \ge MinPts\)；border：在 core 的鄰域；其餘 noise</td><td><a href="#d4">D4</a></td></tr>
     </table>
   </div>
 
-  <footer>依老師提供的期中考參考方向整理；範例數字已驗算。單純貝氏與 DBSCAN 的內容依教科書補充。</footer>
+  <footer>依老師提供的期中考參考方向整理；講義頁數對照各週網頁筆記；範例數字已用程式驗算。單純貝氏與 DBSCAN 的內容依教科書補充。互動元件改自 W4、W6、W7、W9、W10、W11 的網頁筆記。</footer>
 </main>
 </div>
 </body>

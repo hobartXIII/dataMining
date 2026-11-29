@@ -129,6 +129,15 @@ main { min-width: 0; max-width: 820px; padding-top: 24px; }
 .tag.add { background: var(--tag-add-bg); color: var(--tag-add-fg); }
 .tag.chk { background: var(--tag-chk-bg); color: var(--tag-chk-fg); }
 .tag.err { background: var(--tag-err-bg); color: var(--tag-err-fg); }
+.tag.qa { background: var(--accent-soft); color: var(--accent); }
+.tag.calc { background: var(--key-bg); color: var(--key); }
+/* 出處：對應的網頁筆記章節與講義頁數 */
+.src {
+  font-size: .88rem; color: var(--text-2); background: var(--surface-2);
+  border-radius: 6px; padding: 5px 10px; margin: -.2em 0 .9em;
+}
+/* 推導框的小標題 */
+.ctitle { font-weight: 700; margin: 0 0 .3em; }
 .callout {
   border: 1px solid var(--border); border-left: 4px solid var(--accent);
   background: var(--surface); border-radius: var(--radius); padding: 12px 16px; margin: 1em 0;
