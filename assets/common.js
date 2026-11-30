@@ -14,6 +14,7 @@
     { id: 'w11', no: 'W11', title: '分群', desc: '相異度、K-means、K-means++、K-medoids、階層式分群與連結準則', done: true },
     { id: 'rec', no: '推薦', title: '推薦系統', desc: '內容式過濾、協同過濾、Pearson 相關、矩陣分解、冷啟動、跨領域推薦', done: true },
     { id: 'sna', no: '社群', title: '社群網路探勘', desc: '中心性、社群偵測、模組度、連結預測、LTM／ICM、傳染病模型', done: true },
+    { id: 'w12', no: 'W12', title: '分群（續）', desc: 'BIRCH 與 CF-tree、DBSCAN、OPTICS、HDBSCAN、EM、Hopkins、Purity／ARI、輪廓係數', done: true },
   ];
   // 首頁倒數：考試與作業截止日
   const EXAMS = [

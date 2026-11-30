@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>W12 分群（續）</title>
+  <meta name="description" content="資料探勘 W12：BIRCH 與 CF-tree、DBSCAN、OPTICS、HDBSCAN、模糊分群、高斯混合與 EM、分群評估（Hopkins、Elbow、Purity、RI／ARI、Dunn、輪廓係數、DBI）">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/highlighter.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/cluster.js"></script>
+  <script defer src="../assets/highlighter.js"></script>
+  <script defer src="../assets/common.js"></script>
+  <script defer src="w12.js"></script>
+</head>
+<body data-chapter="w12">
+<div class="layout">
+<nav class="toc" aria-label="本頁目錄"></nav>
+<main>
+  <p class="eyebrow">W12 · 講義：DM_week12（2026/11/27）· 分群的後半：BIRCH、密度式、模型式、分群評估</p>
+  <h1>🫧 分群（續）</h1>
+
+  <div class="callout key">
+    <p class="def">分群（Clustering）是把沒有標籤的資料，依相似度分成幾群：同一群裡的物件彼此相像，不同群之間差很多。這週把四大類方法補齊，最後講怎麼評估分群結果。</p>
+    <ul>
+      <li>四大類方法：分割式（K-means、K-medoids）、階層式（由下而上、由上而下、BIRCH）、密度式（DBSCAN、OPTICS、HDBSCAN）、模型式（高斯混合模型 GMM，用 EM 估計）。</li>
+      <li>BIRCH 用 CF = (n, LS, SS) 三個數字摘要一群點，掃一次資料就能建出 CF-tree。</li>
+      <li>密度式方法把「密集的區域」當成一群，可以找任意形狀的群，還能標出雜訊點。</li>
+      <li>評估分群看三件事：資料有沒有群聚趨勢（Hopkins）、要分幾群（Elbow）、分得好不好（外部指標、內部指標）。</li>
+    </ul>
+  </div>
+
+  <h2 id="summary">1. 本章摘要</h2>
+  <ul>
+    <li>階層式方法一旦合併或分裂就不能回頭，資料一大又很耗時間和記憶體；BIRCH、CURE、CHAMELEON 是改良版。</li>
+    <li>BIRCH 分兩階段：① 掃描資料建 CF-tree，把資料壓縮成許多「微群」（micro-cluster）；② 對葉節點的 CF 再跑一次全域分群（例如 K-means）。</li>
+    <li>DBSCAN 用兩個參數 ε（鄰域半徑）和 MinPts（鄰域內至少幾個點）定義密度，把點分成核心點、邊界點、雜訊點；OPTICS 改成輸出一個「可達距離」的排序，一次看所有 ε；HDBSCAN 建出跨密度的階層，再挑最穩定的群。</li>
+    <li>模型式分群假設資料由 k 個機率分布混合產生，用 EM 交替做 E 步（算每個點屬於各群的機率）和 M 步（用這些機率更新參數）。K-means 是硬分配，EM 是軟分配。</li>
+    <li>評估：Hopkins 統計量看群聚趨勢（接近 1 有群、0.5 是隨機）；Elbow 法和交叉驗證決定群數；有真實標籤用外部指標（Purity、RI、ARI），沒有就用內部指標（Dunn、輪廓係數、DBI）。</li>
+  </ul>
+
+  <h2 id="concepts">2. 核心概念</h2>
+
+  <h3>2.1 上週回顧：階層式方法的問題（第 2 頁）</h3>
+  <div class="callout key">
+    <p class="def">階層式分群的決定是不可逆的：合併或分裂一旦做了，就不會再回頭修正；而且資料越大，時間和記憶體需求越高。</p>
+    <ul>
+      <li>BIRCH：一筆一筆地建 CF-tree，把資料摘要成微群，再對葉節點做全域分群。</li>
+      <li>CURE：用一組分散的代表點（well-scattered representative points）來代表一個群。</li>
+      <li>CHAMELEON：在 K 最近鄰圖（K-nearest neighbor graph）上做圖分割。</li>
+    </ul>
+  </div>
+  <p>K-means、K-medoids 和階層式分群（由下而上、由上而下、連結準則）在 <a href="w11.html">W11 分群</a>。<span class="tag add">補充</span>這週講義只詳細講 BIRCH，CURE 和 CHAMELEON 只有上面一句說明。</p>
+
+  <h3>2.2 BIRCH 與分群特徵 CF（第 3～7 頁）</h3>
+  <div class="callout key">
+    <p class="def">分群特徵（Clustering Feature, CF）是一群點的精簡摘要：\(CF = (n, LS, SS)\)，只要這三個量就能算出這群的中心、半徑和直徑，不必留下原始的點。</p>
+    <ul>
+      <li>\(n\)：這群有幾個 d 維的點。</li>
+      <li>\(LS\)（Linear Sum）：所有點的向量和 \(\sum_{i=1}^{n} x_i\)，是一個 d 維向量。</li>
+      <li>\(SS\)（Square Sum）：所有點的平方和 \(\sum_{i=1}^{n} \lVert x_i \rVert^2\)，是一個數字。</li>
+      <li>BIRCH 全名是 Balanced Iterative Reducing and Clustering Using Hierarchies（SIGMOD 1996）。</li>
+    </ul>
+  </div>
+  <ul>
+    <li>中心（Centroid）：\(x_0 = LS / n\)。</li>
+    <li>半徑（Radius）\(R\)：各點到中心距離的均方根（root-mean-square）。</li>
+    <li>直徑（Diameter）\(D\)：群內兩兩距離的均方根。</li>
+    <li>R 和 D 都可以只用 n、LS、SS 算出來，推導在第 7 頁，公式整理在 <a href="#formula">第 4 節</a>。</li>
+    <li><span class="tag add">補充</span>CF 可以相加：兩群合併後的 CF 就是 \((n_1 + n_2,\ LS_1 + LS_2,\ SS_1 + SS_2)\)。所以 BIRCH 把新點加進某個 CF 時，只要把三個數字加上去，不用回頭看舊的點。</li>
+  </ul>
+  <div class="callout warn">
+    <p><span class="tag add">補充</span>講義第 4 頁 SS 寫成 \(\sum x_i^2\)；在多維資料裡，它的意思是每個點各維度平方加總，也就是 \(\sum \lVert x_i \rVert^2\)。第 6 頁的例子就是這樣算：\(3^2 + 4^2 + 2^2 + 6^2 + \dots\)，把兩個維度的平方全部加起來，得到 244。</p>
+  </div>
+
+  <div class="widget" id="w-cf">
+    <p class="w-title">CF 計算器</p>
+    <p class="w-desc">講義第 6 頁的 5 個點：(3,4)、(2,6)、(4,5)、(4,7)、(3,8) → n = 5、LS = (16, 30)、SS = 244、中心 (3.2, 6)、R = 1.6、D ≈ 2.530。在圖上點空白處可以加點，點已有的點可以刪掉。虛線圓的半徑就是 R。</p>
+    <div class="controls"><button class="btn" id="cf-reset" type="button">還原講義的 5 個點</button><button class="btn" id="cf-clear" type="button">清空</button></div>
+    <div class="canvas-wrap" style="padding:6px"><svg class="plot scatter" id="cf-svg" aria-label="二維散布圖"></svg></div>
+    <div class="readout" id="cf-out"></div>
+  </div>
+
+  <h3>2.3 密度式分群（第 25 頁）</h3>
+  <div class="callout key">
+    <p class="def">密度式分群把「密集的區域」當成群，群與群之間用低密度的區域隔開。</p>
+    <ul>
+      <li>可以找出任意形狀的群，不像 K-means 只能找圓球狀的群。</li>
+      <li>有些方法會把低密度的點標成雜訊（noise），例如 DBSCAN、HDBSCAN。</li>
+      <li>「多密才算密」和「群要多細」由各方法自己的參數決定。</li>
+      <li>計算量取決於鄰域搜尋，以及用了什麼資料結構來加速搜尋。</li>
+    </ul>
+  </div>
+
+  <h3>2.4 DBSCAN 的三種點與可達性（第 26～31 頁）</h3>
+  <div class="callout key">
+    <p class="def">DBSCAN（Density-Based Spatial Clustering of Applications with Noise, KDD 1996）用 ε 和 MinPts 估計每個點附近的密度：一個群就是一組「彼此密度相連」的點所能形成的最大集合。</p>
+    <ul>
+      <li>ε（Eps）：鄰域的最大半徑。點 q 的 ε-鄰域 \(N_\varepsilon(q) = \{p \in D \mid dist(p, q) \le \varepsilon\}\)。</li>
+      <li>MinPts：一個點的 ε-鄰域裡至少要有幾個點（包含自己），它才算核心點。</li>
+      <li>局部密度就是數 ε-鄰域裡有幾個點。</li>
+    </ul>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>點的種類</th><th>條件</th><th>角色</th></tr>
+      <tr><td>核心點（Core point）</td><td>ε-鄰域內至少 MinPts 個點（含自己）</td><td>在密集區裡，是擴張群的「種子」</td></tr>
+      <tr><td>邊界點（Border point）</td><td>不是核心點，但落在某個核心點的 ε-鄰域裡</td><td>屬於那個群，但不再往外擴張</td></tr>
+      <tr><td>雜訊點（Noise point）</td><td>既不是核心點也不是邊界點</td><td>不屬於任何群</td></tr>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>關係</th><th>定義</th><th>對稱嗎</th></tr>
+      <tr><td>a. 直接密度可達（Directly density-reachable）</td><td>p 在 \(N_\varepsilon(q)\) 裡，而且 q 是核心點</td><td>不對稱：邊界點可以從核心點直接到達，反過來不行</td></tr>
+      <tr><td>b. 密度可達（Density-reachable）</td><td>有一串點 \(p_1 = q, \dots, p_{n+1} = p\)，每一個都從前一個（核心點）直接密度可達</td><td>不對稱</td></tr>
+      <tr><td>c. 密度相連（Density-connected）</td><td>存在一個核心點 o，p 和 q 都從 o 密度可達</td><td>對稱</td></tr>
+    </table>
+  </div>
+  <div class="callout warn">
+    <p><span class="tag chk">待確認</span>第 28 頁是一張 MinPts = 7 的圖，標了 A、B、C、D 四個點，D 旁邊寫「?」。圖的內容沒有擷取到，請對照原始投影片判斷各點是核心、邊界還是雜訊。</p>
+  </div>
+
+  <h3>2.5 模糊分群與機率模型分群（第 47～51 頁）</h3>
+  <div class="callout key">
+    <p class="def">模糊分群（Fuzzy / Soft clustering）允許一個物件同時屬於好幾群，每一群給一個 0 到 1 之間的歸屬程度；前面講的方法大多是「每個物件只屬於一群」的硬分群。</p>
+    <ul>
+      <li>例子：一款電子遊戲可以同時屬於「娛樂」和「軟體」。</li>
+      <li>兩種做法：模糊分群，以及機率模型分群（probabilistic model-based clustering）。</li>
+      <li>講義例子：C1 =「數位相機」與「鏡頭」、C2 =「電腦」，每個物件對兩群各有一個權重。</li>
+    </ul>
+  </div>
+  <p>k 個模糊群用分割矩陣（partition matrix）\(M = [w_{ij}]\) 表示，\(w_{ij}\) 是物件 \(o_i\) 屬於群 \(C_j\) 的程度，要滿足三個條件：</p>
+  <ol>
+    <li>\(0 \le w_{ij} \le 1\)：每個歸屬程度介於 0 和 1（模糊集合）。</li>
+    <li>\(\sum_{j=1}^{k} w_{ij} = 1\)：每個物件對所有群的歸屬程度加起來是 1。</li>
+    <li>\(0 < \sum_{i=1}^{n} w_{ij} < n\)：<span class="tag add">補充</span>每一群至少分到一點點（不是空群），但也不會把所有物件全部吃掉。</li>
+  </ol>
+  <div class="callout key">
+    <p class="def">混合模型（Mixture model）假設每個觀測值都是由 k 個隱藏成分（latent component）中的某一個產生的，整體分布是各成分分布的加權和。</p>
+    <ul>
+      <li>\(p(o_i) = \sum_{j=1}^{k} \pi_j f_j(o_i \mid \theta_j)\)，其中 \(\sum_j \pi_j = 1\)、\(\pi_j \ge 0\)。</li>
+      <li>\(\pi_j\) 是「一個觀測值由成分 j 產生」的事前機率（prior），也叫混合權重。</li>
+      <li>講義例子：數位相機分成「消費型」和「專業型」兩條產品線，各有自己的密度函數 \(f_1\)、\(f_2\)，\(\pi_1 = P(C_1)\)、\(\pi_2 = P(C_2)\)。</li>
+      <li>為了好算，假設每個成分是有參數的分布，通常用高斯分布（常態分布），參數是 \(\theta_j = (\mu_j, \sigma_j)\)。</li>
+    </ul>
+  </div>
+  <p>假設物件彼此獨立產生，整份資料的概似（likelihood）是各點機率的乘積。目標是找出讓概似最大的參數 \(\Theta\)；但群的機率密度可能很複雜，沒辦法直接解，所以用 EM 反覆逼近（見 <a href="#sec-em">3.6</a>）。</p>
+
+  <h3>2.6 為什麼要評估分群（第 57～59 頁）</h3>
+  <div class="callout key">
+    <p class="def">分類可以拿準確率、精確率、召回率來評估；分群沒有標準答案，要問的是「分出來的群有沒有意義、形狀好不好」。</p>
+    <ul>
+      <li>評估的目的：判斷資料有沒有有意義的群聚結構、比較不同方法或參數、比較兩個分群結果。</li>
+      <li>三個面向：① 群聚趨勢（clustering tendency）：資料裡到底有沒有群？② 群數：該分幾群？③ 分群品質：分得好不好？</li>
+      <li>有真實標籤時，可以用外部指標拿分群結果和標籤比。</li>
+    </ul>
+  </div>
+
+  <h2 id="algo">3. 演算法與方法</h2>
+
+  <h3>3.1 CF-tree 的建構（第 8～22 頁）</h3>
+  <div class="callout key">
+    <p class="def">CF-tree 是一棵平衡樹：葉節點存 CF（每個 CF 是一個微群），非葉節點存子節點的 CF 總和。新點從根往下走到最近的葉節點，再決定併進現有的 CF 還是開一個新的 CF。</p>
+    <ul>
+      <li>門檻 T（Threshold）：一個葉節點 CF 的半徑上限。加入新點後半徑 &lt; T 就併進去，否則開新的 CF。</li>
+      <li>分支因子 B（Branching factor）：非葉節點最多幾個子節點。</li>
+      <li>葉節點容量 L（Leaf capacity）：一個葉節點最多放幾個 CF。</li>
+      <li>超過 B 或 L 就分裂：挑質心距離最遠的兩個項目當種子，其他項目分給比較近的那一個（永遠分成兩份）。</li>
+    </ul>
+  </div>
+  <pre class="code">Insert(點 p):
+    從根開始，每層都往「質心最近」的子節點走，直到葉節點
+    在葉節點找最近的 CF，試算加入 p 之後的半徑 R
+    if R &lt; T:  把 p 併進這個 CF（n、LS、SS 直接加上去）
+    else:      在這個葉節點開一個新的 CF = (1, p, ‖p‖²)
+    if 葉節點的 CF 個數 &gt; L:  分裂葉節點
+    往上更新各層的 CF；若某個非葉節點的子節點數 &gt; B，也分裂</pre>
+  <p>講義用 T、B = 2、L = 2 示範插入 P1～P5，過程寫在 <a href="#sec-ex-cftree">5.2 例二</a>。</p>
+
+  <h3>3.2 BIRCH 第二階段：全域分群（第 23 頁）</h3>
+  <ul>
+    <li>CF-tree 建好之後，每個葉節點的 CF 就代表一個微群。</li>
+    <li>簡單的做法：每個葉節點 CF 用它的質心代表，再對這些代表點跑全域分群（例如 K-means），得到最後的「巨群」（macro-cluster）。</li>
+  </ul>
+
+  <h3>3.3 DBSCAN 演算法（第 32～34 頁）</h3>
+  <pre class="code">重複，直到所有點都拜訪過：
+    挑一個還沒拜訪的點 p，標成已拜訪
+    a. 查 p 的 ε-鄰域
+    b. 如果 p 是核心點：開一個新群，從 p 往外擴張
+         核心點和邊界點都加進群，但只從核心點繼續往外擴
+    c. 否則：先把 p 標成雜訊
+         之後如果它出現在某個核心點的 ε-鄰域裡，再改成邊界點</pre>
+  <div class="widget" id="w-dbscan">
+    <p class="w-title">DBSCAN 逐步執行</p>
+    <p class="w-desc"><span class="tag add">補充</span>講義的範例只有圖，這裡用自己設的 24 個點：兩團密集的點、中間一條稀疏的「橋」、四個散落的點。預設 ε = 0.8、MinPts = 4 → 2 群，核心 11、邊界 6、雜訊 7。把 ε 拉到 1.6、MinPts 3，橋就把兩群連成一群。點圖上任一點可以看它的 ε-鄰域。</p>
+    <div class="controls">
+      <label>ε <input type="range" id="db-eps" min="0.3" max="2" step="0.1" value="0.8"><span class="val" data-for="db-eps"></span></label>
+      <label>MinPts <input type="range" id="db-min" min="2" max="8" step="1" value="4"><span class="val" data-for="db-min"></span></label>
+    </div>
+    <div class="controls"><button class="btn primary" id="db-next" type="button">下一步 ▶</button><button class="btn" id="db-all" type="button">全部完成</button><button class="btn" id="db-reset" type="button">重來</button><span class="muted" id="db-count"></span></div>
+    <div class="canvas-wrap" style="padding:6px"><svg class="plot scatter" id="db-svg" aria-label="DBSCAN 散布圖"></svg></div>
+    <div class="legend"><span><i class="lg-core"></i>核心點（實心）</span><span><i class="lg-border"></i>邊界點（空心）</span><span><i class="lg-noise"></i>雜訊點（×）</span><span><i class="lg-un"></i>還沒拜訪</span></div>
+    <div class="readout" id="db-out"></div>
+  </div>
+  <ul>
+    <li>第 34 頁：ε 太小，大部分點都變成雜訊；ε 太大，不同的群會連成一群。</li>
+    <li>互動視覺化可參考講義第 33 頁的網站（Naftali Harris 的 Visualizing DBSCAN Clustering）。</li>
+  </ul>
+
+  <h3>3.4 OPTICS（第 35～39 頁）</h3>
+  <div class="callout key">
+    <p class="def">OPTICS（Ordering Points To Identify the Clustering Structure, SIGMOD 1999）不直接輸出群，而是輸出一個點的排序和每個點的可達距離；從這個排序可以一次看出各種 ε 下的群聚結構。</p>
+    <ul>
+      <li>動機：DBSCAN 只用一個 ε，遇到密度不同的群就顧此失彼。</li>
+      <li>核心距離（Core distance）：p 到它第 MinPts 個最近鄰的距離（把 p 自己算進去）。</li>
+      <li>可達距離（Reachability distance）：對核心點 o，\(reachability\_dist(p, o) = \max\{core\_dist(o),\ d(o, p)\}\)。</li>
+    </ul>
+  </div>
+  <ol>
+    <li>挑一個還沒處理的點 p，用 MinPts 和 \(\varepsilon_{max}\) 算它的核心距離。p 是核心點 → 更新它還沒處理的鄰居（\(d(p, q) &lt; \varepsilon_{max}\)）的可達距離，放進種子優先佇列；不是核心點 → 不加任何鄰居。</li>
+    <li>佇列不空時：拿出可達距離最小的點 q，加進輸出的排序；q 是核心點就更新它的鄰居；新的值比佇列裡原本的小，就更新。</li>
+  </ol>
+  <ul>
+    <li><span class="tag add">補充</span>把排序後各點的可達距離畫成長條圖（reachability plot），「山谷」就是群：谷越深代表越密。在某個高度畫一條水平線切下去，效果就等於用那個 ε 跑 DBSCAN。</li>
+    <li><span class="tag add">補充</span>可達距離取 max 的意思：在核心點 o 附近、比核心距離還近的點，一律當作距離是核心距離，讓密集區裡的距離「拉平」，不會因為很近的點而有雜訊般的起伏。</li>
+  </ul>
+
+  <h3>3.5 HDBSCAN（第 40～44 頁）</h3>
+  <div class="callout key">
+    <p class="def">HDBSCAN（Hierarchical DBSCAN, PAKDD 2013）不固定一個密度，而是建出所有密度層級的階層，再依「穩定度」挑出最穩定的群；因此可以同時找出密度不同的群。</p>
+    <ul>
+      <li>跨密度層級建階層，依穩定度選群。</li>
+      <li>允許不同密度的群並存。</li>
+      <li>沒被任何選中的群收進去的點，標成雜訊。</li>
+    </ul>
+  </div>
+  <ul>
+    <li>相互可達距離（Mutual reachability distance）：\(d_{mreach}(a, b) = \max\{core_k(a),\ core_k(b),\ d(a, b)\}\)，\(core_k\) 是到第 k 個最近鄰的距離（含自己）。</li>
+  </ul>
+  <ol>
+    <li>算出所有點對的相互可達距離。</li>
+    <li>建最小生成樹（Minimum Spanning Tree, MST）。</li>
+    <li>依相互可達距離由大到小把 MST 的邊一條條拿掉，得到階層。</li>
+    <li>用 min_cluster_size 濃縮這棵樹（condensed tree）：分出去的那一邊點數少於 min_cluster_size，就當成「點掉出去」，不算新群。</li>
+    <li>選出穩定的群。</li>
+  </ol>
+  <ul>
+    <li>密度層級 \(\lambda = 1/\varepsilon\)：ε 越小，λ 越大，密度要求越高。</li>
+    <li>穩定度（Stability）：\(Stability(C) = \sum_{p \in C} (\lambda_p - \lambda_{birth})\)。\(\lambda_p\) 是點 p 離開群 C 的密度層級，\(\lambda_{birth}\) 是群 C 第一次出現的密度層級。群存在得越久、點越多，越穩定。</li>
+    <li>選群（Excess of Mass, EOM）：比較一個群自己的穩定度，和它子樹裡選出的最佳群穩定度總和。父群比較大就選父群，否則選子孫群。</li>
+  </ul>
+
+  <h3 id="sec-em">3.6 EM 演算法（第 52～55 頁）</h3>
+  <div class="callout key">
+    <p class="def">EM（Expectation Maximization）是用最大概似估計模型參數的迭代演算法：E 步算每個點屬於每一群的機率（責任，responsibility），M 步用這些機率當權重更新各群的參數，反覆到收斂。</p>
+    <ul>
+      <li>E 步：\(r_{ij} = P(C_j \mid o_i, \Theta)\)，每個點的 \(r_{i1} + r_{i2} + \dots = 1\)。</li>
+      <li>M 步：\(o_i\) 以權重 \(r_{ij}\) 貢獻給群 \(C_j\)；\(N_j = \sum_i r_{ij}\) 是群 j 的「有效點數」。</li>
+      <li>和 K-means 一樣是「分配 → 更新」交替，差別是 K-means 硬分配（每點只屬於最近的群），EM 軟分配（每點按機率分給各群）。</li>
+    </ul>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>步驟</th><th>K-means</th><th>EM</th></tr>
+      <tr><td>E 步（分配）</td><td>每個點分給最近的群（硬分配）</td><td>算 \(P(C_j \mid o_i)\)（軟分配）</td></tr>
+      <tr><td>M 步（更新）</td><td>用群內的平均更新中心</td><td>用責任 \(r_{ij}\) 加權更新 \(\mu_j, \sigma_j, \pi_j\)</td></tr>
+    </table>
+  </div>
+
+  <div class="widget" id="w-em">
+    <p class="w-title">一維 EM 逐步迭代</p>
+    <p class="w-desc">講義第 55 頁：三個點 2、5、8，兩個成分 A、B。按「做一輪 EM」→ 第一輪得到 N<sub>A</sub> = 1.5、μ<sub>A</sub> = 3.0、σ<sub>A</sub> ≈ 1.414、π<sub>A</sub> = 0.5。<span class="tag chk">待確認</span>講義沒寫出初始值；這裡用 μ<sub>A</sub> = 3、μ<sub>B</sub> = 7、σ = 1、π = 0.5，是從講義的密度值 0.24、0.05、0 推回來的。</p>
+    <div class="controls">
+      <label>資料 <input type="text" id="em-xs" value="2, 5, 8" style="width:12em"></label>
+      <label>μ<sub>A</sub> <input type="number" id="em-ma" value="3" step="0.5"></label>
+      <label>μ<sub>B</sub> <input type="number" id="em-mb" value="7" step="0.5"></label>
+      <label>σ <input type="number" id="em-s" value="1" step="0.1" min="0.1"></label>
+    </div>
+    <div class="controls"><button class="btn primary" id="em-step" type="button">做一輪 EM ▶</button><button class="btn" id="em-reset" type="button">回到初始值</button><span class="muted" id="em-iter"></span></div>
+    <div class="canvas-wrap" style="padding:6px"><svg class="plot curve" id="em-svg" aria-label="兩個高斯成分"></svg></div>
+    <div class="legend"><span><i style="border-color:var(--c-a);background:var(--c-a)"></i>成分 A：π<sub>A</sub>·f<sub>A</sub></span><span><i style="border-color:var(--c-b);background:var(--c-b)"></i>成分 B：π<sub>B</sub>·f<sub>B</sub></span></div>
+    <div class="table-wrap" id="em-table"></div>
+    <div class="readout" id="em-out"></div>
+  </div>
+
+  <h3>3.7 群聚趨勢：Hopkins 統計量（第 60～61 頁）</h3>
+  <div class="callout key">
+    <p class="def">Hopkins 統計量檢查資料是「有群聚的傾向」還是「在空間中隨機散布」：比較「隨機丟的點」和「真實資料點」到最近資料點的距離。</p>
+    <ul>
+      <li>從資料空間均勻抽 m 個點 \(p_1, \dots, p_m\)，各自找 D 裡最近的點：\(x_i = \min_{v \in D} dist(p_i, v)\)。</li>
+      <li>從資料裡不放回地抽 m 個點 \(q_1, \dots, q_m\)，各自找 D 裡除了自己以外最近的點：\(y_i = \min_{v \in D, v \ne q_i} dist(q_i, v)\)。</li>
+      <li>\(H = \dfrac{\sum x_i}{\sum x_i + \sum y_i}\)：資料隨機散布時約 0.5；資料擠成緊密的群時接近 1。</li>
+    </ul>
+  </div>
+  <p><span class="tag add">補充</span>為什麼有群時 H 會接近 1：資料擠在幾團，隨機丟的點常落在空曠處，離資料很遠（\(x_i\) 大）；真實的點旁邊都是同伴，最近鄰很近（\(y_i\) 小）。</p>
+  <div class="widget" id="w-hopkins">
+    <p class="w-title">Hopkins 統計量（一維）</p>
+    <p class="w-desc">講義第 61 頁的資料 → Σx = 1.3、Σy = 0.5、H = 1.3 / 1.8 ≈ 0.722（講義寫 0.72）。三組數字都可以改，用逗號隔開。數線上：灰點是 D、紅色是 P 和它的最近鄰、藍色是 Q 和它的最近鄰。</p>
+    <div class="controls"><label>D <input type="text" id="hp-d" style="width:min(32em,100%)"></label></div>
+    <div class="controls"><label>P <input type="text" id="hp-p" style="width:12em"></label><label>Q <input type="text" id="hp-q" style="width:12em"></label><button class="btn" id="hp-reset" type="button">還原講義資料</button></div>
+    <div class="canvas-wrap" style="padding:6px"><svg class="plot nline" id="hp-svg" aria-label="Hopkins 數線"></svg></div>
+    <div class="table-wrap" id="hp-table"></div>
+    <div class="readout" id="hp-out"></div>
+  </div>
+
+  <h3>3.8 決定群數（第 62～63 頁）</h3>
+  <ul>
+    <li><strong>經驗法則</strong>：n 個點的資料，群數 \(k \approx \sqrt{n/2}\)，例如 n = 200 → k = 10；這時每群平均約 \(\sqrt{2n}\) 個點（200 個點 → 每群約 20 個）。</li>
+    <li><strong>Elbow 法（手肘法）</strong>：畫出 k 和群內平方和（within-cluster sum of squares）的關係，選在「手肘」附近的 k；過了手肘之後，多加一群只能讓群內平方和下降一點點。</li>
+    <li><strong>交叉驗證</strong>：① 把資料切成 m 份；② 用 m − 1 份建分群模型；③ 用剩下那份測試：每個測試點找最近的中心，把所有測試點到最近中心的距離平方加總，衡量模型對測試資料的配適程度。每個候選 k 都重複 m 次，比較整體品質。</li>
+  </ul>
+
+  <h3>3.9 外部指標：有真實標籤時（第 64～67 頁）</h3>
+  <div class="callout key">
+    <p class="def">外部指標（Extrinsic methods）在有真實標籤（ground truth）時，拿分群結果和標籤比較；沒有一個指標是萬用的，選哪個看資料和評估目的。</p>
+    <ul>
+      <li>符號：分群把 \(D = \{o_1, \dots, o_n\}\) 分成 m 群 \(C = \{C_1, \dots, C_m\}\)；真實標籤把 D 分成 l 組 \(G = \{G_1, \dots, G_l\}\)。</li>
+      <li>純度（Purity）：每一群裡，最多的那個真實類別占多少比例，再以群的大小加權平均。</li>
+      <li>Rand 指標（Rand Index, RI）：所有點對中，「分群和標籤判斷一致」的比例。</li>
+      <li>調整後 Rand 指標（Adjusted Rand Index, ARI）：扣掉隨機分群也能拿到的分數。</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Purity 的缺點（第 66 頁）：分群 A 的 purity 是 1，但它把真實的 \(G_1\) 拆成兩群。極端來說，每個點自己一群，purity 也是 1。</li>
+    <li>RI 的配對：任取兩個點，分群說「同群／不同群」、標籤說「同類／不同類」。TP = 同群且同類、TN = 不同群且不同類，\(RI = (TP + TN) / \binom{n}{2}\)。</li>
+    <li>RI 的缺點：類別很多時，隨便兩個點本來就很可能「不同群也不同類」，TN 很大，RI 偏高。ARI 用期望值修正：隨機分群的 ARI 約 0，完全一致是 1，比隨機還差可以是負的。</li>
+  </ul>
+  <div class="widget" id="w-ext">
+    <p class="w-title">Purity、RI、ARI 計算器</p>
+    <p class="w-desc">講義第 66 頁的 11 個點：分群 A → purity 1；分群 B → 6/11 ≈ 0.545。<span class="tag add">補充</span>RI、ARI 是自己算的：A → RI 0.855、ARI 0.668；B → RI 0.527、ARI −0.039。每一行是一群，寫出群裡各點的真實類別。</p>
+    <div class="controls"><span class="muted">講義例子：</span><div class="seg" id="ext-presets"></div></div>
+    <textarea id="ext-in" rows="4" style="width:100%;font-family:var(--mono);font-size:.92rem;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)"></textarea>
+    <div class="table-wrap" id="ext-table"></div>
+    <div class="readout" id="ext-out"></div>
+  </div>
+  <div class="callout warn">
+    <p><span class="tag chk">待確認</span>第 66 頁只寫出分群 B 每一群的內容；分群 A 是依「(4 + 2 + 4 + 1) / 11」和「把 \(G_1\) 拆成兩群」推回來的：\(G_1\) 分成 4 個和 2 個、\(G_2\) 4 個一群、\(G_3\) 1 個一群。請對照投影片的圖。</p>
+  </div>
+
+  <h3>3.10 內部指標：沒有真實標籤時（第 68～69 頁）</h3>
+  <div class="callout key">
+    <p class="def">內部指標（Intrinsic methods）只用物件之間的距離，看群內有多緊密（compact）、群與群之間分得多開（separated）。</p>
+    <ul>
+      <li>Dunn 指標（Dunn Index, DI）：越大越好（↑）。</li>
+      <li>輪廓係數（Silhouette Coefficient）：介於 −1 和 1，越大越好。</li>
+      <li>Davies-Bouldin 指標（DBI）：越小越好（↓）。</li>
+    </ul>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>指標</th><th>分子／比較的東西</th><th>好的方向</th></tr>
+      <tr><td>Dunn \(DI = \delta / \Delta\)</td><td>δ：不同群的點之間最小的距離（分得多開）；Δ：同一群裡兩點最大的距離（群有多大）</td><td>↑ 越大越好</td></tr>
+      <tr><td>輪廓係數 \(s_i\)</td><td>\(a_i\)：點 i 到同群其他點的平均距離；\(b_i\)：點 i 到最近的另一群所有點的平均距離</td><td>↑ 接近 1 好；負的代表可能分錯群</td></tr>
+      <tr><td>DBI</td><td>\(a_i\)：群 i 的點到中心的平均距離；\(d_{ij}\)：兩群中心的歐氏距離</td><td>↓ 越小越好</td></tr>
+    </table>
+  </div>
+  <div class="callout warn">
+    <p><span class="tag add">補充</span>輪廓係數的 \(a_i\) 和 DBI 的 \(a_i\) 是不同的東西：前者是「一個點」到同群其他點的平均距離，後者是「一整群」的點到中心的平均距離。</p>
+  </div>
+
+  <h2 id="formula">4. 公式整理</h2>
+  <h3>4.1 符號說明</h3>
+  <p><span class="tag add">補充</span>這週的公式用到的數學符號，忘記意思時查這張表。</p>
+  <div class="table-wrap">
+    <table class="glossary">
+      <tr><th>符號</th><th>讀法</th><th>意思</th><th>本週的例子</th></tr>
+      <tr><td>\(\in\)</td><td>屬於</td><td>左邊的元素在右邊的集合裡</td><td>\(v \in D\)：v 是資料集 D 裡的一個點</td></tr>
+      <tr><td>\(\notin\)</td><td>不屬於</td><td>左邊的元素不在右邊的集合裡</td><td>雜訊點 \(p \notin\) 任何群</td></tr>
+      <tr><td>\(\subset\)、\(\subseteq\)</td><td>包含於</td><td>左邊的集合整個在右邊集合裡（⊆ 允許兩邊相等）</td><td>每一群 \(C_j \subseteq D\)</td></tr>
+      <tr><td>\(\supset\)、\(\supseteq\)</td><td>包含</td><td>和 ⊂ 反過來：左邊的集合把右邊整個包住</td><td>\(D \supseteq C_j\)：資料集包含每一群</td></tr>
+      <tr><td>\(\cap\)</td><td>交集</td><td>兩個集合共同的元素</td><td>\(C_i \cap G_j\)：在群 i 裡、真實類別又是 j 的點</td></tr>
+      <tr><td>\(\cup\)</td><td>聯集</td><td>兩個集合的元素全部放在一起</td><td>CF 相加：兩群合併成 \(C_1 \cup C_2\)</td></tr>
+      <tr><td>\(D - \{q_i\}\)</td><td>差集</td><td>從 D 拿掉 \(q_i\)</td><td>Hopkins：找最近鄰時排除自己</td></tr>
+      <tr><td>\(\{x \mid \text{條件}\}\)</td><td>集合建構式</td><td>所有滿足條件的 x</td><td>\(N_\varepsilon(q) = \{p \in D \mid dist(p, q) \le \varepsilon\}\)</td></tr>
+      <tr><td>\(\lvert A \rvert\)</td><td>絕對值／集合大小</td><td>數字：絕對值；集合：元素個數</td><td>\(\lvert C_i \rvert\)：群 i 有幾個點；\(\lvert 1.9 - 2 \rvert = 0.1\)</td></tr>
+      <tr><td>\(\lVert x \rVert\)</td><td>範數（長度）</td><td>向量的長度 \(\sqrt{x_1^2 + x_2^2 + \dots}\)</td><td>\(\lVert x_i - x_0 \rVert\)：點到中心的距離</td></tr>
+      <tr><td>\(x^T\)</td><td>轉置</td><td>\(x_i^T x_j\) 是兩個向量的內積（對應項相乘再相加）</td><td>CF 的 R、D 推導</td></tr>
+      <tr><td>\(\sum_{i=1}^{n}\)</td><td>連加</td><td>i 從 1 到 n，把後面的東西全部加起來</td><td>\(LS = \sum_{i=1}^{n} x_i\)</td></tr>
+      <tr><td>\(\prod_{i=1}^{n}\)</td><td>連乘</td><td>i 從 1 到 n，把後面的東西全部乘起來</td><td>概似 \(p(D \mid \Theta) = \prod_i p(o_i \mid \Theta)\)</td></tr>
+      <tr><td>\(\binom{n}{2}\)</td><td>n 取 2</td><td>從 n 個中挑 2 個的組合數 \(= n(n-1)/2\)</td><td>RI 的分母：11 個點有 \(\binom{11}{2} = 55\) 對</td></tr>
+      <tr><td>\(\max\)、\(\min\)</td><td>最大值、最小值</td><td>下標寫範圍，例如 \(\max_{j \ne i}\) 是「j 不等於 i 的所有情況中最大的」</td><td>可達距離取 max；DBI 的 \(\max_{j \ne i}\)</td></tr>
+      <tr><td>\(\ne\)、\(\le\)、\(\ge\)、\(\approx\)</td><td>不等於、小於等於、大於等於、約等於</td><td></td><td>\(k \approx \sqrt{n/2}\)</td></tr>
+      <tr><td>\(P(A \mid B)\)</td><td>條件機率</td><td>已知 B 發生時，A 發生的機率</td><td>\(P(C_j \mid o_i)\)：看到點 \(o_i\) 後，它屬於群 j 的機率</td></tr>
+      <tr><td>\(p(o \mid \theta)\)</td><td>給定參數的機率（密度）</td><td>參數是 θ 時，產生 o 的機率密度</td><td>\(f_j(o_i \mid \theta_j)\)</td></tr>
+      <tr><td>\(\theta\)、\(\Theta\)</td><td>theta</td><td>模型參數；小寫是一個成分的，大寫是全部的</td><td>\(\theta_j = (\mu_j, \sigma_j)\)</td></tr>
+      <tr><td>\(\mu\)、\(\sigma\)</td><td>mu、sigma</td><td>高斯分布的平均數、標準差</td><td>\(\mu_A = 3\)、\(\sigma_A = 1.414\)</td></tr>
+      <tr><td>\(\pi_j\)</td><td>pi</td><td><strong>這裡是混合權重</strong>（群 j 的事前機率），不是圓周率</td><td>\(\pi_A = 0.5\)；但高斯公式裡的 \(\sqrt{2\pi}\) 是圓周率 3.14…</td></tr>
+      <tr><td>\(\varepsilon\)</td><td>epsilon</td><td>DBSCAN 的鄰域半徑</td><td>\(N_\varepsilon(q)\)</td></tr>
+      <tr><td>\(\lambda\)</td><td>lambda</td><td>HDBSCAN 的密度層級 \(1/\varepsilon\)</td><td>\(\lambda = 1/8\) 時分裂</td></tr>
+      <tr><td>\(\delta\)、\(\Delta\)</td><td>小 delta、大 Delta</td><td>Dunn 指標的最小群間距離、最大群內直徑</td><td>\(DI = \delta / \Delta\)</td></tr>
+      <tr><td>↑、↓</td><td>箭頭</td><td>指標越大越好（↑）、越小越好（↓）</td><td>Dunn ↑、DBI ↓</td></tr>
+    </table>
+  </div>
+
+  <h3>4.2 CF（第 4～7 頁）</h3>
+  $$CF = (n,\ LS,\ SS), \qquad LS = \sum_{i=1}^{n} x_i, \qquad SS = \sum_{i=1}^{n} \lVert x_i \rVert^2$$
+  $$x_0 = \frac{LS}{n}, \qquad R = \sqrt{\frac{\sum_{i=1}^{n} \lVert x_i - x_0 \rVert^2}{n}} = \sqrt{\frac{SS}{n} - \frac{\lVert LS \rVert^2}{n^2}}$$
+  $$D = \sqrt{\frac{\sum_{i=1}^{n} \sum_{j=1}^{n} \lVert x_i - x_j \rVert^2}{n(n-1)}} = \sqrt{\frac{2n \cdot SS - 2\lVert LS \rVert^2}{n(n-1)}}$$
+  <p><span class="tag add">補充</span>講義的 PDF 文字擷取不到根號，但 R、D 定義成「均方根」距離，所以要開根號。</p>
+  <h3>4.3 DBSCAN、OPTICS、HDBSCAN（第 29、35、41、43 頁）</h3>
+  $$N_\varepsilon(q) = \{p \in D \mid dist(p, q) \le \varepsilon\}$$
+  $$reachability\_dist(p, o) = \max\{core\_dist(o),\ d(o, p)\}$$
+  $$d_{mreach}(a, b) = \max\{core_k(a),\ core_k(b),\ d(a, b)\}, \qquad \lambda = \frac{1}{\varepsilon}, \qquad Stability(C) = \sum_{p \in C} (\lambda_p - \lambda_{birth})$$
+  <h3>4.4 混合模型與 EM（第 50～54 頁）</h3>
+  $$p(o_i) = \sum_{j=1}^{k} \pi_j f_j(o_i \mid \theta_j), \qquad \sum_{j=1}^{k} \pi_j = 1, \qquad f_j(o_i \mid \theta_j) = \frac{1}{\sqrt{2\pi}\,\sigma_j} e^{-\frac{(o_i - \mu_j)^2}{2\sigma_j^2}}$$
+  $$p(D \mid \Theta) = \prod_{i=1}^{n} p(o_i \mid \Theta) = \prod_{i=1}^{n} \sum_{j=1}^{k} \pi_j f_j(o_i \mid \theta_j)$$
+  $$\text{E 步：}\ r_{ij} = \frac{\pi_j f_j(o_i \mid \theta_j)}{\sum_{l=1}^{k} \pi_l f_l(o_i \mid \theta_l)}$$
+  $$\text{M 步：}\ N_j = \sum_{i=1}^{n} r_{ij}, \quad \mu_j^{new} = \frac{\sum_i r_{ij} o_i}{N_j}, \quad \sigma_j^{new} = \sqrt{\frac{\sum_i r_{ij}(o_i - \mu_j^{new})^2}{N_j}}, \quad \pi_j^{new} = \frac{N_j}{n}$$
+  <h3>4.5 評估（第 61～69 頁）</h3>
+  $$H = \frac{\sum x_i}{\sum x_i + \sum y_i}, \qquad k \approx \sqrt{n/2}$$
+  $$purity = \sum_{i=1}^{m} \frac{\lvert C_i \rvert}{n} \max_{j} \frac{\lvert C_i \cap G_j \rvert}{\lvert C_i \rvert} = \frac{1}{n} \sum_{i=1}^{m} \max_{j=1}^{l} \lvert C_i \cap G_j \rvert$$
+  $$RI = \frac{TP + TN}{n(n-1)/2}, \qquad ARI = \frac{Index - E[Index]}{\max - E[Index]}$$
+  $$Index = TP = \sum_{i,j} \binom{n_{ij}}{2}, \quad E[Index] = \frac{\sum_i \binom{a_i}{2} \sum_j \binom{b_j}{2}}{\binom{n}{2}}, \quad \max = \frac{\sum_i \binom{a_i}{2} + \sum_j \binom{b_j}{2}}{2}$$
+  <p>\(a_i\) 是類別 i 的物件數，\(b_j\) 是群 j 的物件數，\(n_{ij}\) 是同時在類別 i 和群 j 的物件數。<span class="tag add">補充</span>講義寫成 \(a_i^2\) 的樣子，實際是 \(\binom{a_i}{2}\)（同類別裡的點對數），用平方算不出合理的 ARI。</p>
+  $$DI = \frac{\delta}{\Delta}, \quad \delta = \min_{C(o_i) \ne C(o_j)} d(o_i, o_j), \quad \Delta = \max_{C(o_i) = C(o_j)} d(o_i, o_j)$$
+  $$s_i = \frac{b_i - a_i}{\max(a_i, b_i)}, \qquad S = \frac{1}{n}\sum_{i=1}^{n} s_i, \qquad DBI = \frac{1}{k}\sum_{i=1}^{k} \max_{j \ne i} \frac{a_i + a_j}{d_{ij}}$$
+
+  <h2 id="examples">5. 範例演算</h2>
+  <div class="steps">
+    <p class="steps-title">例一：算 CF（第 6 頁）</p>
+    <ol>
+      <li>5 個點：(3,4)、(2,6)、(4,5)、(4,7)、(3,8) → \(n = 5\)</li>
+      <li>\(LS = (3+2+4+4+3,\ 4+6+5+7+8) = (16, 30)\)</li>
+      <li>\(SS = (3^2+2^2+4^2+4^2+3^2) + (4^2+6^2+5^2+7^2+8^2) = 54 + 190 = 244\)</li>
+      <li>中心 \(x_0 = LS / n = (3.2, 6)\)</li>
+      <li>\(R = \sqrt{244/5 - (16^2 + 30^2)/5^2} = \sqrt{48.8 - 46.24} = \sqrt{2.56} = 1.6\)
+        <span class="why"><span class="tag add">補充</span>講義只列出算式，沒寫出最後的數字。</span></li>
+      <li>\(D = \sqrt{\dfrac{2 \times 5 \times 244 - 2(16^2 + 30^2)}{5 \times 4}} = \sqrt{\dfrac{2440 - 2312}{20}} = \sqrt{6.4} \approx 2.530\)
+        <span class="why">可以在上面的 CF 計算器對照，計算器也用定義直接算了一次，兩種算法結果相同。</span></li>
+    </ol>
+  </div>
+  <div class="steps" id="sec-ex-cftree">
+    <p class="steps-title">例二：CF-tree 插入 P1～P5（第 8～22 頁，T、B = 2、L = 2）</p>
+    <ol>
+      <li>P1：樹是空的 → 葉節點 1 開 CF1 = {P1}</li>
+      <li>P2：最近的是 CF1，加入後半徑 &lt; T → 併進 CF1 = {P1, P2}</li>
+      <li>P3：最近的是 CF1，但加入後半徑 &gt; T → 開新的 CF2 = {P3}。葉節點 1 有 CF1、CF2，沒超過 L = 2</li>
+      <li>P4：最近的是 CF1，半徑 &gt; T → 開 CF3 = {P4}。葉節點 1 有 3 個 CF，超過 L = 2 → 分裂</li>
+      <li>分裂葉節點 1：挑質心最遠的兩個 CF 當種子，其他分給比較近的那一邊；CF3 的質心靠近 CF1 → 葉節點 1 = {CF1, CF3}、葉節點 2 = {CF2}，多出一個根節點指向兩個葉節點</li>
+      <li>P5：從根往下走到葉節點 1，最近的是 CF3，但半徑 &gt; T → 開 CF4 = {P5}。葉節點 1 有 CF1、CF3、CF4，超過 L → 分裂</li>
+      <li>CF4 的質心靠近 CF3 → 葉節點 1 = {CF1}、葉節點 3 = {CF3, CF4}</li>
+      <li>根節點現在有 3 個子節點（葉 1、葉 2、葉 3），超過 B = 2 → 根也要分裂。葉節點 2 的質心靠近葉節點 1 → 非葉節點 1 = {葉 1, 葉 2}、非葉節點 2 = {葉 3}，上面再一個新的根
+        <span class="why">講義第 17 頁：如果 B = 3，根可以放 3 個子節點，到這裡就結束，不用再分裂。</span></li>
+      <li>最後的樹：根 → 非葉 1（葉 1：CF1 = {P1, P2}；葉 2：CF2 = {P3}）、非葉 2（葉 3：CF3 = {P4}、CF4 = {P5}）
+        <span class="why"><span class="tag chk">待確認</span>各點的座標和 T 的值只在圖上，以上步驟是依講義文字整理的。</span></li>
+    </ol>
+  </div>
+  <div class="steps">
+    <p class="steps-title">例三：EM 一輪（第 55 頁）</p>
+    <ol>
+      <li>資料 2、5、8；兩個成分的 π 都是 0.5。各點的密度：\(f_A(2) = 0.24\)、\(f_B(2) \approx 0\)；\(f_A(5) = f_B(5) = 0.05\)；\(f_A(8) \approx 0\)、\(f_B(8) = 0.24\)</li>
+      <li>E 步：\(r_{o_1 A} = \dfrac{0.5 \times 0.24}{0.5 \times 0.24 + 0.5 \times 0} = 1.0\)、\(r_{o_1 B} = 0.0\)</li>
+      <li>\(r_{o_2 A} = \dfrac{0.5 \times 0.05}{0.05} = 0.5\)、\(r_{o_2 B} = 0.5\)；\(r_{o_3 A} = 0.0\)、\(r_{o_3 B} = 1.0\)
+        <span class="why">5 剛好在兩個成分中間，所以一半一半。</span></li>
+      <li>M 步：\(N_A = 1.0 + 0.5 + 0.0 = 1.5\)</li>
+      <li>\(\mu_A^{new} = \dfrac{1.0 \times 2 + 0.5 \times 5 + 0.0 \times 8}{1.5} = 3.0\)</li>
+      <li>\(\sigma_A^{new} = \sqrt{\dfrac{1.0(2-3)^2 + 0.5(5-3)^2 + 0.0(8-3)^2}{1.5}} = \sqrt{2} \approx 1.414\)</li>
+      <li>\(\pi_A^{new} = 1.5 / 3 = 0.5\)
+        <span class="why"><span class="tag add">補充</span>B 對稱：\(N_B = 1.5\)、\(\mu_B = 7.0\)、\(\sigma_B \approx 1.414\)、\(\pi_B = 0.5\)。</span></li>
+    </ol>
+  </div>
+  <div class="steps">
+    <p class="steps-title">例四：Hopkins 統計量（第 61 頁）</p>
+    <ol>
+      <li>P = {1.9, 4, 6, 8}，各自到 D 的最近鄰：1.9 → 2（0.1）、4 → 4.1（0.1）、6 → 7（1）、8 → 8.1（0.1）→ \(\sum x_i = 1.3\)</li>
+      <li>Q = {1.3, 1.8, 7.5, 7.9}，各自到 D 中「除了自己」的最近鄰：1.3 → 1.4（0.1）、1.8 → 2（0.2）、7.5 → 7.4（0.1）、7.9 → 7.8（0.1）→ \(\sum y_i = 0.5\)</li>
+      <li>\(H = 1.3 / (1.3 + 0.5) = 0.722\)
+        <span class="why">比 0.5 大不少，資料有群聚的傾向（看 D 的值：1 附近一團、7～8 一團）。</span></li>
+    </ol>
+  </div>
+  <div class="steps">
+    <p class="steps-title">例五：Purity（第 66 頁）</p>
+    <ol>
+      <li>分群 B：\(C_1\) = {G1, G1, G2, G2} → 最多 2；\(C_2\) = {G1, G1, G1, G2, G2} → 最多 3；\(C_3\) = {G1, G3} → 最多 1</li>
+      <li>\(purity_B = (2 + 3 + 1) / 11 = 6/11 \approx 0.545\)</li>
+      <li>分群 A：四群各自只有一種類別，最多的分別是 4、2、4、1 → \(purity_A = 11/11 = 1\)
+        <span class="why">但 A 把 \(G_1\) 拆成兩群（4 個 + 2 個），purity 看不出這個問題。</span></li>
+    </ol>
+  </div>
+  <div class="steps">
+    <p class="steps-title">例六：HDBSCAN 的穩定度（第 43～44 頁，<span class="tag add">補充</span>數字是自己依圖上的標示算的）</p>
+    <ol>
+      <li>min_cluster_size = 3。濃縮樹：一開始所有點在一個群；λ = 1/18 時有一個點 N 掉出去；λ = 1/8 時分成 {A, B, C} 和 {D, E, F}；{A, B, C} 在 λ = 1/2 結束，{D, E, F} 在 λ = 1/4 結束</li>
+      <li>假設根群在 λ = 0 出現、子群在 λ = 1/8 出現，而且子群的點都在結束時才離開</li>
+      <li>\(Stability(\{A,B,C\}) = 3 \times (1/2 - 1/8) = 1.125\)；\(Stability(\{D,E,F\}) = 3 \times (1/4 - 1/8) = 0.375\)</li>
+      <li>根群：N 在 1/18 離開、其他 6 點在 1/8 分裂時離開 → \(1/18 + 6 \times 1/8 \approx 0.806\)</li>
+      <li>EOM：子群穩定度總和 1.125 + 0.375 = 1.5 &gt; 0.806 → 選 {A, B, C} 和 {D, E, F} 兩群，N 是雜訊
+        <span class="why"><span class="tag chk">待確認</span>講義的圖沒有寫出穩定度的數字，上面的假設請對照投影片。</span></li>
+    </ol>
+  </div>
+
+  <h2 id="confuse">6. 易混淆處</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th>比較項目</th><th>A</th><th>B</th><th>判斷關鍵</th></tr>
+      <tr><td>R vs. D（CF）</td><td>半徑 R：點到中心的均方根距離</td><td>直徑 D：點兩兩之間的均方根距離</td><td>D 的分母是 n(n−1)，R 是 n</td></tr>
+      <tr><td>LS vs. SS</td><td>LS：向量和，是一個 d 維向量</td><td>SS：所有座標的平方和，是一個數字</td><td>第 6 頁 LS = (16, 30)、SS = 244</td></tr>
+      <tr><td>T vs. B vs. L</td><td>T：CF 的半徑門檻</td><td>B：非葉節點的子節點上限；L：葉節點的 CF 上限</td><td>超過 T 開新 CF，超過 B 或 L 就分裂</td></tr>
+      <tr><td>核心 vs. 邊界 vs. 雜訊</td><td>核心：鄰域內 ≥ MinPts 個點（含自己）</td><td>邊界：不是核心但在核心點的鄰域裡；雜訊：兩者都不是</td><td>邊界點屬於群，但不往外擴張</td></tr>
+      <tr><td>密度可達 vs. 密度相連</td><td>密度可達：從核心點沿著一串核心點走得到，不對稱</td><td>密度相連：兩點都能從同一個核心點到達，對稱</td><td>群 = 密度相連的最大集合</td></tr>
+      <tr><td>DBSCAN vs. OPTICS vs. HDBSCAN</td><td>DBSCAN：一組 ε、MinPts，直接輸出群</td><td>OPTICS：輸出可達距離的排序；HDBSCAN：跨密度的階層，挑穩定的群</td><td>密度不同的群：DBSCAN 難處理</td></tr>
+      <tr><td>核心距離 vs. 可達距離</td><td>核心距離：到第 MinPts 個最近鄰的距離</td><td>可達距離：max{o 的核心距離, d(o, p)}</td><td>可達距離至少是核心距離</td></tr>
+      <tr><td>K-means vs. EM</td><td>K-means：硬分配，用平均更新中心</td><td>EM：軟分配，用責任 r 加權更新 μ、σ、π</td><td>每個點屬於一群 vs. 屬於每群的機率</td></tr>
+      <tr><td>\(\pi_j\) vs. 圓周率 π</td><td>\(\pi_j\)：混合權重，各群加起來是 1</td><td>\(\sqrt{2\pi}\) 裡的 π：3.14159…</td><td>有下標的是權重</td></tr>
+      <tr><td>Hopkins 的 x vs. y</td><td>x：隨機丟的點到資料的最近距離</td><td>y：資料點到其他資料點的最近距離</td><td>有群時 x 大、y 小 → H 接近 1；隨機時約 0.5</td></tr>
+      <tr><td>外部 vs. 內部指標</td><td>外部：有真實標籤（Purity、RI、ARI）</td><td>內部：沒有標籤，只看距離（Dunn、輪廓、DBI）</td><td>有沒有 ground truth</td></tr>
+      <tr><td>RI vs. ARI</td><td>RI：0～1，類別多時偏高</td><td>ARI：扣掉期望值，隨機約 0，可以是負的</td><td>ARI 修正了「碰巧一致」</td></tr>
+      <tr><td>越大越好 vs. 越小越好</td><td>↑：Hopkins（有群）、Purity、RI、ARI、Dunn、輪廓係數</td><td>↓：DBI、群內平方和</td><td>DBI 分子是群的大小、分母是群的距離</td></tr>
+    </table>
+  </div>
+
+  <h2 id="quiz">7. 複習問題</h2>
+  <h3>7.1 選擇題</h3>
+  <div class="quiz" data-answer="B">
+    <p class="q">1. 兩個 CF 分別是 (3, (6, 9), 50) 和 (2, (4, 2), 12)，合併後的 CF 是？</p>
+    <div class="opts">
+      <button data-opt="A">(A) (5, (10, 11), 50)</button><button data-opt="B">(B) (5, (10, 11), 62)</button>
+      <button data-opt="C">(C) (5, (5, 5.5), 31)</button><button data-opt="D">(D) (6, (24, 18), 600)</button>
+    </div>
+    <div class="explain" hidden><strong>(B)</strong>。<span class="tag add">補充</span>CF 有可加性：n、LS、SS 各自相加 → (3 + 2, (6 + 4, 9 + 2), 50 + 12)。</div>
+  </div>
+  <div class="quiz" data-answer="C">
+    <p class="q">2. DBSCAN 中，一個點不是核心點，但落在某個核心點的 ε-鄰域裡，它是？</p>
+    <div class="opts">
+      <button data-opt="A">(A) 核心點</button><button data-opt="B">(B) 雜訊點</button>
+      <button data-opt="C">(C) 邊界點</button><button data-opt="D">(D) 不一定，看 MinPts</button>
+    </div>
+    <div class="explain" hidden><strong>(C)</strong>。第 27 頁：邊界點不是核心點，但在某個核心點的 ε-鄰域裡。它會被收進群，但不會從它往外擴張。</div>
+  </div>
+  <div class="quiz" data-answer="A">
+    <p class="q">3. 資料在空間中隨機散布，Hopkins 統計量（講義的定義）大約是？</p>
+    <div class="opts">
+      <button data-opt="A">(A) 0.5</button><button data-opt="B">(B) 0</button>
+      <button data-opt="C">(C) 1</button><button data-opt="D">(D) −1</button>
+    </div>
+    <div class="explain" hidden><strong>(A)</strong>。隨機散布時，隨機點和資料點到最近鄰的距離差不多，Σx ≈ Σy，H ≈ 0.5；有緊密的群時接近 1。</div>
+  </div>
+  <div class="quiz" data-answer="D">
+    <p class="q">4. 下列哪個指標是「越小越好」？</p>
+    <div class="opts">
+      <button data-opt="A">(A) Dunn 指標</button><button data-opt="B">(B) 輪廓係數</button>
+      <button data-opt="C">(C) ARI</button><button data-opt="D">(D) Davies-Bouldin 指標</button>
+    </div>
+    <div class="explain" hidden><strong>(D)</strong>。DBI 的分子是兩群的平均半徑（越小越緊密），分母是兩群中心的距離（越大分得越開），所以越小越好。</div>
+  </div>
+  <div class="quiz" data-answer="B">
+    <p class="q">5. EM 的 E 步在做什麼？</p>
+    <div class="opts">
+      <button data-opt="A">(A) 把每個點分給最近的中心</button><button data-opt="B">(B) 算每個點屬於各群的機率 \(r_{ij}\)</button>
+      <button data-opt="C">(C) 用加權平均更新 μ 和 σ</button><button data-opt="D">(D) 決定群數 k</button>
+    </div>
+    <div class="explain" hidden><strong>(B)</strong>。(A) 是 K-means 的分配步驟（硬分配）；(C) 是 M 步。</div>
+  </div>
+
+  <h3>7.2 觀念題</h3>
+  <div class="quiz">
+    <p class="q">1. 為什麼 BIRCH 只要存 (n, LS, SS) 就夠了？這樣有什麼好處？</p>
+    <details class="answer"><summary>看解答</summary><div>中心、半徑、直徑都能只用 n、LS、SS 算出來，而且兩群合併時三個量直接相加。所以掃描資料時，每個點加進 CF 後就可以丟掉，記憶體只需要存樹，掃一次資料就能建好 CF-tree，適合很大的資料庫。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q">2. 為什麼 Purity 不能單獨用來評估分群？</p>
+    <details class="answer"><summary>看解答</summary><div>Purity 只看每群裡最多的類別占多少，不會懲罰把同一類拆成很多群。第 66 頁的分群 A 把 \(G_1\) 拆成兩群，purity 仍然是 1；極端情況下每個點自己一群，purity 也是 1。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q">3. DBSCAN 的 ε 設太小和太大各會怎樣？OPTICS 怎麼處理這個問題？</p>
+    <details class="answer"><summary>看解答</summary><div>太小：很多點的鄰域不夠密，被標成雜訊，群被切碎。太大：不同的群透過中間的點連在一起，合成一群。OPTICS 不固定 ε，輸出每個點的可達距離和處理順序，從可達距離圖可以同時看到各種 ε 下的群聚結構，也能處理密度不同的群。在上面的 DBSCAN 元件拉 ε 可以看到這兩種情況。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q">4. 模糊分群的分割矩陣，為什麼要求每一群 \(0 &lt; \sum_i w_{ij} &lt; n\)？</p>
+    <details class="answer"><summary>看解答</summary><div><span class="tag add">補充</span>總和 &gt; 0：每一群至少分到一點點歸屬程度，不能是空群。總和 &lt; n：不能每個物件都完全屬於這一群（那樣其他群就全是空的），分群就沒有意義了。</div></details>
+  </div>
+
+  <h3>7.3 計算題</h3>
+  <div class="quiz">
+    <p class="q">1. 三個點 (1, 1)、(2, 3)、(3, 2)，算 CF、中心和半徑 R。</p>
+    <details class="answer"><summary>看解答</summary><div>n = 3、LS = (6, 6)、SS = (1 + 4 + 9) + (1 + 9 + 4) = 28；中心 (2, 2)；\(R = \sqrt{28/3 - 72/9} = \sqrt{9.333 - 8} = \sqrt{1.333} \approx 1.155\)。可以在 CF 計算器清空後點這三個點驗算。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q">2. 延續講義的 EM 例子：第一輪結束後 \(\mu_B\)、\(\sigma_B\)、\(\pi_B\) 是多少？</p>
+    <details class="answer"><summary>看解答</summary><div>\(N_B = 0 + 0.5 + 1.0 = 1.5\)；\(\mu_B = (0.5 \times 5 + 1.0 \times 8) / 1.5 = 7.0\)；\(\sigma_B = \sqrt{(0.5 \times 4 + 1.0 \times 1) / 1.5} = \sqrt{2} \approx 1.414\)；\(\pi_B = 1.5 / 3 = 0.5\)。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q">3. 三群的內容是 {G1, G1, G1}、{G2, G2, G1}、{G3, G3, G2, G2}，算 purity。</p>
+    <details class="answer"><summary>看解答</summary><div>各群最多的類別：3、2、2（第三群 G3 和 G2 各 2，取 2）→ purity = (3 + 2 + 2) / 10 = 0.7。可以貼到 Purity 計算器驗算。</div></details>
+  </div>
+  <div class="quiz">
+    <p class="q">4. 一份資料有 800 個點，用經驗法則該分幾群？每群平均幾個點？</p>
+    <details class="answer"><summary>看解答</summary><div>\(k \approx \sqrt{800/2} = \sqrt{400} = 20\)；每群平均 \(\sqrt{2 \times 800} = 40\) 個點（20 × 40 = 800）。</div></details>
+  </div>
+
+  <h3>7.4 情境應用題</h3>
+  <div class="quiz">
+    <p class="q">1. 你有一份 GPS 打卡資料，想找出熱門地點。地點形狀不規則、各區人潮密度差很多，而且有很多零星的打卡。該選哪種分群方法？</p>
+    <details class="answer"><summary>看解答</summary><div>選密度式方法，最好是 HDBSCAN（或 OPTICS）。形狀不規則 → K-means 不適合；有零星打卡 → 需要能標出雜訊的方法；密度差很多 → DBSCAN 一個 ε 很難同時照顧密集和稀疏的地點，HDBSCAN 能跨密度層級挑出穩定的群。</div></details>
+  </div>
+
+  <h2 id="cheat">8. 一頁速記</h2>
+  <ol>
+    <li>階層式方法不可逆、資料大時耗時耗記憶體 → 改良：BIRCH（CF-tree）、CURE（代表點）、CHAMELEON（KNN 圖分割）。</li>
+    <li>\(CF = (n, LS, SS)\)；中心 \(LS/n\)；\(R = \sqrt{SS/n - \lVert LS \rVert^2/n^2}\)；\(D = \sqrt{(2n \cdot SS - 2\lVert LS \rVert^2)/(n(n-1))}\)；講義例子 (16, 30)、244、R = 1.6、D ≈ 2.53。</li>
+    <li>CF-tree：半徑 &lt; T 就併入，否則開新 CF；葉節點超過 L、非葉節點超過 B 就分裂（最遠的兩個當種子，永遠分兩份）。第二階段對葉 CF 跑 K-means。</li>
+    <li>DBSCAN：ε、MinPts（含自己）；核心點 ≥ MinPts、邊界點在核心點鄰域裡、其他是雜訊；群 = 密度相連的最大集合。</li>
+    <li>OPTICS：可達距離 = max{核心距離(o), d(o, p)}，輸出排序，一次看所有 ε。</li>
+    <li>HDBSCAN：相互可達距離 → MST → 由大到小拿掉邊 → 用 min_cluster_size 濃縮 → 依穩定度 \(\sum(\lambda_p - \lambda_{birth})\) 用 EOM 選群；\(\lambda = 1/\varepsilon\)。</li>
+    <li>模糊分群：\(w_{ij} \in [0, 1]\)、每個物件加總 1、每一群加總在 0 和 n 之間。</li>
+    <li>混合模型 \(p(o) = \sum_j \pi_j f_j(o \mid \theta_j)\)；EM：E 步算 \(r_{ij}\)，M 步更新 \(N_j, \mu_j, \sigma_j, \pi_j = N_j/n\)。K-means 硬分配，EM 軟分配。</li>
+    <li>Hopkins \(H = \sum x / (\sum x + \sum y)\)：隨機約 0.5、有群接近 1；講義例子 0.72。群數：\(k \approx \sqrt{n/2}\)、Elbow、交叉驗證。</li>
+    <li>外部：Purity（會被拆群騙）、RI、ARI（隨機約 0）。內部：Dunn ↑、輪廓係數 ↑（−1～1）、DBI ↓。</li>
+  </ol>
+
+  <footer>講義：DM_week12.pdf（2026/11/27）</footer>
+</main>
+</div>
+</body>
+</html>
