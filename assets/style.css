@@ -146,6 +146,9 @@ main { min-width: 0; max-width: 820px; padding-top: 24px; }
 .callout.err { border-left-color: var(--neg); }
 /* 重點框：第一句直接講「X 是…」 */
 .callout.key { border-left-color: var(--key); background: var(--key-bg); }
+.callout.basic { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.basic ul { margin: .3em 0 0; }
+.callout.basic li { margin: .35em 0; }
 .callout.key > .def { font-weight: 700; font-size: 1.04rem; margin: 0 0 .4em; }
 .callout p:first-child { margin-top: 0; }
 .callout p:last-child, .callout ol:last-child, .callout ul:last-child { margin-bottom: 0; }
