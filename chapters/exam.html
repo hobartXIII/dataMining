@@ -65,40 +65,40 @@
   <p>本頁公式用到的數學符號。同一個符號在不同主題可能代表不同的東西（例如 σ、ε），表裡分開寫。各小節第一次用到時，正文旁邊也有括號說明。</p>
   <div class="table-wrap">
     <table class="glossary">
-      <tr><th>符號</th><th>讀法</th><th>意思</th><th>出現在</th></tr>
-      <tr><td>Y ⊃ X</td><td>Y 包含 X</td><td>Y 是 X 的真超集：X 的項目 Y 都有，而且 Y 至少多一個</td><td><a href="#a1">A1</a></td></tr>
-      <tr><td>C ⊇ X</td><td>C 包含或等於 X</td><td>和 ⊃ 一樣，但允許兩邊相等</td><td><a href="#a1">A1</a></td></tr>
-      <tr><td>X ⊆ Y</td><td>X 包含於 Y</td><td>反過來寫：X 是 Y 的子集（可以相等）</td><td><a href="#a2">A2</a></td></tr>
-      <tr><td>X ∪ Y</td><td>聯集</td><td>兩個集合的元素放在一起。關聯規則裡 σ(X ∪ Y) 是「同時含 X 和 Y 的交易數」</td><td><a href="#a5">A5</a></td></tr>
-      <tr><td>C ∩ X</td><td>交集</td><td>兩者共同的部分；機率裡是「兩件事同時發生」</td><td><a href="#b3">B3</a></td></tr>
-      <tr><td>x ∈ A</td><td>x 屬於 A</td><td>x 是集合 A 的一個元素，例如 \(y_i \in \{-1, +1\}\)、\(x \in C_k\)</td><td><a href="#b4">B4</a>、<a href="#d2">D2</a></td></tr>
-      <tr><td>{ … : 條件 }</td><td>集合</td><td>所有滿足條件的東西組成的集合</td><td><a href="#a1">A1</a></td></tr>
-      <tr><td>σ(X)</td><td>sigma</td><td><strong>A 部分</strong>：支持度計數，包含 X 的交易筆數</td><td><a href="#a1">A1</a>、<a href="#a2">A2</a>、<a href="#a5">A5</a></td></tr>
-      <tr><td>σ、μ</td><td>sigma、mu</td><td><strong>B3 常態分布</strong>：σ 是標準差、μ 是平均數（和支持度計數無關）</td><td><a href="#b3">B3</a></td></tr>
-      <tr><td>\(L_k\)、\(C_k\)</td><td>L k、C k</td><td>A2：頻繁的 k-項目集、候選的 k-項目集（下標 k 是項目個數）。D2 的 \(C_k\) 則是第 k 群</td><td><a href="#a2">A2</a>、<a href="#d2">D2</a></td></tr>
-      <tr><td>X ⇒ Y</td><td>X 推出 Y</td><td>關聯規則：有 X 的交易也會有 Y；推導裡則是「前面成立，後面就成立」</td><td><a href="#a2">A2</a>、<a href="#a5">A5</a></td></tr>
-      <tr><td>⇔</td><td>若且唯若</td><td>兩邊等價，互相推得出來</td><td><a href="#b4">B4</a>、<a href="#b5">B5</a></td></tr>
-      <tr><td>|D|</td><td>D 的大小</td><td>集合的元素個數，例如交易總筆數；數字外面的 | | 則是絕對值</td><td><a href="#a5">A5</a>、<a href="#b2">B2</a>、<a href="#d1">D1</a></td></tr>
-      <tr><td>P(Y | X)</td><td>已知 X，Y 的機率</td><td>條件機率 = P(X 和 Y 同時) ÷ P(X)</td><td><a href="#a5">A5</a>、<a href="#b3">B3</a></td></tr>
-      <tr><td>f: X → Y</td><td>f 把 X 對應到 Y</td><td>函數：輸入屬性 X，輸出類別 Y</td><td><a href="#b1">B1</a></td></tr>
-      <tr><td>Σ</td><td>連加（sigma 大寫）</td><td>\(\sum_{i=1}^{n}\)：i 從 1 到 n，把後面的項全部加起來</td><td><a href="#b2">B2</a>、<a href="#b5">B5</a>、<a href="#d1">D1</a>、<a href="#d2">D2</a></td></tr>
-      <tr><td>∏</td><td>連乘（pi 大寫）</td><td>把後面的項全部乘起來</td><td><a href="#b3">B3</a></td></tr>
-      <tr><td>\(\log_2\)</td><td>以 2 為底的對數</td><td>2 的幾次方等於它：\(\log_2 8 = 3\)、\(\log_2 \tfrac12 = -1\)</td><td><a href="#b2">B2</a></td></tr>
-      <tr><td>Δ</td><td>delta 大寫</td><td>變化量、減少了多少，例如 ΔGini</td><td><a href="#b2">B2</a></td></tr>
-      <tr><td>∝</td><td>正比於</td><td>兩邊只差一個固定倍數，比大小時可以直接比</td><td><a href="#b3">B3</a></td></tr>
-      <tr><td>\(\arg\max_i\)</td><td>arg max</td><td>讓後面那串最大的「i」，回傳的是類別，不是最大值本身</td><td><a href="#b3">B3</a></td></tr>
-      <tr><td>max、min</td><td>最大值、最小值</td><td>下標寫範圍，例如 \(\max_f\) 是對所有屬性 f 取最大</td><td><a href="#a1">A1</a>、<a href="#d1">D1</a>、<a href="#d3">D3</a></td></tr>
-      <tr><td>‖w‖</td><td>w 的長度（範數）</td><td>\(\sqrt{w_1^2 + w_2^2 + \dots}\)；‖x − c‖ 是兩點的歐氏距離</td><td><a href="#b4">B4</a>、<a href="#d2">D2</a></td></tr>
-      <tr><td>\(w^Tx\)</td><td>w 轉置乘 x</td><td>內積：\(w_1x_1 + w_2x_2 + \dots\)</td><td><a href="#b4">B4</a></td></tr>
-      <tr><td>ξ、φ、λ</td><td>xi、phi、lambda</td><td>SVM 的鬆弛變數、核函數的特徵轉換、拉格朗日乘數</td><td><a href="#b4">B4</a></td></tr>
-      <tr><td>ε</td><td>epsilon</td><td><strong>B5</strong>：單一分類器的錯誤率；<strong>D4</strong>：DBSCAN 的鄰域半徑</td><td><a href="#b5">B5</a>、<a href="#d4">D4</a></td></tr>
-      <tr><td>⌊x⌋</td><td>向下取整</td><td>不超過 x 的最大整數：⌊25/2⌋ = 12</td><td><a href="#b5">B5</a></td></tr>
-      <tr><td>\(\binom{n}{k}\)</td><td>n 取 k</td><td>從 n 個挑 k 個的組合數，\(\binom{5}{2} = \tfrac{5 \times 4}{2} = 10\)</td><td><a href="#a2">A2</a>、<a href="#b5">B5</a></td></tr>
-      <tr><td>K ~ Binomial</td><td>服從</td><td>隨機變數 K 是這種分布</td><td><a href="#b5">B5</a></td></tr>
-      <tr><td>→、∞、e</td><td>趨近、無限大、自然常數</td><td>n → ∞：n 越來越大；e = 2.718…</td><td><a href="#b5">B5</a>、<a href="#d1">D1</a></td></tr>
-      <tr><td>π</td><td>pi</td><td>圓周率 3.14…（常態分布公式裡的 \(\sqrt{2\pi}\)）</td><td><a href="#b3">B3</a></td></tr>
-      <tr><td>β</td><td>beta</td><td>\(F_\beta\) 中召回率相對於精確率的權重</td><td><a href="#c2">C2</a></td></tr>
-      <tr><td>≥、≤、≠、≈</td><td>大於等於、小於等於、不等於、約等於</td><td></td><td>全頁</td></tr>
+      <tr><th>符號</th><th>讀法</th><th>意思</th><th>簡單範例</th><th>出現在</th></tr>
+      <tr><td>Y ⊃ X</td><td>Y 包含 X</td><td>Y 是 X 的真超集：X 的項目 Y 都有，而且 Y 至少多一個</td><td>套餐 Y = {咖啡, 蛋糕, 茶} ⊃ X = {咖啡, 蛋糕}：X 有的 Y 都有，Y 還多了茶</td><td><a href="#a1">A1</a></td></tr>
+      <tr><td>C ⊇ X</td><td>C 包含或等於 X</td><td>和 ⊃ 一樣，但允許兩邊相等</td><td>{咖啡, 蛋糕} ⊇ {咖啡, 蛋糕} 成立（相等也算）；改寫成 ⊃ 就不成立</td><td><a href="#a1">A1</a></td></tr>
+      <tr><td>X ⊆ Y</td><td>X 包含於 Y</td><td>反過來寫：X 是 Y 的子集（可以相等）</td><td>{咖啡} ⊆ {咖啡, 蛋糕}：單點咖啡包含在套餐裡</td><td><a href="#a2">A2</a></td></tr>
+      <tr><td>X ∪ Y</td><td>聯集</td><td>兩個集合的元素放在一起。關聯規則裡 σ(X ∪ Y) 是「同時含 X 和 Y 的交易數」</td><td>A = 買過咖啡的顧客 {小明, 小華, 小美}，B = 買過蛋糕的顧客 {小華, 小美, 小強}<br>A ∪ B = {小明, 小華, 小美, 小強} → 有消費過的總顧客名單<br>注意：項目集 {咖啡} ∪ {蛋糕} = {咖啡, 蛋糕}，σ({咖啡, 蛋糕}) 算的是「兩樣都買」的交易數</td><td><a href="#a5">A5</a></td></tr>
+      <tr><td>C ∩ X</td><td>交集</td><td>兩者共同的部分；機率裡是「兩件事同時發生」</td><td>同上的 A、B：A ∩ B = {小華, 小美} → 喜歡「咖啡配蛋糕」的客群</td><td><a href="#b3">B3</a></td></tr>
+      <tr><td>x ∈ A</td><td>x 屬於 A</td><td>x 是集合 A 的一個元素，例如 \(y_i \in \{-1, +1\}\)、\(x \in C_k\)</td><td>小明 ∈ A：小明買過咖啡；小強不屬於 A，寫成 小強 ∉ A</td><td><a href="#b4">B4</a>、<a href="#d2">D2</a></td></tr>
+      <tr><td>{ … : 條件 }</td><td>集合</td><td>所有滿足條件的東西組成的集合</td><td>{ 顧客 : 買過咖啡 } = {小明, 小華, 小美}，就是上面的 A</td><td><a href="#a1">A1</a></td></tr>
+      <tr><td>σ(X)</td><td>sigma</td><td><strong>A 部分</strong>：支持度計數，包含 X 的交易筆數</td><td>今天 10 筆交易，有 4 筆同時含咖啡和蛋糕 → σ({咖啡, 蛋糕}) = 4</td><td><a href="#a1">A1</a>、<a href="#a2">A2</a>、<a href="#a5">A5</a></td></tr>
+      <tr><td>σ、μ</td><td>sigma、mu</td><td><strong>B3 常態分布</strong>：σ 是標準差、μ 是平均數（和支持度計數無關）</td><td>咖啡平均賣 μ = 100 元、標準差 σ = 10 元：價格大多落在 90～110 元</td><td><a href="#b3">B3</a></td></tr>
+      <tr><td>\(L_k\)、\(C_k\)</td><td>L k、C k</td><td>A2：頻繁的 k-項目集、候選的 k-項目集（下標 k 是項目個數）。D2 的 \(C_k\) 則是第 k 群</td><td>\(C_2\) = 所有候選的兩樣組合：{咖啡, 蛋糕}、{咖啡, 茶}…；次數夠多的留下來，成為 \(L_2\)</td><td><a href="#a2">A2</a>、<a href="#d2">D2</a></td></tr>
+      <tr><td>X ⇒ Y</td><td>X 推出 Y</td><td>關聯規則：有 X 的交易也會有 Y；推導裡則是「前面成立，後面就成立」</td><td>{咖啡} ⇒ {蛋糕}：買咖啡的人也會買蛋糕</td><td><a href="#a2">A2</a>、<a href="#a5">A5</a></td></tr>
+      <tr><td>⇔</td><td>若且唯若</td><td>兩邊等價，互相推得出來</td><td>「σ(X) ≥ 2」⇔「X 是頻繁的（min_sup = 2）」：一邊成立，另一邊就成立</td><td><a href="#b4">B4</a>、<a href="#b5">B5</a></td></tr>
+      <tr><td>|D|</td><td>D 的大小</td><td>集合的元素個數，例如交易總筆數；數字外面的 | | 則是絕對值</td><td>今天有 10 筆交易 → |D| = 10；數字的話 |−3| = 3</td><td><a href="#a5">A5</a>、<a href="#b2">B2</a>、<a href="#d1">D1</a></td></tr>
+      <tr><td>P(Y | X)</td><td>已知 X，Y 的機率</td><td>條件機率 = P(X 和 Y 同時) ÷ P(X)</td><td>10 位顧客有 5 人買咖啡，其中 3 人也買蛋糕 → P(蛋糕 | 咖啡) = 3/5 = 0.6</td><td><a href="#a5">A5</a>、<a href="#b3">B3</a></td></tr>
+      <tr><td>f: X → Y</td><td>f 把 X 對應到 Y</td><td>函數：輸入屬性 X，輸出類別 Y</td><td>輸入（年齡, 時段），輸出「會不會買蛋糕」：f(25 歲, 下午) = 會</td><td><a href="#b1">B1</a></td></tr>
+      <tr><td>Σ</td><td>連加（sigma 大寫）</td><td>\(\sum_{i=1}^{n}\)：i 從 1 到 n，把後面的項全部加起來</td><td>三天各賣 3、5、2 杯：\(\sum_{i=1}^{3} x_i = 3 + 5 + 2 = 10\)</td><td><a href="#b2">B2</a>、<a href="#b5">B5</a>、<a href="#d1">D1</a>、<a href="#d2">D2</a></td></tr>
+      <tr><td>∏</td><td>連乘（pi 大寫）</td><td>把後面的項全部乘起來</td><td>三個機率 0.5、0.4、0.2：\(\prod_{i=1}^{3} p_i = 0.5 \times 0.4 \times 0.2 = 0.04\)</td><td><a href="#b3">B3</a></td></tr>
+      <tr><td>\(\log_2\)</td><td>以 2 為底的對數</td><td>2 的幾次方等於它：\(\log_2 8 = 3\)、\(\log_2 \tfrac12 = -1\)</td><td>丟一枚公正硬幣：\(-\log_2 \tfrac12 = 1\)，結果帶 1 位元的資訊</td><td><a href="#b2">B2</a></td></tr>
+      <tr><td>Δ</td><td>delta 大寫</td><td>變化量、減少了多少，例如 ΔGini</td><td>咖啡從 100 元漲到 120 元：Δ價格 = 20</td><td><a href="#b2">B2</a></td></tr>
+      <tr><td>∝</td><td>正比於</td><td>兩邊只差一個固定倍數，比大小時可以直接比</td><td>一杯 100 元，總價 ∝ 杯數：2 杯的錢一定是 1 杯的 2 倍</td><td><a href="#b3">B3</a></td></tr>
+      <tr><td>\(\arg\max_i\)</td><td>arg max</td><td>讓後面那串最大的「i」，回傳的是類別，不是最大值本身</td><td>咖啡賣 5 杯、蛋糕 8 個、茶 3 杯：max = 8，arg max = 蛋糕</td><td><a href="#b3">B3</a></td></tr>
+      <tr><td>max、min</td><td>最大值、最小值</td><td>下標寫範圍，例如 \(\max_f\) 是對所有屬性 f 取最大</td><td>\(\max\{5, 8, 3\} = 8\)、\(\min\{5, 8, 3\} = 3\)</td><td><a href="#a1">A1</a>、<a href="#d1">D1</a>、<a href="#d3">D3</a></td></tr>
+      <tr><td>‖w‖</td><td>w 的長度（範數）</td><td>\(\sqrt{w_1^2 + w_2^2 + \dots}\)；‖x − c‖ 是兩點的歐氏距離</td><td>店在 (0, 0)、客人在 (3, 4)：‖客人 − 店‖ = \(\sqrt{3^2 + 4^2} = 5\)</td><td><a href="#b4">B4</a>、<a href="#d2">D2</a></td></tr>
+      <tr><td>\(w^Tx\)</td><td>w 轉置乘 x</td><td>內積：\(w_1x_1 + w_2x_2 + \dots\)</td><td>價格 w = (咖啡 100, 蛋糕 80)，買 x = (2 杯, 1 個)：\(w^Tx = 100 \times 2 + 80 \times 1 = 280\) 元</td><td><a href="#b4">B4</a></td></tr>
+      <tr><td>ξ、φ、λ</td><td>xi、phi、lambda</td><td>SVM 的鬆弛變數、核函數的特徵轉換、拉格朗日乘數</td><td>ξ = 0.3：允許這個點越過邊界 0.3；φ(x) = (x, x²)：把一維資料變二維，變得好切開</td><td><a href="#b4">B4</a></td></tr>
+      <tr><td>ε</td><td>epsilon</td><td><strong>B5</strong>：單一分類器的錯誤率；<strong>D4</strong>：DBSCAN 的鄰域半徑</td><td>B5：一位店員點錯單的機率 ε = 0.3；D4：以你為圓心、半徑 ε = 1 公尺內的人算你的鄰居</td><td><a href="#b5">B5</a>、<a href="#d4">D4</a></td></tr>
+      <tr><td>⌊x⌋</td><td>向下取整</td><td>不超過 x 的最大整數：⌊25/2⌋ = 12</td><td>⌊2.7⌋ = 2；25 位店員投票，過半要 ⌊25/2⌋ + 1 = 13 票</td><td><a href="#b5">B5</a></td></tr>
+      <tr><td>\(\binom{n}{k}\)</td><td>n 取 k</td><td>從 n 個挑 k 個的組合數，\(\binom{5}{2} = \tfrac{5 \times 4}{2} = 10\)</td><td>5 種蛋糕挑 2 種配成套餐：\(\binom{5}{2} = 10\) 種組合</td><td><a href="#a2">A2</a>、<a href="#b5">B5</a></td></tr>
+      <tr><td>K ~ Binomial</td><td>服從</td><td>隨機變數 K 是這種分布</td><td>25 位店員各自以 0.3 的機率點錯，點錯的人數 K ~ Binomial(25, 0.3)</td><td><a href="#b5">B5</a></td></tr>
+      <tr><td>→、∞、e</td><td>趨近、無限大、自然常數</td><td>n → ∞：n 越來越大；e = 2.718…</td><td>顧客數 n → ∞：n 一直變大；\((1 - \tfrac1n)^n \to \tfrac1e \approx 0.368\)</td><td><a href="#b5">B5</a>、<a href="#d1">D1</a></td></tr>
+      <tr><td>π</td><td>pi</td><td>圓周率 3.14…（常態分布公式裡的 \(\sqrt{2\pi}\)）</td><td>半徑 1 的圓，面積 = π ≈ 3.14</td><td><a href="#b3">B3</a></td></tr>
+      <tr><td>β</td><td>beta</td><td>\(F_\beta\) 中召回率相對於精確率的權重</td><td>β = 2：召回率的重要性是精確率的 2 倍（寧可多抓，也不要漏掉）</td><td><a href="#c2">C2</a></td></tr>
+      <tr><td>≥、≤、≠、≈</td><td>大於等於、小於等於、不等於、約等於</td><td></td><td>次數 4 ≥ min_sup 2 → 頻繁；1/3 ≈ 0.33</td><td>全頁</td></tr>
     </table>
   </div>
 
