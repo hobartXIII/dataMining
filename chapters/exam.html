@@ -61,6 +61,47 @@
     </table>
   </div>
 
+  <h2 id="symbols">符號說明</h2>
+  <p>本頁公式用到的數學符號。同一個符號在不同主題可能代表不同的東西（例如 σ、ε），表裡分開寫。各小節第一次用到時，正文旁邊也有括號說明。</p>
+  <div class="table-wrap">
+    <table class="glossary">
+      <tr><th>符號</th><th>讀法</th><th>意思</th><th>出現在</th></tr>
+      <tr><td>Y ⊃ X</td><td>Y 包含 X</td><td>Y 是 X 的真超集：X 的項目 Y 都有，而且 Y 至少多一個</td><td><a href="#a1">A1</a></td></tr>
+      <tr><td>C ⊇ X</td><td>C 包含或等於 X</td><td>和 ⊃ 一樣，但允許兩邊相等</td><td><a href="#a1">A1</a></td></tr>
+      <tr><td>X ⊆ Y</td><td>X 包含於 Y</td><td>反過來寫：X 是 Y 的子集（可以相等）</td><td><a href="#a2">A2</a></td></tr>
+      <tr><td>X ∪ Y</td><td>聯集</td><td>兩個集合的元素放在一起。關聯規則裡 σ(X ∪ Y) 是「同時含 X 和 Y 的交易數」</td><td><a href="#a5">A5</a></td></tr>
+      <tr><td>C ∩ X</td><td>交集</td><td>兩者共同的部分；機率裡是「兩件事同時發生」</td><td><a href="#b3">B3</a></td></tr>
+      <tr><td>x ∈ A</td><td>x 屬於 A</td><td>x 是集合 A 的一個元素，例如 \(y_i \in \{-1, +1\}\)、\(x \in C_k\)</td><td><a href="#b4">B4</a>、<a href="#d2">D2</a></td></tr>
+      <tr><td>{ … : 條件 }</td><td>集合</td><td>所有滿足條件的東西組成的集合</td><td><a href="#a1">A1</a></td></tr>
+      <tr><td>σ(X)</td><td>sigma</td><td><strong>A 部分</strong>：支持度計數，包含 X 的交易筆數</td><td><a href="#a1">A1</a>、<a href="#a2">A2</a>、<a href="#a5">A5</a></td></tr>
+      <tr><td>σ、μ</td><td>sigma、mu</td><td><strong>B3 常態分布</strong>：σ 是標準差、μ 是平均數（和支持度計數無關）</td><td><a href="#b3">B3</a></td></tr>
+      <tr><td>\(L_k\)、\(C_k\)</td><td>L k、C k</td><td>A2：頻繁的 k-項目集、候選的 k-項目集（下標 k 是項目個數）。D2 的 \(C_k\) 則是第 k 群</td><td><a href="#a2">A2</a>、<a href="#d2">D2</a></td></tr>
+      <tr><td>X ⇒ Y</td><td>X 推出 Y</td><td>關聯規則：有 X 的交易也會有 Y；推導裡則是「前面成立，後面就成立」</td><td><a href="#a2">A2</a>、<a href="#a5">A5</a></td></tr>
+      <tr><td>⇔</td><td>若且唯若</td><td>兩邊等價，互相推得出來</td><td><a href="#b4">B4</a>、<a href="#b5">B5</a></td></tr>
+      <tr><td>|D|</td><td>D 的大小</td><td>集合的元素個數，例如交易總筆數；數字外面的 | | 則是絕對值</td><td><a href="#a5">A5</a>、<a href="#b2">B2</a>、<a href="#d1">D1</a></td></tr>
+      <tr><td>P(Y | X)</td><td>已知 X，Y 的機率</td><td>條件機率 = P(X 和 Y 同時) ÷ P(X)</td><td><a href="#a5">A5</a>、<a href="#b3">B3</a></td></tr>
+      <tr><td>f: X → Y</td><td>f 把 X 對應到 Y</td><td>函數：輸入屬性 X，輸出類別 Y</td><td><a href="#b1">B1</a></td></tr>
+      <tr><td>Σ</td><td>連加（sigma 大寫）</td><td>\(\sum_{i=1}^{n}\)：i 從 1 到 n，把後面的項全部加起來</td><td><a href="#b2">B2</a>、<a href="#b5">B5</a>、<a href="#d1">D1</a>、<a href="#d2">D2</a></td></tr>
+      <tr><td>∏</td><td>連乘（pi 大寫）</td><td>把後面的項全部乘起來</td><td><a href="#b3">B3</a></td></tr>
+      <tr><td>\(\log_2\)</td><td>以 2 為底的對數</td><td>2 的幾次方等於它：\(\log_2 8 = 3\)、\(\log_2 \tfrac12 = -1\)</td><td><a href="#b2">B2</a></td></tr>
+      <tr><td>Δ</td><td>delta 大寫</td><td>變化量、減少了多少，例如 ΔGini</td><td><a href="#b2">B2</a></td></tr>
+      <tr><td>∝</td><td>正比於</td><td>兩邊只差一個固定倍數，比大小時可以直接比</td><td><a href="#b3">B3</a></td></tr>
+      <tr><td>\(\arg\max_i\)</td><td>arg max</td><td>讓後面那串最大的「i」，回傳的是類別，不是最大值本身</td><td><a href="#b3">B3</a></td></tr>
+      <tr><td>max、min</td><td>最大值、最小值</td><td>下標寫範圍，例如 \(\max_f\) 是對所有屬性 f 取最大</td><td><a href="#a1">A1</a>、<a href="#d1">D1</a>、<a href="#d3">D3</a></td></tr>
+      <tr><td>‖w‖</td><td>w 的長度（範數）</td><td>\(\sqrt{w_1^2 + w_2^2 + \dots}\)；‖x − c‖ 是兩點的歐氏距離</td><td><a href="#b4">B4</a>、<a href="#d2">D2</a></td></tr>
+      <tr><td>\(w^Tx\)</td><td>w 轉置乘 x</td><td>內積：\(w_1x_1 + w_2x_2 + \dots\)</td><td><a href="#b4">B4</a></td></tr>
+      <tr><td>ξ、φ、λ</td><td>xi、phi、lambda</td><td>SVM 的鬆弛變數、核函數的特徵轉換、拉格朗日乘數</td><td><a href="#b4">B4</a></td></tr>
+      <tr><td>ε</td><td>epsilon</td><td><strong>B5</strong>：單一分類器的錯誤率；<strong>D4</strong>：DBSCAN 的鄰域半徑</td><td><a href="#b5">B5</a>、<a href="#d4">D4</a></td></tr>
+      <tr><td>⌊x⌋</td><td>向下取整</td><td>不超過 x 的最大整數：⌊25/2⌋ = 12</td><td><a href="#b5">B5</a></td></tr>
+      <tr><td>\(\binom{n}{k}\)</td><td>n 取 k</td><td>從 n 個挑 k 個的組合數，\(\binom{5}{2} = \tfrac{5 \times 4}{2} = 10\)</td><td><a href="#a2">A2</a>、<a href="#b5">B5</a></td></tr>
+      <tr><td>K ~ Binomial</td><td>服從</td><td>隨機變數 K 是這種分布</td><td><a href="#b5">B5</a></td></tr>
+      <tr><td>→、∞、e</td><td>趨近、無限大、自然常數</td><td>n → ∞：n 越來越大；e = 2.718…</td><td><a href="#b5">B5</a>、<a href="#d1">D1</a></td></tr>
+      <tr><td>π</td><td>pi</td><td>圓周率 3.14…（常態分布公式裡的 \(\sqrt{2\pi}\)）</td><td><a href="#b3">B3</a></td></tr>
+      <tr><td>β</td><td>beta</td><td>\(F_\beta\) 中召回率相對於精確率的權重</td><td><a href="#c2">C2</a></td></tr>
+      <tr><td>≥、≤、≠、≈</td><td>大於等於、小於等於、不等於、約等於</td><td></td><td>全頁</td></tr>
+    </table>
+  </div>
+
   <!-- =====================================================================
        A. 頻繁樣式探勘
        ===================================================================== -->
@@ -99,7 +140,7 @@
   <div class="callout key">
     <p class="def">頻繁項目集太多，所以用兩種「壓縮版」回報：閉合項目集保留所有支持度資訊（無失真），極大項目集只保留「哪些是頻繁的」邊界（有失真），數量上 maximal ≤ closed ≤ frequent。</p>
     <ul>
-      <li>閉合（closed）：X 頻繁，而且每個真超集 Y ⊃ X 都有 σ(Y) &lt; σ(X)。</li>
+      <li>閉合（closed）：X 頻繁，而且每個真超集 Y ⊃ X（Y 包含 X，而且比 X 多至少一個項目）都有 σ(Y) &lt; σ(X)（σ 讀 sigma，σ(X) 是支持度計數：包含 X 的交易筆數）。</li>
       <li>極大（maximal）：X 頻繁，而且每個真超集 Y ⊃ X 都不頻繁。</li>
       <li>判斷時只要看「多一個項目」的超集：支持度只會越加越小，多一個項目都不相等（或都不頻繁），再多更不可能。</li>
     </ul>
@@ -113,7 +154,7 @@
       <li>但 X 是極大的，不能有頻繁的真超集，矛盾。所以 X 一定是閉合的。反過來不成立：閉合的 X 可以有頻繁（但支持度比較小）的超集。</li>
     </ol>
     <p class="ctitle" style="margin-top:.6em">🧮 推導：為什麼閉合項目集不會遺失支持度？</p>
-    <p>任何頻繁項目集 X 的支持度，等於「包含 X 的閉合項目集」中支持度最大的那一個：\(\sigma(X) = \max\{\sigma(C) : C \supseteq X,\ C \text{ 閉合}\}\)。一路往上找支持度相同的超集，最後一定停在一個閉合項目集。</p>
+    <p>任何頻繁項目集 X 的支持度，等於「包含 X 的閉合項目集」中支持度最大的那一個：\(\sigma(X) = \max\{\sigma(C) : C \supseteq X,\ C \text{ 閉合}\}\)。（大括號是一個集合：找出所有包含 X 的閉合項目集 C，取它們支持度計數的最大值；⊇ 是「包含或相等」）一路往上找支持度相同的超集，最後一定停在一個閉合項目集。</p>
     <p><strong>數字代入</strong>：d 不是閉合的。包含 d 的閉合項目集只有 bd:2，所以 σ(d) = 2，和直接數的一樣。極大項目集只告訴你 bd 頻繁，推不出 σ(d) = 2 還是 3，所以有失真。</p>
   </div>
 
@@ -154,7 +195,7 @@
   <p class="src">📍 網頁筆記 <a href="w4.html#concepts">W4 §2.7 Apriori 性質</a>、<a href="w4.html#algo">§3.2 Apriori 演算法</a>｜講義 DM_week4 第 50～56 頁（9 筆範例第 51 頁，剪枝格子圖第 55～56 頁）</p>
 
   <div class="callout key">
-    <p class="def">Apriori 一層一層找頻繁項目集：用 \(L_{k-1}\) 連接（Join）出候選 \(C_k\)，用 Apriori 性質剪枝（Prune），再掃一次資料庫計數，得到 \(L_k\)。</p>
+    <p class="def">Apriori 一層一層找頻繁項目集：用 \(L_{k-1}\) 連接（Join）出候選 \(C_k\)（\(L_k\)：頻繁的 k-項目集；\(C_k\)：候選的 k-項目集，下標 k 是項目個數），用 Apriori 性質剪枝（Prune），再掃一次資料庫計數，得到 \(L_k\)。</p>
     <ol>
       <li><strong>掃第 1 次</strong>：數每個項目 → \(C_1\)，留下 ≥ min_sup 的 → \(L_1\)。</li>
       <li><strong>Join</strong>：\(L_{k-1}\) 中兩個項目集「前 k − 2 個項目相同、最後一個不同」就合併（項目先照字母排好）。</li>
@@ -166,13 +207,13 @@
   <div class="callout">
     <p class="ctitle">🧮 推導：Apriori 性質（反單調性）</p>
     <ol>
-      <li>設 X ⊆ Y。任何一筆含 Y 的交易，一定也含 X（Y 的項目包含 X 的項目）。</li>
+      <li>設 X ⊆ Y（X 包含於 Y：X 的項目 Y 都有，也可以完全一樣）。任何一筆含 Y 的交易，一定也含 X（Y 的項目包含 X 的項目）。</li>
       <li>所以「含 Y 的交易」是「含 X 的交易」的子集合：\(\sigma(Y) \le \sigma(X)\)。</li>
       <li>如果 X 不頻繁，\(\sigma(Y) \le \sigma(X) &lt; \text{min\_sup}\)，Y 也不頻繁。這就是 Prune 可以不掃資料庫就刪掉候選的原因。</li>
     </ol>
     <p class="ctitle" style="margin-top:.6em">🧮 為什麼 Join 要求「前 k − 2 個相同」？</p>
     <p>一個頻繁的 k-項目集 \(\{i_1, \dots, i_k\}\)，拿掉最後一個或倒數第二個項目，得到的兩個 (k − 1)-子集都頻繁（Apriori 性質），而且前 k − 2 個項目相同，所以一定會被 Join 產生（不會漏）；每個候選也只會由這一對產生（不會重複）。</p>
-    <p><strong>數字代入</strong>：不剪枝的話，\(L_1\) 有 5 個項目，\(C_2\) 有 \(\binom{5}{2} = 10\) 個；\(L_2\) 有 6 個，Join 出 6 個 3-候選，Prune 刪掉 4 個，只剩 abc、abe 要計數。</p>
+    <p><strong>數字代入</strong>：不剪枝的話，\(L_1\) 有 5 個項目，\(C_2\) 有 \(\binom{5}{2} = 10\) 個（\(\binom{5}{2}\) 讀「5 取 2」，從 5 個挑 2 個的組合數 = 5 × 4 ÷ 2）；\(L_2\) 有 6 個，Join 出 6 個 3-候選，Prune 刪掉 4 個，只剩 abc、abe 要計數。</p>
   </div>
 
   <div class="widget" id="w-apriori">
@@ -320,10 +361,11 @@
   <p class="src">📍 網頁筆記 <a href="w4.html#concepts">W4 §2.4 支持度與信賴度</a>、<a href="w4.html#algo">§3.3 產生規則</a>、<a href="w4.html#formula">§4.4 提升度</a>｜講義 DM_week4 第 13～21 頁、第 69 頁（強規則 10 條）；提升度在第 4 頁只提到名稱 <span class="tag add">補充</span></p>
 
   <div class="callout key">
-    <p class="def">關聯規則 X ⇒ Y 用支持度（多常一起出現）和信賴度（買 X 的人有多少也買 Y）篩選；提升度再檢查這個信賴度是不是只是因為 Y 本來就很常見。</p>
+    <p class="def">關聯規則 X ⇒ Y（讀「X 推出 Y」：有 X 的交易也會有 Y）用支持度（多常一起出現）和信賴度（買 X 的人有多少也買 Y）篩選；提升度再檢查這個信賴度是不是只是因為 Y 本來就很常見。</p>
   </div>
   $$support(X \Rightarrow Y) = P(X \cup Y) = \frac{\sigma(X \cup Y)}{|D|}, \qquad confidence(X \Rightarrow Y) = P(Y \mid X) = \frac{\sigma(X \cup Y)}{\sigma(X)}$$
   $$lift(X \Rightarrow Y) = \frac{confidence(X \Rightarrow Y)}{support(Y)} = \frac{P(X \cup Y)}{P(X)\,P(Y)}$$
+  <p class="muted">符號：\(X \cup Y\)（聯集）在這裡指「同時包含 X 和 Y 的項目」；|D| 是交易總筆數；\(P(Y \mid X)\) 是條件機率，讀「已知有 X，Y 的機率」。</p>
 
   <div class="callout">
     <p class="ctitle">🧮 推導</p>
@@ -426,7 +468,7 @@
   <p class="src">📍 網頁筆記 <a href="w7.html#concepts">W7 §2.1～2.3</a>｜講義 DM_week7 第 6～12 頁（分類是什麼第 6～9 頁，兩階段第 10～11 頁，三種資料集第 12 頁）</p>
 
   <div class="callout key">
-    <p class="def">分類資料的每筆物件有一組屬性和一個類別標籤；類別標籤也是屬性之一，只是被指定成要預測的目標（target attribute）。分類就是從有標籤的資料學一個函數 \(f: X \to Y\)，替沒有標籤的新物件預測類別。</p>
+    <p class="def">分類資料的每筆物件有一組屬性和一個類別標籤；類別標籤也是屬性之一，只是被指定成要預測的目標（target attribute）。分類就是從有標籤的資料學一個函數 \(f: X \to Y\)（讀「f 把 X 對應到 Y」：輸入屬性 X，輸出類別 Y），替沒有標籤的新物件預測類別。</p>
     <ul>
       <li>例：影像的屬性是顏色、形狀、紋理，類別標籤是 Cat 或 Dog；W7 的 buy_computer 資料中，age、income、student、credit_rating 是屬性，buy_computer（yes／no）是類別標籤。</li>
       <li>類別標籤是<strong>離散</strong>的；要預測連續數值是迴歸（regression），不是分類。</li>
@@ -456,6 +498,7 @@
   $$Info(D) = -\sum_i p_i \log_2 p_i, \qquad Info_A(D) = \sum_j \frac{|D_j|}{|D|} Info(D_j), \qquad Gain(A) = Info(D) - Info_A(D)$$
   $$SplitInfo_A(D) = -\sum_j \frac{|D_j|}{|D|}\log_2\frac{|D_j|}{|D|}, \qquad GainRatio(A) = \frac{Gain(A)}{SplitInfo_A(D)}$$
   $$Gini(D) = 1 - \sum_i p_i^2, \qquad Gini_A(D) = \sum_j \frac{|D_j|}{|D|} Gini(D_j), \qquad \Delta Gini(A) = Gini(D) - Gini_A(D)$$
+  <p class="muted">符號：Σ 是連加，\(\sum_i\) 把每個類別 i 的項加起來；\(p_i\) 是類別 i 占的比例；\(|D_j|/|D|\) 是分支 j 的筆數 ÷ 全部筆數；\(\log_2\) 是以 2 為底的對數（\(\log_2 8 = 3\)）；Δ（delta）表示「減少了多少」。</p>
 
   <div class="callout">
     <p class="ctitle">🧮 推導</p>
@@ -529,15 +572,16 @@
     <p class="def">單純貝氏用貝氏定理算每個類別的後驗機率 \(P(C_i \mid X)\)，選最大的類別；「單純」是假設在給定類別下，各屬性彼此條件獨立，所以概似可以拆成每個屬性的乘積。</p>
   </div>
   $$P(C_i \mid X) = \frac{P(X \mid C_i)P(C_i)}{P(X)} \;\propto\; P(C_i)\prod_{k=1}^{n} P(x_k \mid C_i), \qquad \text{預測} = \arg\max_i P(C_i)\prod_k P(x_k \mid C_i)$$
+  <p class="muted">符號：\(P(C_i \mid X)\) 讀「已知 X，屬於 \(C_i\) 的機率」；∝ 讀「正比於」（兩邊只差一個固定倍數，比大小時可以直接比）；∏ 是連乘；\(\arg\max_i\) 是「讓後面那串最大的 i」，回傳的是類別，不是機率值。</p>
 
   <div class="callout">
     <p class="ctitle">🧮 推導</p>
     <ol>
-      <li>條件機率的定義：\(P(C \cap X) = P(C \mid X)P(X) = P(X \mid C)P(C)\)，移項得到貝氏定理 \(P(C \mid X) = \frac{P(X \mid C)P(C)}{P(X)}\)。</li>
+      <li>條件機率的定義：\(P(C \cap X) = P(C \mid X)P(X) = P(X \mid C)P(C)\)（∩ 交集：C 和 X 同時發生），移項得到貝氏定理 \(P(C \mid X) = \frac{P(X \mid C)P(C)}{P(X)}\)。</li>
       <li>P(X) 對每個類別都一樣，比大小時可以不算，只比分子 \(P(X \mid C_i)P(C_i)\)。</li>
       <li>\(P(X \mid C_i) = P(x_1, \dots, x_n \mid C_i)\) 要估計所有屬性值的組合，資料不夠。假設條件獨立後 \(= \prod_k P(x_k \mid C_i)\)，每一項只要數「類別 \(C_i\) 中屬性值是 \(x_k\) 的筆數 ÷ 類別 \(C_i\) 的筆數」。</li>
       <li><strong>零機率</strong>：只要一個 \(P(x_k \mid C_i) = 0\)，整個乘積就是 0，其他屬性再支持也沒用。拉普拉斯修正（Laplace correction）：\(P(x_k \mid C_i) = \frac{n_{x_k} + 1}{n_{C_i} + v}\)，v 是該屬性的值數，修正後每個屬性的條件機率加總仍然是 1。</li>
-      <li>連續屬性通常假設常態分布：\(P(x_k \mid C_i) = \frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x - \mu)^2}{2\sigma^2}}\)，μ、σ 用類別 \(C_i\) 的資料算。</li>
+      <li>連續屬性通常假設常態分布：\(P(x_k \mid C_i) = \frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x - \mu)^2}{2\sigma^2}}\)，μ、σ 用類別 \(C_i\) 的資料算（μ 是平均數、σ 是標準差，和 A 部分的支持度計數 σ 無關；π 是圓周率 3.14…）。</li>
     </ol>
     <p><strong>數字代入</strong>：8 筆 Play，X = (sunny, weak)：yes：\(\tfrac48 \times \tfrac14 \times \tfrac44 = 0.125\)；no：\(\tfrac48 \times \tfrac34 \times \tfrac24 = 0.1875\) → 預測 no。正規化：P(no | X) = 0.1875 ÷ (0.125 + 0.1875) = 0.6。</p>
   </div>
@@ -576,6 +620,7 @@
   </div>
   $$\min_{w, b}\ \frac{\lVert w \rVert^2}{2} \quad \text{s.t.}\quad y_i(w^Tx_i + b) \ge 1,\ \ i = 1, \dots, n \qquad (y_i \in \{-1, +1\})$$
   $$\text{Soft margin：}\ \min_{w, b, \xi}\ \frac{\lVert w \rVert^2}{2} + C\sum_i \xi_i \quad \text{s.t.}\quad y_i(w^Tx_i + b) \ge 1 - \xi_i,\ \ \xi_i \ge 0$$
+  <p class="muted">符號：\(\lVert w \rVert\) 是向量 w 的長度 \(\sqrt{w_1^2 + w_2^2 + \dots}\)；\(w^Tx\) 是內積 \(w_1x_1 + w_2x_2 + \dots\)（T 是轉置）；\(y_i \in \{-1, +1\}\) 讀「\(y_i\) 屬於 {−1, +1}」，也就是標籤只能是 −1 或 +1；s.t. 是 subject to（限制條件）；ξ（xi）是鬆弛變數。</p>
 
   <div class="callout">
     <p class="ctitle">🧮 推導：邊界為什麼是 \(2/\lVert w \rVert\)</p>
@@ -583,7 +628,7 @@
       <li>點 \(x_0\) 到超平面 \(w^Tx + b = 0\) 的距離是 \(\frac{|w^Tx_0 + b|}{\lVert w \rVert}\)（w 是法向量，把 \(x_0\) 投影到 w 的方向）。</li>
       <li>w、b 同乘一個常數，超平面不變。所以可以規定：離超平面最近的點（支援向量）滿足 \(|w^Tx + b| = 1\)，也就是兩條邊界線是 \(w^Tx + b = +1\) 和 \(-1\)。</li>
       <li>支援向量到超平面的距離 = \(1/\lVert w \rVert\)，兩側加起來，邊界寬度 = \(2/\lVert w \rVert\)。</li>
-      <li>最大化 \(2/\lVert w \rVert\) ⇔ 最小化 \(\lVert w \rVert\) ⇔ 最小化 \(\lVert w \rVert^2/2\)（平方去掉根號、除以 2 讓微分好看，最佳解不變）。</li>
+      <li>最大化 \(2/\lVert w \rVert\) ⇔（等價，互相推得出來）最小化 \(\lVert w \rVert\) ⇔ 最小化 \(\lVert w \rVert^2/2\)（平方去掉根號、除以 2 讓微分好看，最佳解不變）。</li>
       <li>限制條件：正類要在 \(w^Tx + b \ge 1\) 那側、負類在 \(\le -1\) 那側，乘上 \(y_i\) 合成一條：\(y_i(w^Tx_i + b) \ge 1\)，邊界內不能有訓練資料。</li>
       <li>軟邊界：資料分不開時，允許每個點違規 \(\xi_i\)，並在目標函數加上罰金 \(C\sum\xi_i\)。C 大 → 違規很貴、邊界窄（容易過度配適）；C 小 → 邊界寬、容忍違規。</li>
     </ol>
@@ -623,7 +668,7 @@
 
   <div class="widget" id="w-svm">
     <p class="w-title">線性 SVM 與參數 C</p>
-    <p class="w-desc">取自 <a href="w9.html#algo">W9 的 SVM 元件</a>。實線是決策邊界 f(x) = 0，虛線是 f(x) = ±1；外圈的點是支援向量（λ &gt; 0）。點畫面可以加入資料點，加一個跑到對面的點，再調 C 看邊界怎麼變。</p>
+    <p class="w-desc">取自 <a href="w9.html#algo">W9 的 SVM 元件</a>。實線是決策邊界 f(x) = 0，虛線是 f(x) = ±1；外圈的點是支援向量（λ &gt; 0；λ 是拉格朗日乘數，只有支援向量的 λ 不是 0）。點畫面可以加入資料點，加一個跑到對面的點，再調 C 看邊界怎麼變。</p>
     <div class="controls">
       <label>log₁₀ C <input type="range" id="svm-c" min="-2" max="2" step="0.25" value="0"><span class="val" data-for="svm-c"></span></label>
       <span class="muted">點擊加入：</span>
@@ -634,7 +679,7 @@
     <div class="readout" id="svm-out"></div>
   </div>
   <div class="callout warn">
-    <p><strong>易錯</strong>：① 邊界寬度是 \(2/\lVert w \rVert\)，不是 \(1/\lVert w \rVert\)（那是單邊）。② 預測看 f(x) 的正負號；\(y f \ge 1\) 是訓練時的限制條件。③ 只有支援向量決定超平面，刪掉其他點，解不變。④ 非線性資料用核技巧 \(K(x, z) = \phi(x)^T\phi(z)\)，不用真的轉到高維空間（<a href="w9.html#algo">W9 §3.5</a>）。</p>
+    <p><strong>易錯</strong>：① 邊界寬度是 \(2/\lVert w \rVert\)，不是 \(1/\lVert w \rVert\)（那是單邊）。② 預測看 f(x) 的正負號；\(y f \ge 1\) 是訓練時的限制條件。③ 只有支援向量決定超平面，刪掉其他點，解不變。④ 非線性資料用核技巧 \(K(x, z) = \phi(x)^T\phi(z)\)（φ 讀 phi，是把資料轉到高維空間的函數），不用真的轉到高維空間（<a href="w9.html#algo">W9 §3.5</a>）。</p>
   </div>
 
   <!-- ---------- B5 ---------- -->
@@ -645,15 +690,16 @@
     <p class="def">n 個彼此獨立、錯誤率都是 ε 的基礎分類器做多數決時，集成會錯 ⇔ 超過一半同時錯，所以錯誤率是二項分布「錯的個數 ≥ ⌊n/2⌋ + 1」的機率。</p>
   </div>
   $$e_{ensemble} = \sum_{i = \lfloor n/2 \rfloor + 1}^{n} \binom{n}{i}\varepsilon^i(1 - \varepsilon)^{n - i}$$
+  <p class="muted">符號：ε（epsilon）在這裡是單一分類器的錯誤率（D4 的 ε 是另一個意思：鄰域半徑）；⌊n/2⌋ 是向下取整，⌊25/2⌋ = 12；\(\binom{n}{i}\) 是 n 取 i 的組合數；\(\varepsilon^i\) 是 ε 的 i 次方。</p>
 
   <div class="callout">
     <p class="ctitle">🧮 推導</p>
     <ol>
-      <li>每個分類器對一筆資料「錯」的機率是 ε，彼此獨立 → 錯的個數 \(K \sim \text{Binomial}(n, \varepsilon)\)。</li>
+      <li>每個分類器對一筆資料「錯」的機率是 ε，彼此獨立 → 錯的個數 \(K \sim \text{Binomial}(n, \varepsilon)\)（~ 讀「服從」：K 是二項分布）。</li>
       <li>剛好 i 個錯的機率：先選哪 i 個錯 \(\binom{n}{i}\) 種，每種的機率 \(\varepsilon^i(1 - \varepsilon)^{n-i}\)。</li>
       <li>多數決錯 ⇔ \(K \ge \lfloor n/2 \rfloor + 1\)，把這些 i 的機率加起來。</li>
       <li>條件：ε &lt; 0.5 而且分類器錯在不同地方（獨立）。若 n 個預測完全一樣，集成錯誤率還是 ε；ε &gt; 0.5 時多數決反而更糟。</li>
-      <li>Bagging 的 bootstrap：每次抽到某一筆的機率 1/n，抽 n 次都沒抽到的機率 \((1 - 1/n)^n \to e^{-1} = 0.368\)，所以每份樣本大約含 63.2% 的不同原始資料。</li>
+      <li>Bagging 的 bootstrap：每次抽到某一筆的機率 1/n，抽 n 次都沒抽到的機率 \((1 - 1/n)^n \to e^{-1} = 0.368\)（→ 讀「趨近」，n 越大越接近；e = 2.718… 是自然常數），所以每份樣本大約含 63.2% 的不同原始資料。</li>
     </ol>
     <p><strong>數字代入</strong>：講義 n = 25、ε = 0.35：\(\sum_{i=13}^{25}\binom{25}{i}0.35^i 0.65^{25-i} = 0.06\)，比 0.35 小很多。</p>
   </div>
@@ -934,6 +980,7 @@
     </table>
   </div>
   $$d(i, j) = \Big(\sum_{f=1}^{p} |x_{if} - x_{jf}|^h\Big)^{1/h}：\quad h = 1 \text{ 曼哈頓},\ h = 2 \text{ 歐氏},\ h \to \infty \text{ 上確界 } \max_f |x_{if} - x_{jf}|$$
+  <p class="muted">符號：\(x_{if}\) 是第 i 個物件的第 f 個屬性值；\(|x_{if} - x_{jf}|\) 是相減後取絕對值；h → ∞ 讀「h 趨近無限大」；\(\max_f\) 是對所有屬性 f 取最大值。</p>
   <div class="callout">
     <p class="ctitle">🧮 數字代入</p>
     <p>\(x_1 = (1, 2)\)、\(x_2 = (3, 5)\)：差 = (2, 3)。歐氏 \(\sqrt{2^2 + 3^2} = \sqrt{13} = 3.606\)；曼哈頓 2 + 3 = 5；上確界 max(2, 3) = 3。其他屬性：名目 \(d = (p - m)/p\)（m 是相符的屬性數）、非對稱二元 \(d = (r + s)/(q + r + s)\)、順序先轉成 \((r - 1)/(M - 1)\) 再當數值，詳見 <a href="w11.html#concepts">W11</a>。</p>
@@ -969,6 +1016,7 @@
     </ol>
   </div>
   $$SSE = \sum_{k=1}^{K}\sum_{x \in C_k}\lVert x - c_k \rVert^2$$
+  <p class="muted">符號：\(x \in C_k\) 讀「x 屬於第 k 群」，\(\sum_{x \in C_k}\) 是把第 k 群裡每個點的項加起來；\(c_k\) 是第 k 群的中心；\(\lVert x - c_k \rVert\) 是點到中心的距離。</p>
   <div class="callout">
     <p class="ctitle">🧮 推導：為什麼中心要取平均？為什麼一定會收斂？</p>
     <ol>
