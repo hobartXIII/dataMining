@@ -269,15 +269,16 @@
       let h = '<table><tr><th>規則</th><th class="num">支持度</th><th class="num">信賴度</th><th class="num">提升度</th><th>強規則？</th></tr>';
       for (const r of list) {
         const lc = r.lift > 1 + 1e-9 ? 'ok' : r.lift < 1 - 1e-9 ? 'no' : '';
+        const sg = (set) => `σ(${set.slice().sort(FIM.cmp).join('')})`, xy = sg(r.X.concat(r.Y));
         h += `<tr class="${r.ok ? '' : 'dim'}"><td class="itemset">${fmtSet(r.X)} ⇒ ${fmtSet(r.Y)}</td>` +
-          `<td class="num">${r.supCount}/${n}</td><td class="num">${r.supCount}/${r.xCount} = ${pct(r.conf)}</td>` +
-          `<td class="num ${lc}">${pct(r.conf).replace('%', '')}% ÷ ${r.yCount}/${n} = ${fmt(r.lift, 3)}</td><td class="${r.ok ? 'ok' : 'no'}">${r.ok ? '✓' : '✗'}</td></tr>`;
+          `<td class="num">${xy}/n = ${r.supCount}/${n}</td><td class="num">${xy}/${sg(r.X)} = ${r.supCount}/${r.xCount} = ${pct(r.conf)}</td>` +
+          `<td class="num ${lc}">${pct(r.conf)} ÷ ${sg(r.Y)}/n = ${pct(r.conf)} ÷ ${r.yCount}/${n} = ${fmt(r.lift, 3)}</td><td class="${r.ok ? 'ok' : 'no'}">${r.ok ? '✓' : '✗'}</td></tr>`;
       }
       tbl.innerHTML = rs.length ? h + '</table>' : '<p class="muted" style="padding:8px 12px;margin:0">沒有大小 ≥ 2 的頻繁項目集，產生不了規則。</p>';
       const strong = rs.filter((r) => r.ok), neg = strong.filter((r) => r.lift < 1 - 1e-9);
       out.innerHTML = `候選規則 ${rs.length} 條，信賴度 ≥ ${conf.value}% 的強規則 <span class="big">${strong.length}</span> 條。` +
         (neg.length ? `<div>其中 ${neg.map((r) => `${fmtSet(r.X)} ⇒ ${fmtSet(r.Y)}`).join('、')} 的提升度 &lt; 1：信賴度夠高，但其實是負相關。</div>` : '') +
-        '<div class="muted">綠色提升度 &gt; 1（正相關），紅色 &lt; 1（負相關）。提升度欄的算式是 confidence ÷ support(Y)。</div>';
+        '<div class="muted">σ(X) 是含 X 的交易筆數，n 是總筆數。信賴度 = σ(X∪Y)/σ(X)，分母是前項；提升度 = 信賴度 ÷ support(Y)。綠色提升度 &gt; 1（正相關），紅色 &lt; 1（負相關）。</div>';
     }
     dSel.addEventListener('change', () => { minInp.value = DEFMIN[dSel.value]; render(); });
     minInp.addEventListener('input', render);
