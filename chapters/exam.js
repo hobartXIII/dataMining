@@ -9,6 +9,10 @@
   const fr = (a, b) => `\\tfrac{${a}}{${b}}`;
   const PAL = ['var(--c-a)', 'var(--c-b)', 'var(--c-c)', 'var(--pos)', '#9b59b6', '#16a3b8'];
   const dotStyle = (k) => (k < 0 ? '' : `style="fill:color-mix(in srgb, ${PAL[k % PAL.length]} 38%, var(--surface));stroke:${PAL[k % PAL.length]}"`);
+  // 資料表：交易（TID／項目）與屬性資料（每列一筆）
+  const txTable = (db) => '<table><tr><th>TID</th><th>項目</th></tr>' + db.map((t) => `<tr><td>${t.tid}</td><td>${t.items.join(', ')}</td></tr>`).join('') + '</table>';
+  const rowTable = (rows, cols) => '<table><tr>' + cols.map((c, i) => `<th${i ? '' : ' class="num"'}>${c === 'id' ? '#' : c}</th>`).join('') + '</tr>' +
+    rows.map((r) => '<tr>' + cols.map((c, i) => `<td${i ? '' : ' class="num"'}>${String(r[c]).replace(/^#/, '')}</td>`).join('') + '</tr>').join('') + '</table>';
   const parseNums = (s) => s.split(/[,，\s]+/).filter(Boolean).map(Number).filter((v) => isFinite(v));
 
   // 座標軸：回傳 SVG 字串
@@ -39,11 +43,12 @@
 
   /* ===== A1 閉合與極大（改自 W4） ===== */
   (function lattice() {
-    const dSel = $('#lat-data'), inp = $('#lat-min'), svg = $('#lat-svg'), out = $('#lat-out');
+    const dSel = $('#lat-data'), inp = $('#lat-min'), svg = $('#lat-svg'), out = $('#lat-out'), dbBox = $('#lat-db');
     let sel = ['a', 'b'];
     function render() {
       const items = LAT_ITEMS[dSel.value], db = FIM.DATA[dSel.value];
       inp.max = db.length;
+      dbBox.innerHTML = txTable(db);
       const min = Math.min(Number(inp.value), db.length);
       const all = FIM.lattice(db, items, min);
       const by = new Map(all.map((x) => [key(x.set), x]));
@@ -85,7 +90,7 @@
       const db = FIM.DATA[sel.value];
       const min = Math.max(1, Number(minInp.value) || 1);
       res = FIM.apriori(db, min);
-      dbBox.innerHTML = '<table><tr><th>TID</th><th>項目</th></tr>' + db.map((t) => `<tr><td>${t.tid}</td><td>${t.items.join(', ')}</td></tr>`).join('') + '</table>';
+      dbBox.innerHTML = txTable(db);
       shown = 1;
       renderLevels();
     }
@@ -192,7 +197,7 @@
   /* ===== A4 FP-Growth 探勘（取自 W6） ===== */
   (function fpg() {
     const sel = $('#fg-data'), minInp = $('#fg-min'), seg = $('#fg-items');
-    const out = $('#fg-out'), svg = $('#fg-svg'), tbl = $('#fg-table'), sum = $('#fg-sum');
+    const out = $('#fg-out'), svg = $('#fg-svg'), tbl = $('#fg-table'), sum = $('#fg-sum'), dbBox = $('#fg-db');
     let M = null, cur = null;
     const pat = (p) => `<span class="chip ok">${fmtSet(p.set)}:${p.count}</span>`;
     // 條件樹寫成路徑：⟨b:4, a:2⟩、⟨a:2⟩
@@ -208,6 +213,7 @@
     function run() {
       const min = Math.max(1, Number(minInp.value) || 1);
       M = FIM.fpMine(FIM.DATA[sel.value], min, TIE[sel.value]);
+      dbBox.innerHTML = txTable(FIM.DATA[sel.value]);
       cur = M.rows.length ? M.rows[0].item : null;
       seg.innerHTML = '';
       for (const r of M.rows) {
@@ -252,9 +258,10 @@
   /* ===== A5 強規則與提升度（改自 W4） ===== */
   (function rulesWidget() {
     const dSel = $('#ru-data'), minInp = $('#ru-min'), conf = $('#ru-conf'), only = $('#ru-only');
-    const tbl = $('#ru-table'), out = $('#ru-out');
+    const tbl = $('#ru-table'), out = $('#ru-out'), dbBox = $('#ru-db');
     function render() {
       const db = FIM.DATA[dSel.value], n = db.length;
+      dbBox.innerHTML = txTable(db);
       const min = Math.max(1, Number(minInp.value) || 1), mc = Number(conf.value) / 100;
       const res = FIM.apriori(db, min);
       const rs = FIM.rules(res.freq, mc).map((r) => Object.assign(r, { lift: r.conf / (res.freq.get(key(r.Y)) / n), yCount: res.freq.get(key(r.Y)) }));
@@ -363,7 +370,7 @@
 
   /* ===== B2 屬性評分表（改自 W7，多了 Play 資料） ===== */
   (function splitWidget() {
-    const sel = $('#sp-data'), chk = $('#sp-id'), tbl = $('#sp-table'), out = $('#sp-out');
+    const sel = $('#sp-data'), chk = $('#sp-id'), tbl = $('#sp-table'), out = $('#sp-out'), dbBox = $('#sp-db');
     const SETS = {
       play: { rows: PLAY, attrs: ['Outlook', 'Wind'], target: 'Play' },
       'play-weak': { rows: PLAY.filter((r) => r.Wind === 'weak'), attrs: ['Outlook'], target: 'Play' },
@@ -383,6 +390,7 @@
     }
     function render() {
       const S = SETS[sel.value], classes = ['yes', 'no'];
+      dbBox.innerHTML = rowTable(S.rows, ['id', ...S.attrs, S.target]);
       const rows = chk.checked ? S.rows.map((r) => Object.assign({ ID: r.id }, r)) : S.rows;
       const cand = S.attrs.concat(chk.checked ? ['ID'] : []);
       if (!cand.includes(pick)) pick = cand[0];
@@ -434,11 +442,12 @@
       play: { rows: PLAY, attrs: ['Outlook', 'Wind'], target: 'Play', x: { Outlook: 'sunny', Wind: 'weak' } },
       buy: { rows: BUY, attrs: DT.DATA.attrs, target: DT.DATA.target, x: { age: 'youth', income: 'medium', student: 'yes', credit_rating: 'fair' } },
     };
-    const dSel = $('#nb-data'), lap = $('#nb-lap'), xBox = $('#nb-x'), out = $('#nb-out');
+    const dSel = $('#nb-data'), lap = $('#nb-lap'), xBox = $('#nb-x'), out = $('#nb-out'), dbBox = $('#nb-db');
     let S, x;
     const vals = (rows, a) => [...new Set(rows.map((r) => r[a]))];
     function build() {
       S = SETS[dSel.value]; x = Object.assign({}, S.x);
+      dbBox.innerHTML = rowTable(S.rows, ['id', ...S.attrs, S.target]);
       xBox.innerHTML = '';
       for (const a of S.attrs) {
         const s = el('select', {}, vals(S.rows, a).map((v) => el('option', { value: v, text: v })));

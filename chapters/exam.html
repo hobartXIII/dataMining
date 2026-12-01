@@ -176,6 +176,7 @@
       <label>資料 <select id="lat-data"><option value="tdb9">講義 9 筆交易（W4 第 51 頁）</option><option value="tdb4">講義 4 筆交易（W4 第 9 頁）</option><option value="practice">練習題 5 筆交易</option></select></label>
       <label>min_sup count <input type="range" id="lat-min" min="1" max="5" step="1" value="2"> <span class="val" data-for="lat-min"></span></label>
     </div>
+    <div class="table-wrap" id="lat-db"></div>
     <div class="legend">
       <span><i style="background:var(--surface-2);border-color:var(--border)"></i>不頻繁</span>
       <span><i style="background:color-mix(in srgb,var(--c-b) 14%,var(--surface));border-color:var(--c-b)"></i>頻繁，不閉合</span>
@@ -373,6 +374,7 @@
       <label>資料 <select id="fg-data"><option value="tdb9">講義 9 筆交易</option><option value="textbook">課本範例（min_sup = 3）</option><option value="practice">練習題 5 筆交易</option></select></label>
       <label>min_sup count <input type="number" id="fg-min" min="1" max="9" value="2"></label>
     </div>
+    <div class="table-wrap" id="fg-db"></div>
     <div class="controls"><span class="muted">後綴：</span><div class="seg" id="fg-items"></div></div>
     <div class="row">
       <div class="col" style="flex:1 1 280px"><div class="readout" id="fg-out" style="margin-top:0"></div></div>
@@ -440,6 +442,7 @@
       <label>min_conf <input type="range" id="ru-conf" min="0" max="100" step="5" value="60"> <span class="val" data-for="ru-conf"></span>%</label>
       <label><input type="checkbox" id="ru-only" checked> 只顯示強規則</label>
     </div>
+    <div class="table-wrap" id="ru-db"></div>
     <div class="table-wrap" id="ru-table"></div>
     <div class="readout" id="ru-out"></div>
   </div>
@@ -632,6 +635,7 @@
       <label>資料 <select id="sp-data"><option value="play">8 筆 Play（本頁）</option><option value="play-weak">Play 中 Wind = weak 的 6 筆</option><option value="all">buy_computer 14 筆（W7 第 21 頁）</option><option value="youth">buy_computer 中 age = youth（5 筆）</option><option value="senior">buy_computer 中 age = senior（5 筆）</option></select></label>
       <label><input type="checkbox" id="sp-id"> 加入 ID 屬性 <span class="tag add">補充</span></label>
     </div>
+    <div class="table-wrap" id="sp-db"></div>
     <div class="table-wrap" id="sp-table"></div>
     <div class="readout" id="sp-out"></div>
   </div>
@@ -679,6 +683,7 @@
       <label>資料 <select id="nb-data"><option value="play">8 筆 Play（本頁）</option><option value="buy">14 筆 buy_computer</option></select></label>
       <label><input type="checkbox" id="nb-lap"> 拉普拉斯修正</label>
     </div>
+    <div class="table-wrap" id="nb-db"></div>
     <div class="controls" id="nb-x"></div>
     <div class="readout" id="nb-out"></div>
   </div>
