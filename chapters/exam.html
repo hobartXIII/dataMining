@@ -618,12 +618,19 @@
   <div class="steps">
     <p class="steps-title">範例：Outlook 還是 Wind？三種量度都算一次</p>
     <ol>
-      <li>yes 4、no 4 → Info(D) = 1、Gini(D) = 1 − 0.5² − 0.5² = 0.5</li>
-      <li>Outlook：sunny 4 筆（yes 1、no 3）、rain 4 筆（yes 3、no 1）→ 兩邊熵都是 0.811 → \(Info_{Outlook} = \tfrac48 \times 0.811 + \tfrac48 \times 0.811 = 0.811\) → Gain = 1 − 0.811 = 0.189</li>
-      <li>Wind：weak 6 筆（yes 4、no 2）熵 0.918、strong 2 筆（yes 0、no 2）熵 0 → \(Info_{Wind} = \tfrac68 \times 0.918 + \tfrac28 \times 0 = 0.689\) → Gain = 0.311</li>
-      <li>SplitInfo：Outlook 4、4 → 1；Wind 6、2 → \(-\tfrac68\log_2\tfrac68 - \tfrac28\log_2\tfrac28 = 0.811\) → GainRatio：Outlook 0.189 ÷ 1 = 0.189、Wind 0.311 ÷ 0.811 = 0.384</li>
-      <li>Gini：Outlook 兩邊都是 0.375 → \(Gini_{Outlook}\) = 0.375；Wind：weak \(1 - (\tfrac46)^2 - (\tfrac26)^2 = 0.444\)、strong 0 → \(\tfrac68 \times 0.444 = 0.333\)</li>
-      <li>三種量度都選 <strong>Wind</strong>：Gain 0.311 &gt; 0.189、GainRatio 0.384 &gt; 0.189、\(Gini_A\) 0.333 &lt; 0.375
+      <li>Info(D)：yes 4、no 4 → \(Info(D) = -\sum_i p_i \log_2 p_i = -\left(\tfrac48\log_2\tfrac48 + \tfrac48\log_2\tfrac48\right) = -\left(0.5 \times (-1) + 0.5 \times (-1)\right) = 1\)</li>
+      <li>Gini(D)：\(Gini(D) = 1 - \sum_i p_i^2 = 1 - (\tfrac48)^2 - (\tfrac48)^2 = 1 - 0.25 - 0.25 = 0.5\)</li>
+      <li>Outlook 兩支的熵：sunny 4 筆（yes 1、no 3）→ \(-\left(\tfrac14\log_2\tfrac14 + \tfrac34\log_2\tfrac34\right) = 0.25 \times 2 + 0.75 \times 0.415 = 0.5 + 0.311 = 0.811\)；rain 4 筆（yes 3、no 1）只是比例對調，熵也是 0.811
+        <span class="why">\(\log_2\tfrac14 = -2\)、\(\log_2\tfrac34 = -0.415\)。</span></li>
+      <li>Info<sub>Outlook</sub> 與 Gain：\(Info_A = \sum_j \tfrac{|D_j|}{|D|} \times Info(D_j)\) → \(Info_{Outlook} = \tfrac48 \times 0.811 + \tfrac48 \times 0.811 = 0.811\) → \(Gain(Outlook) = Info(D) - Info_{Outlook} = 1 - 0.811 = 0.189\)</li>
+      <li>Wind 兩支的熵：weak 6 筆（yes 4、no 2）→ \(-\left(\tfrac46\log_2\tfrac46 + \tfrac26\log_2\tfrac26\right) = 0.667 \times 0.585 + 0.333 \times 1.585 = 0.390 + 0.528 = 0.918\)；strong 2 筆（yes 0、no 2）是純的 → 熵 = 0
+        <span class="why">\(\log_2\tfrac46 = -0.585\)、\(\log_2\tfrac26 = -1.585\)；\(0\log_2 0\) 當作 0。</span></li>
+      <li>Info<sub>Wind</sub> 與 Gain：\(Info_{Wind} = \tfrac68 \times 0.918 + \tfrac28 \times 0 = 0.689\) → \(Gain(Wind) = 1 - 0.689 = 0.311\)</li>
+      <li>SplitInfo：\(SplitInfo_A = -\sum_j \tfrac{|D_j|}{|D|}\log_2\tfrac{|D_j|}{|D|}\)。Outlook 分成 4、4 → \(-\left(\tfrac48\log_2\tfrac48 + \tfrac48\log_2\tfrac48\right) = 0.5 + 0.5 = 1\)；Wind 分成 6、2 → \(-\left(\tfrac68\log_2\tfrac68 + \tfrac28\log_2\tfrac28\right) = 0.75 \times 0.415 + 0.25 \times 2 = 0.311 + 0.5 = 0.811\)</li>
+      <li>GainRatio：\(GainRatio(A) = Gain(A) \div SplitInfo_A\) → Outlook \(0.189 \div 1 = 0.189\)、Wind \(0.311 \div 0.811 = 0.384\)</li>
+      <li>Gini<sub>A</sub>：\(Gini_A = \sum_j \tfrac{|D_j|}{|D|} \times Gini(D_j)\)。Outlook：sunny \(1 - (\tfrac14)^2 - (\tfrac34)^2 = 1 - 0.0625 - 0.5625 = 0.375\)，rain 同樣 0.375 → \(Gini_{Outlook} = \tfrac48 \times 0.375 + \tfrac48 \times 0.375 = 0.375\)；Wind：weak \(1 - (\tfrac46)^2 - (\tfrac26)^2 = 1 - 0.444 - 0.111 = 0.444\)、strong \(1 - 0^2 - 1^2 = 0\) → \(Gini_{Wind} = \tfrac68 \times 0.444 + \tfrac28 \times 0 = 0.333\)</li>
+      <li>ΔGini：\(\Delta Gini(A) = Gini(D) - Gini_A\) → Outlook \(0.5 - 0.375 = 0.125\)、Wind \(0.5 - 0.333 = 0.167\)</li>
+      <li>三種量度都選 <strong>Wind</strong>：Gain 0.311 &gt; 0.189、GainRatio 0.384 &gt; 0.189、\(Gini_A\) 0.333 &lt; 0.375（ΔGini 0.167 &gt; 0.125）
         <span class="why">Wind = strong 那支是純的（全部 no），直接變成葉節點；weak 那支 6 筆再用 Outlook 切（練習題 B-5）。</span></li>
     </ol>
   </div>
